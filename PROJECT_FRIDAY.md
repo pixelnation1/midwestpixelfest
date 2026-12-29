@@ -18,10 +18,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-29 · [1b008ac32c](https://github.com/pixelnation1/midwestpixelfest/commit/1b008ac32c95cef10a2b50963620e880eacc0940) · <code>Phase 1A: confirm Webb Hall and align admission, travel, news and exhibitor information</code>
+- 2026-12-29 · [1bdca821e4](https://github.com/pixelnation1/midwestpixelfest/commit/1bdca821e482ffa82243fc5c6b7515be5210ef45) · <code>Phase 1A: keep marketplace photo within narrow phone screens and record production checks</code>
 
 ### Recent changes, newest first
 
+- 2026-12-29 · [1bdca821e4](https://github.com/pixelnation1/midwestpixelfest/commit/1bdca821e482ffa82243fc5c6b7515be5210ef45) · <code>Phase 1A: keep marketplace photo within narrow phone screens and record production checks</code>
 - 2026-12-29 · [1b008ac32c](https://github.com/pixelnation1/midwestpixelfest/commit/1b008ac32c95cef10a2b50963620e880eacc0940) · <code>Phase 1A: confirm Webb Hall and align admission, travel, news and exhibitor information</code>
 - 2026-11-14 · [e84b653c81](https://github.com/pixelnation1/midwestpixelfest/commit/e84b653c819c25a40c4f880b2f8218b1b020a0a5) · <code>Open vendor applications and update recruitment messaging</code>
 - 2026-11-10 · [ba4e595954](https://github.com/pixelnation1/midwestpixelfest/commit/ba4e5959541c6f7193febb25456f4926fbf8de39) · <code>Expand costume prop safety guide with vendor rules and FAQs</code>
@@ -31,5 +32,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-11-10 · [cc70c45a8f](https://github.com/pixelnation1/midwestpixelfest/commit/cc70c45a8fdab2abfbba5805ea89169a4cf55bb1) · <code>Rebuild autograph and photo-op page as a professional attendee guide</code>
 - 2026-11-10 · [86ce68156a](https://github.com/pixelnation1/midwestpixelfest/commit/86ce68156a3f76e0aef7bfffd4606db5c76bc7af) · <code>Show varied cosplay characters in homepage photography</code>
 - 2026-11-10 · [7e744d29eb](https://github.com/pixelnation1/midwestpixelfest/commit/7e744d29eb6b0709b1a5073830715d255cad0152) · <code>Use authentic MTG match and convention cosplay photography</code>
-- 2026-11-10 · [9140590beb](https://github.com/pixelnation1/midwestpixelfest/commit/9140590beb5c52e51c6b85e2742d92c800ccd244) · <code>Replace category badges with cinematic photographic banners</code>
 <!-- friday:end -->
