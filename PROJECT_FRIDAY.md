@@ -7,9 +7,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1A, public accuracy and trust, 2026-12-29.
 - **Completed** — Organizer confirmed Webb Hall, ESU Memorial Union. Updated attendee, vendor, guest and press information, event schema, invoice summaries, venue news, directions, ticket fee disclosures and links. Preserved original news URLs and fixed date handling. Cleaned up lint issues.
 - **Checks** — Production build, lint and 80 tests passed locally. Checked 52 public routes and the homepage and ticket links in Chromium at 1440 and 390 px, including mobile menu. No transactions or real submissions.
-- **Deployment** — Awaiting live verification at commit time.
+- **Deployment** — Production revision 1b008ac and automated handoff f350a5c reached READY. Live crawl verified 52 routes, plus desktop and mobile home, travel, ticket, news, vendor, sponsor and guest checks. Follow-up fixes a 320 px marketplace image overflow. Rebuilt and retested home, menu and tickets at 320 and 768 px locally.
 - **Decisions / open items** — No changes to external Ticketleap settings, payments or contractual terms. Verify organizer refund/transfer terms and recheck fees if pricing changes. Event parking, access routes, final floor plan and daily hours remain separate from venue confirmation.
-- **Next** — Verify live desktop and mobile routes. Hold Phase 1B until requested.
+- **Next** — Verify final narrow-screen patch on production. Hold Phase 1B until requested.
 
 ## Repository activity
 

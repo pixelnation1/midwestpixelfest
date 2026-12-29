@@ -25,7 +25,7 @@ export function VendorsSection() {
           objectPosition="center 40%"
           overlay="dark"
           sizes="(min-width: 1024px) 1100px, 100vw"
-          className="mt-10 aspect-[16/10] min-h-[220px] sm:aspect-[21/9] pixel-frame"
+          className="mt-10 w-full max-w-full aspect-[16/10] min-h-[220px] sm:aspect-[21/9] pixel-frame"
         />
         <p className="mt-3 max-w-2xl text-sm text-muted">
           A glimpse of convention marketplace culture. Our inaugural vendor
