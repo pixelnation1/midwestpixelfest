@@ -4,12 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1A, public accuracy and trust, 2026-12-29.
-- **Completed** — Organizer confirmed Webb Hall, ESU Memorial Union. Updated attendee, vendor, guest and press information, event schema, invoice summaries, venue news, directions, ticket fee disclosures and links. Preserved original news URLs and fixed date handling. Cleaned up lint issues.
-- **Checks** — Production build, lint and 80 tests passed locally. Checked 52 public routes and the homepage and ticket links in Chromium at 1440 and 390 px, including mobile menu. No transactions or real submissions.
-- **Deployment** — Production revision 1b008ac and automated handoff f350a5c reached READY. Live crawl verified 52 routes, plus desktop and mobile home, travel, ticket, news, vendor, sponsor and guest checks. Follow-up fixes a 320 px marketplace image overflow. Rebuilt and retested home, menu and tickets at 320 and 768 px locally.
-- **Decisions / open items** — No changes to external Ticketleap settings, payments or contractual terms. Verify organizer refund/transfer terms and recheck fees if pricing changes. Event parking, access routes, final floor plan and daily hours remain separate from venue confirmation.
-- **Next** — Verify final narrow-screen patch on production. Hold Phase 1B until requested.
+- **Current phase** — Phase 1B, homepage and navigation, 2026-12-29.
+- **Completed** — Original Kansas-inspired festival illustration, responsive desktop and mobile navigation, up-front admission and family pricing, venue and news links, six experience previews, published guest and exhibitor highlights, partner recognition, exhibitor and talent calls to action, signup and countdown. Retained Phase 1A venue facts and ticket routing.
+- **Checks** — Local production build, lint and 80 automated tests passed. The public crawl reached 52 pages. Tested ticket links, vendor applications, sponsorship, guest inquiries and panel proposals at 390 and 1440 px without submitting. Fixed experience card overflow at 1024 px. Navigation, image loading and width checks passed in Chromium at 320, 390, 768, 900, 1024 and 1440 px.
+- **Deployment** — Awaiting live verification at commit time.
+- **Decisions** — Used an original illustrated hero instead of implying prior event footage. Only approved public directory records populate the lineup and partner sections. Payment settings, prices and publication rules unchanged.
+- **Open items** — No payment or real form submission tests. Ticketleap description and refund terms remain external. Confirm future lineup presentation when entries are approved.
+- **Next** — Verify production and wait for Phase 1C authorization.
 
 ## Repository activity
 

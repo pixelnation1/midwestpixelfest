@@ -127,22 +127,7 @@ export function isEventSchemaReady(value = event): boolean {
   return Boolean(value.startDate && value.endDate);
 }
 
-/** Attendee-facing desktop nav. Tickets is a separate CTA. Home is the logo. */
-export const navItems = [
-  { href: "/#explore", label: "Explore" },
-  { href: "/gaming", label: "Gaming" },
-  { href: "/cosplay", label: "Cosplay" },
-  { href: "/panels", label: "Panels" },
-  { href: "/merch", label: "Merch" },
-  { href: "/guests", label: "Guests" },
-  { href: "/vendors", label: "Vendors" },
-  { href: "/exhibitors", label: "Exhibitors" },
-  { href: "/sponsors", label: "Sponsors" },
-  { href: "/schedule", label: "Schedule" },
-  { href: "/info", label: "Info" },
-] as const;
-
-/** A dedicated mobile Info accordion and the desktop /info hub use these links. */
+/** Attendee information links for the information hub. */
 export const infoLinks = [
   { href: "/info", label: "Info Overview" },
   { href: "/press", label: "Press & Media Credentials" },
@@ -164,13 +149,6 @@ export const infoLinks = [
   { href: "/cosplay", label: "Cosplay Information" },
   { href: "/cosplay/contest", label: "Cosplay Contest & Registration" },
   { href: "/contact", label: "Contact Us" },
-] as const;
-
-export const mobileMoreLinks = [
-  { href: "/about", label: "About" },
-  { href: "/news", label: "News" },
-  { href: "/volunteer", label: "Volunteer" },
-  { href: "/press", label: "Press" },
 ] as const;
 
 export const socialLinks = [

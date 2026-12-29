@@ -327,3 +327,16 @@ body {
     transform: none;
   }
 }
+
+/* Shared admission action in the masthead and on the homepage. */
+a.fest-ticket {
+  background: #ffda51;
+  color: #101028;
+  font: 700 1rem var(--font-barlow), sans-serif;
+  letter-spacing: .015em;
+  text-transform: none;
+  border-radius: 5px;
+  box-shadow: none;
+  padding-inline: 1.35rem;
+}
+a.fest-ticket:hover {background:#ffe78a;box-shadow:none}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SiteLogo } from "@/components/brand/SiteLogo";
-import { PixelSkyline } from "@/components/retro/PixelSkyline";
 import { Container } from "@/components/ui/Container";
 import {
   footerGroups,
@@ -14,17 +13,8 @@ export function Footer() {
   const social = getPublishedSocialLinks();
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-line bg-ink-2">
-      <div className="pointer-events-none absolute inset-x-0 top-0">
-        <PixelSkyline />
-      </div>
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 opacity-40"
-        aria-hidden="true"
-      >
-        <div className="hero-floor h-full w-full" />
-      </div>
-      <Container className="relative grid gap-10 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative mt-auto overflow-hidden border-t border-line bg-[#070716]">
+      <Container className="relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link
             href="/"
@@ -53,7 +43,7 @@ export function Footer() {
           <p className="mt-1 text-sm text-muted">{site.venueLabel}</p>
           <a
             href={`mailto:${site.contactEmail}`}
-            className="mt-3 inline-block text-sm text-cyan transition-colors hover:text-magenta"
+            className="mt-3 inline-block break-all text-sm text-cyan transition-colors hover:text-magenta"
           >
             {site.contactEmail}
           </a>
@@ -64,12 +54,12 @@ export function Footer() {
             <p className="font-display text-sm uppercase tracking-[0.2em] text-paper">
               {group.heading}
             </p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:block sm:space-y-2">
               {group.links.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted transition-colors hover:text-magenta"
+                    className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-gold sm:min-h-0 sm:text-base"
                   >
                     {item.label}
                   </Link>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CRTPanel } from "@/components/retro/CRTPanel";
 import { event, site } from "@/lib/site";
 
 type Remaining = {
@@ -9,13 +8,20 @@ type Remaining = {
   hours: number;
   minutes: number;
   started: boolean;
+  ended?: boolean;
 };
 
 function remainingFrom(now: number): Remaining {
   const target = Date.parse(event.startDate);
   const diff = target - now;
   if (!Number.isFinite(target) || diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, started: true };
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      started: true,
+      ended: now > Date.parse(event.endDate),
+    };
   }
   return {
     days: Math.floor(diff / 86_400_000),
@@ -44,17 +50,18 @@ export function ArcadeCountdown() {
   const minutes = remaining ? pad(remaining.minutes, 2) : "--";
 
   return (
-    <CRTPanel label="Arcade timer · decorative">
+    <div className="rounded-lg border border-white/15 bg-[#0b0c22] px-4 py-8">
       <p className="sr-only">
-        Midwest Pixel Fest begins {site.dateLongLabel} at 10:00 AM in {site.location}.
+        Midwest Pixel Fest is scheduled to open {event.doorsLabel} on October
+        16, 2027 in {site.location}.
       </p>
       <div aria-hidden="true" className="text-center">
-        <p className="font-pixel text-[11px] uppercase tracking-[0.28em] text-magenta">
-          Player 1 ready
+        <p className="text-sm font-semibold uppercase tracking-[0.15em] text-paper">
+          Countdown to opening day
         </p>
         {remaining?.started ? (
           <p className="mt-4 font-display text-3xl uppercase tracking-wide text-gold">
-            The weekend is here
+            {remaining.ended ? "Thanks for joining us" : "The weekend is here"}
           </p>
         ) : (
           <div className="mt-5 grid grid-cols-3 gap-3">
@@ -64,17 +71,17 @@ export function ArcadeCountdown() {
           </div>
         )}
       </div>
-    </CRTPanel>
+    </div>
   );
 }
 
 function ScoreCell({ value, unit }: { value: string; unit: string }) {
   return (
-    <div className="border border-line bg-ink/60 px-1 py-3">
-      <p className="font-pixel text-2xl tabular-nums text-gold sm:text-3xl">{value}</p>
-      <p className="mt-1 font-pixel text-[9px] uppercase tracking-[0.18em] text-cyan">
-        {unit}
+    <div className="px-1 py-2">
+      <p className="font-display text-4xl tabular-nums text-gold sm:text-5xl">
+        {value}
       </p>
+      <p className="mt-3 text-sm text-paper">{unit}</p>
     </div>
   );
 }

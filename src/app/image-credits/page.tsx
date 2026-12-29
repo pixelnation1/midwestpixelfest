@@ -19,9 +19,12 @@ export default function ImageCreditsPage() {
       title="Image Credits"
       intro="Some photographs on this website illustrate the atmosphere we're building for our first Midwest Pixel Fest in 2027. They are not photos from a past Pixel Fest."
     >
+      <ContentSection title="Festival artwork">
+        <p>The homepage features an original AI-generated pixel art illustration inspired by the Kansas prairie. The town and characters are fictional.</p>
+      </ContentSection>
       <ContentSection title="Arcade photography">
         <p>
-          The arcade image used on our homepage and guest pages is{" "}
+          The arcade photograph used on this site is{" "}
           <a
             href="https://commons.wikimedia.org/wiki/File:Retrovolt_Arcade_2017_-_Arcade_Machines_1.jpg"
             className="text-cyan"
