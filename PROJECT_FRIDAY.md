@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1C, ticket sales and checkout, 2026-12-29.
 - **Completed** — Homepage links to each pass, illustrated admission page, mixed group cost calculator, kids admission guidance, fee breakdown, mobile checkout shortcut and ticket FAQ. Preserved venue updates and Phase 1B navigation.
 - **Checks** — Build, lint and 83 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px tested quantity changes, child guidance, FAQ and links.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel production d541d1c and 18a0761 READY. All six widths verified live, 52 public routes passed, Ticketleap prices and 3% fee verified through the live link at 390 and 1440 px.
 - **Decisions** — Prices match the public listing. Subtotals include service fees. Ticketleap applies the 3% fee and takes selections separately. No financial or policy changes.
 - **Open items** — Payment not tested. Organizer access needed to publish docs/ticketleap-2027.md. Confirm refund and transfer rules with organizer before publishing any promises.
-- **Next** — Verify production before Phase 1D vendor onboarding.
+- **Next** — Phase 1C website live. Phase 1D vendor onboarding awaits authorization.
 
 ## Repository activity
 
