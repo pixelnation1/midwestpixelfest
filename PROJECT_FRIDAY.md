@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1B, homepage and navigation, 2026-12-29.
-- **Completed** — Original Kansas-inspired festival illustration, responsive desktop and mobile navigation, up-front admission and family pricing, venue and news links, six experience previews, published guest and exhibitor highlights, partner recognition, exhibitor and talent calls to action, signup and countdown. Retained Phase 1A venue facts and ticket routing.
-- **Checks** — Local production build, lint and 80 automated tests passed. The public crawl reached 52 pages. Tested ticket links, vendor applications, sponsorship, guest inquiries and panel proposals at 390 and 1440 px without submitting. Fixed experience card overflow at 1024 px. Navigation, image loading and width checks passed in Chromium at 320, 390, 768, 900, 1024 and 1440 px.
-- **Deployment** — Vercel production e8c01be and handoff 0ca951d READY. Verified midwestpixelfest.com in Chromium at all six widths. All five paths at both desktop and mobile sizes passed, as did 52 public route checks. Mobile ticket handoff reached Ticketleap pass selection.
-- **Decisions** — Used an original illustrated hero instead of implying prior event footage. Only approved public directory records populate the lineup and partner sections. Payment settings, prices and publication rules unchanged.
-- **Open items** — No payment or real form submission tests. Ticketleap description and refund terms remain external. Confirm future lineup presentation when entries are approved.
-- **Next** — Phase 1B live. Await Phase 1C authorization.
+- **Current phase** — Phase 1C, ticket sales and checkout, 2026-12-29.
+- **Completed** — Homepage links to each pass, illustrated admission page, mixed group cost calculator, kids admission guidance, fee breakdown, mobile checkout shortcut and ticket FAQ. Preserved venue updates and Phase 1B navigation.
+- **Checks** — Build, lint and 83 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px tested quantity changes, child guidance, FAQ and links.
+- **Deployment** — Production verification pending.
+- **Decisions** — Prices match the public listing. Subtotals include service fees. Ticketleap applies the 3% fee and takes selections separately. No financial or policy changes.
+- **Open items** — Payment not tested. Organizer access needed to publish docs/ticketleap-2027.md. Confirm refund and transfer rules with organizer before publishing any promises.
+- **Next** — Verify production before Phase 1D vendor onboarding.
 
 ## Repository activity
 

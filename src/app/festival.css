@@ -121,7 +121,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-.fest-passes > div {
+.fest-passes > a {
   display: flex;
   gap: 15px;
   align-items: center;
@@ -130,7 +130,7 @@
   font-weight: 600;
   line-height: 1.25;
 }
-.fest-passes > div + div {
+.fest-passes > a + a {
   border-left: var(--rule);
 }
 .fest-passes strong {
@@ -350,11 +350,11 @@
   .fest-actions a {
     padding-inline: 18px;
   }
-  .fest-passes > div {
+  .fest-passes > a {
     gap: 8px;
     font-size: 16px;
   }
-  .fest-passes > div:last-child {
+  .fest-passes > a:last-child {
     padding-left: 10px;
   }
   .fest-passes small {
@@ -418,15 +418,15 @@
     grid-template-columns: 1fr 1fr;
     row-gap: 20px;
   }
-  .fest-passes > div {
+  .fest-passes > a {
     flex-direction: column;
     gap: 4px;
     text-align: center;
   }
-  .fest-passes > div:nth-child(3) {
+  .fest-passes > a:nth-child(3) {
     border-left: none;
   }
-  .fest-passes > div:last-child {
+  .fest-passes > a:last-child {
     padding-left: 0;
   }
   .fest-passes strong {

@@ -42,9 +42,9 @@ export function Hero() {
       </section>
       <section aria-label="Admission prices" className="fest-prices">
         <Container>
-          <Link href="/tickets" className="fest-passes">
+          <div className="fest-passes">
             {ticketProducts.map((p) => (
-              <div key={p.id}>
+              <Link key={p.id} href={`/tickets#${p.id}`}>
                 <strong>{p.priceLabel}</strong>
                 <div>
                   {p.id === "kids"
@@ -60,9 +60,9 @@ export function Hero() {
                           : "October 17"}
                   </small>
                 </div>
-              </div>
+              </Link>
             ))}
-          </Link>
+          </div>
           <p>
             {isTicketSalesOpen()
               ? "Ticketleap fees apply to paid passes."
