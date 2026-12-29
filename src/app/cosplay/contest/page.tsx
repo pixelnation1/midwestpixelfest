@@ -42,13 +42,13 @@ export default function CosplayContestPage(){
   <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
    <div className="border-l-4 border-magenta bg-panel p-6 sm:p-8">
     <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">2027 Contest Applications</p>
-    <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Show us what you've made.</h2>
-    <p className="mt-4 leading-relaxed text-muted">We're accepting proposals for individual costumes, group presentations and youth participation. First-time makers are welcome. All submissions are reviewed before places are offered; this is not a confirmed stage registration.</p>
+    <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Show us what you&apos;ve made.</h2>
+    <p className="mt-4 leading-relaxed text-muted">We&apos;re accepting proposals for individual costumes, group presentations and youth participation. First-time makers are welcome. All submissions are reviewed before places are offered; this is not a confirmed stage registration.</p>
     <Link href="/cosplay/contest/register" className="mt-7 inline-flex min-h-12 items-center justify-center bg-magenta px-7 py-3 font-display text-base uppercase tracking-widest text-ink shadow-[4px_4px_0_var(--color-cyan)] hover:bg-gold">Apply for the contest →</Link>
    </div>
    <div className="border border-cyan/30 bg-ink-2 p-6 sm:p-8">
     <p className="font-pixel text-[11px] uppercase tracking-widest text-cyan">Important 2027 planning note</p>
-    <p className="mt-4 leading-relaxed text-muted">Midwest Pixel Fest is planned for October 16–17, 2027. Webb Hall at Emporia State University is our selected venue, but the agreement is pending. Contest times, stage dimensions, capacity, judges, final rules and prizes will be confirmed later.</p>
+    <p className="mt-4 leading-relaxed text-muted">Midwest Pixel Fest is planned for October 16–17, 2027. Webb Hall at Emporia State University is our confirmed venue. Contest times, stage dimensions, capacity, judges, final rules and prizes will be confirmed later.</p>
     <p className="mt-4 text-sm text-muted">There is no contest application fee collected on this form. Submitting does not guarantee admission or a paid appearance.</p>
    </div>
   </div>
@@ -78,7 +78,7 @@ export default function CosplayContestPage(){
   <section className="mt-14" id="rules">
    <h2 className="font-display text-3xl uppercase tracking-wide text-paper">Safety & participation</h2>
    <div className="mt-5 grid gap-4 sm:grid-cols-2">
-    <div className="border border-line bg-panel p-6"><h3 className="font-display text-xl uppercase text-paper">Props and movement</h3><p className="mt-3 leading-relaxed text-muted">Functional weapons and hazardous materials are not permitted. Oversized builds may require a separate check. Onstage movement must respect the venue's eventual capacity and safety requirements.</p><Link href="/weapons-policy" className="mt-4 inline-block font-display text-sm uppercase text-cyan underline">Read the weapons policy →</Link></div>
+    <div className="border border-line bg-panel p-6"><h3 className="font-display text-xl uppercase text-paper">Props and movement</h3><p className="mt-3 leading-relaxed text-muted">Functional weapons and hazardous materials are not permitted. Oversized builds may require a separate check. Onstage movement must respect the venue&apos;s eventual capacity and safety requirements.</p><Link href="/weapons-policy" className="mt-4 inline-block font-display text-sm uppercase text-cyan underline">Read the weapons policy →</Link></div>
     <div className="border border-line bg-panel p-6"><h3 className="font-display text-xl uppercase text-paper">Respect & consent</h3><p className="mt-3 leading-relaxed text-muted">Photography consent, respectful behavior, guardian supervision for minors and event staff instructions apply to all participants. Separate photo and participation permissions may be requested after acceptance.</p><Link href="/code-of-conduct" className="mt-4 inline-block font-display text-sm uppercase text-cyan underline">Read the Code of Conduct →</Link></div>
    </div>
   </section>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerPage } from "@/components/pages/InnerPage";
 import { createPageMetadata } from "@/lib/seo";
-import { plannedVenue, site } from "@/lib/site";
+import { confirmedVenue, site } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Attendee Services & Accessibility | Midwest Pixel Fest 2027",
@@ -58,20 +58,20 @@ const topics = [
     title: "Families & care needs",
     body: [
       "Our convention is being planned as an all-ages weekend. Children 12 and under receive free admission when accompanied by a paid adult, subject to published ticket conditions.",
-      "The locations of family restrooms, diaper-changing stations, nursing or lactation spaces, stroller storage and any dedicated family area are pending venue confirmation. Plan breaks and keep your group together.",
+      "The locations of family restrooms, diaper-changing stations, nursing or lactation spaces, stroller storage and any dedicated family area are awaiting final review. Plan breaks and keep your group together.",
     ],
   },
 ];
 
 const known = [
   "Midwest Pixel Fest is planned for October 16–17, 2027, in Emporia, Kansas.",
-  "Webb Hall inside the ESU Memorial Union is the selected venue; the signed agreement is still pending.",
+  "Webb Hall inside the ESU Memorial Union is the confirmed venue.",
   "Attendee accessibility requests can be sent to our official email and Contact page.",
   "We will follow applicable disability-access laws, including service-animal requirements.",
 ];
 
 const pending = [
-  "Signed venue agreement, final room map and entrance plan",
+  "Final room map and entrance plan",
   "Accessible parking, drop-off points, travel routes and restroom locations",
   "Accessible seating and companion seating for programmed activities",
   "Nursing, changing and family services at the event",
@@ -94,7 +94,7 @@ const questions = [
   },
   {
     q: "Where is accessible parking and check-in?",
-    a: "The exact accessible parking, drop-off, entrance and check-in plans have not been finalized. We will share verified routes after the venue booking and event layout are confirmed.",
+    a: "The exact accessible parking, drop-off, entrance and check-in plans have not been finalized. We will share verified routes after the event layout is confirmed.",
   },
   {
     q: "Will captioning or interpretation be provided?",
@@ -122,8 +122,8 @@ export default function AttendeeServicesPage() {
         <p className="font-pixel text-[11px] uppercase tracking-[.15em] text-gold">Important venue information</p>
         <h2 className="mt-3 font-display text-2xl uppercase tracking-wide text-paper">Arrangements are being finalized</h2>
         <p className="mt-3 leading-relaxed text-muted">
-          {plannedVenue.name} at {plannedVenue.institution} ({plannedVenue.streetAddress}, Emporia)
-          is our selected venue, but the venue agreement and deposit are still pending.
+          {confirmedVenue.name} at {confirmedVenue.institution} ({confirmedVenue.streetAddress}, Emporia)
+          is our confirmed venue.
           Exact accessible entrances, parking, room layouts and attendee services cannot be
           confirmed until our event arrangements are complete.
         </p>
@@ -136,7 +136,7 @@ export default function AttendeeServicesPage() {
           <p className="mt-4 flex-1 leading-relaxed text-muted">
             Email our team about the event activity or access you need help with.
             Include the day you plan to attend, if known, and your preferred way to communicate.
-            You don't need to share a diagnosis or medical records. We can discuss what is possible
+            You don&apos;t need to share a diagnosis or medical records. We can discuss what is possible
             and clearly identify any venue-dependent details.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -154,7 +154,7 @@ export default function AttendeeServicesPage() {
           <h2 className="mt-3 font-display text-2xl uppercase tracking-wide text-paper">What to include</h2>
           <ul className="mt-5 space-y-4 text-muted">
             <li className="flex gap-3"><span className="shrink-0 text-cyan">◆</span>Which activity or part of the event you want to attend</li>
-            <li className="flex gap-3"><span className="shrink-0 text-cyan">◆</span>The accommodation or assistance you're requesting</li>
+            <li className="flex gap-3"><span className="shrink-0 text-cyan">◆</span>The accommodation or assistance you&apos;re requesting</li>
             <li className="flex gap-3"><span className="shrink-0 text-cyan">◆</span>Your preferred contact method</li>
             <li className="flex gap-3"><span className="shrink-0 text-cyan">◆</span>Any timing needs for planning purposes</li>
           </ul>

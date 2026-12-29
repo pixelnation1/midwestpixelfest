@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useCallback, useState } from "react";
 import Link from "next/link";
 import { registerForTournament, type TournamentSignupState } from "@/app/actions/tournament-registration";
 import type { TournamentPublic } from "@/lib/tournaments/model";
@@ -13,7 +13,12 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
   {status:"idle",message:"",fieldErrors:{}} as TournamentSignupState);
  const [submissionId,setSubmissionId]=useState("");
  // Avoid server/client hydration mismatches; generate a UUID only after mount.
- useEffect(()=>{setSubmissionId(crypto.randomUUID());},[]);
+ const initForm=useCallback((form:HTMLFormElement|null)=>{
+   if(form){
+    const id=crypto.randomUUID();
+    setSubmissionId(current=>current || id);
+   }
+ },[]);
  const [age,setAge]=useState("");
  const errors=state.fieldErrors;
  if(state.status==="success")return <div role="status" className="border border-cyan/35 bg-[#111a2e] p-6 sm:p-9">
@@ -32,7 +37,7 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
    <Link href="/tournaments" className="mt-6 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase text-cyan">Tournament directory</Link>
   </div>;
 
- return <form action={action} className="space-y-7">
+ return <form ref={initForm} action={action} className="space-y-7">
    <input type="hidden" name="submissionId" value={submissionId}/>
    <input type="hidden" name="tournamentId" value={tournament.id}/>
    <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -45,7 +50,7 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
     <p className="mt-3 text-sm leading-relaxed text-muted">
      An adult must complete this form. If a competitor is under 18,
      their parent/guardian or authorized adult representative must register and
-     confirm guardian permission. We do not ask for birthdates or minors' private contact details.
+     confirm guardian permission. We do not ask for birthdates or minors&apos; private contact details.
     </p>
    </div>
    <div className="grid gap-5 sm:grid-cols-2">
@@ -73,7 +78,7 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
       placeholder={"List the "+tournament.team_size+" participants' player nicknames; avoid sharing minors' private contact information."}/>
      <ErrorText value={errors.rosterNotes}/>
     </label>}
-   <label className={label}>Youngest competitor's age group *
+   <label className={label}>Youngest competitor&apos;s age group *
     <select name="ageBand" required value={age} onChange={e=>setAge(e.target.value)}
       className={input} aria-invalid={!!errors.ageBand}>
       <option value="" disabled>Select an age range</option>

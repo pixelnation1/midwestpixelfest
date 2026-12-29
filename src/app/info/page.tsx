@@ -38,7 +38,7 @@ const topics = [
   {
     number: "04",
     title: "Hotels, Parking & Travel",
-    description: "How to get to Emporia, our selected venue, and travel details that will be announced after the reservation is signed.",
+    description: "Get directions to Webb Hall and check parking and arrival updates.",
     href: "/travel",
     accent: "border-cyan/60",
     action: "Plan your trip",
@@ -157,7 +157,7 @@ export default function AttendeeInfoPage() {
         <p className="font-display text-lg uppercase tracking-wide text-gold">2027 venue status</p>
         <p className="mt-2 leading-relaxed text-muted">
           Midwest Pixel Fest is planned for October 16–17, 2027 in Emporia, Kansas. Webb Hall at Emporia State University
-          is our selected venue, but the reservation and venue agreement are still pending. Details such as check-in,
+          is our confirmed venue. Details such as check-in,
           parking, security screening, and food options will be updated when confirmed.
         </p>
       </div>
@@ -179,7 +179,7 @@ export default function AttendeeInfoPage() {
       </div>
       <div className="mt-12 border border-cyan/25 bg-ink-2 p-6">
         <p className="font-display text-xl uppercase tracking-wide text-paper">Looking for the weekend schedule?</p>
-        <p className="mt-2 text-muted">Programming, guest appearances and activities will be listed as they're confirmed.</p>
+        <p className="mt-2 text-muted">Programming, guest appearances and activities will be listed as they&apos;re confirmed.</p>
         <Link href="/schedule" className="mt-4 inline-flex min-h-11 items-center font-display text-sm uppercase tracking-widest text-cyan underline underline-offset-4">
           View schedule updates
         </Link>

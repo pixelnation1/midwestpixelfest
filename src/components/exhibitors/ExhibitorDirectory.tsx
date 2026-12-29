@@ -49,7 +49,7 @@ export function ExhibitorDirectory({ vendors }: { vendors: PublicVendorCard[] })
 
   if (vendors.length === 0) {
     return <div className="border border-cyan/30 bg-panel px-6 py-12 text-center sm:px-12 sm:py-16">
-      <p className="font-pixel text-[11px] uppercase tracking-[.2em] text-cyan">Lineup loading</p>
+      <p className="font-pixel text-[11px] uppercase tracking-[.2em] text-cyan">2027 exhibitors</p>
       <h2 className="mt-4 font-display text-4xl uppercase leading-tight tracking-wide text-paper sm:text-5xl">
         The marketplace is taking shape.
       </h2>

@@ -40,7 +40,7 @@ export default async function ExhibitorsPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#browse" className="inline-flex min-h-12 items-center bg-magenta px-6 py-3 font-display text-sm uppercase tracking-widest text-ink shadow-[4px_4px_0_var(--color-cyan)] hover:bg-gold">
-            Browse the lineup ↓
+            {vendors.length ? "Browse the lineup ↓" : "See marketplace updates ↓"}
           </a>
           <Link href="/vendors" className="inline-flex min-h-12 items-center border border-cyan px-6 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
             Become an exhibitor
@@ -89,10 +89,10 @@ export default async function ExhibitorsPage() {
             not sponsors or partners unless separately designated.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            Booth numbers will appear when the venue agreement and floor layout are finalized. See our{" "}
+            Booth numbers will appear when the floor layout is finalized. See our{" "}
             <Link href="/floor-map" className="text-cyan underline underline-offset-4">interactive floor map</Link>{" "}
             for published activity and booth locations.
-            Webb Hall at Emporia State University remains our selected venue, with the reservation pending.
+            Webb Hall at Emporia State University is confirmed.
           </p>
         </div>
       </Container>

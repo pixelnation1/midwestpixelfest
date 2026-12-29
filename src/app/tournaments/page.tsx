@@ -29,9 +29,7 @@ export default async function TournamentDirectoryPage(){
     arrangements, if any, will be clearly stated before signup.
    </p>
    <p className="mt-3 text-sm leading-relaxed text-muted">
-    Webb Hall at Emporia State University is our selected venue, but the signed venue
-    agreement and final room layout remain pending. Do not assume a tournament or
-    specific gaming area exists until it appears as confirmed below.
+    Webb Hall at ESU is confirmed. Check the listings below for approved games and tournament locations.
    </p>
   </div>
   <TournamentDirectory tournaments={events}/>

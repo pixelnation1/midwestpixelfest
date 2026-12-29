@@ -12,7 +12,7 @@ import { getTicketAction } from "@/lib/tickets";
 export const metadata: Metadata = createPageMetadata({
   title: "Cosplay at Midwest Pixel Fest | Contests, Meetups & Community",
   description:
-    "Cosplay at Midwest Pixel Fest 2027 in Emporia, Kansas: a planned contest, meetups, photo space, and community floor. Full rules will be posted once the venue is confirmed.",
+    "Cosplay at Midwest Pixel Fest 2027 in Emporia, Kansas: a planned contest, meetups, photo space, and community floor. Full rules will be posted after final review.",
   path: "/cosplay",
 });
 
@@ -52,7 +52,7 @@ export default function CosplayPage() {
 
       <ContentSection id="contest" title="Cosplay contest">
         <p>
-          We're collecting individual, group and youth cosplay contest applications for
+          We&apos;re collecting individual, group and youth cosplay contest applications for
           organizer review. Explore provisional divisions, judging considerations, and
           participation guidelines. The final awards, stage schedule, eligibility and
           venue-specific rules will be published once confirmed.
@@ -83,7 +83,7 @@ export default function CosplayPage() {
       <ContentSection id="rules" title="Cosplay safety">
         <p>
           Help make the weekend welcoming for everyone. Full prop and replica
-          procedures are still pending venue confirmation. Read the
+          procedures are still awaiting final review. Read the
           <Link href="/weapons-policy" className="ml-1 text-cyan underline underline-offset-4">preliminary Weapons & Props Policy</Link>
           before building your costume. Start with these essentials:
         </p>

@@ -43,9 +43,7 @@ export function buildSponsorSquareInvoiceSummary(record: SponsorshipRecord): str
   lines.push("Event:");
   lines.push(site.dateLabel);
   lines.push(site.location);
-  if (!event.venue) {
-    lines.push("Venue TBA");
-  }
+  lines.push(event.venue.name);
   lines.push("");
   lines.push("Payment Due:");
   lines.push(due);

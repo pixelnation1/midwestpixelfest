@@ -38,7 +38,7 @@ export function CosplayContestForm(){
  const errors=state.fieldErrors;
  if(state.status==="success")return <div role="status" className="border border-cyan/40 bg-[#11172a] p-7 sm:p-10">
   <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">Application received</p>
-  <h2 className="mt-3 font-display text-3xl uppercase text-paper">You're in the review queue!</h2>
+  <h2 className="mt-3 font-display text-3xl uppercase text-paper">You&apos;re in the review queue!</h2>
   <p className="mt-4 leading-relaxed text-muted">{state.message}</p>
   {state.reference&&<p className="mt-5 border border-cyan/30 bg-ink p-4 font-display text-lg text-cyan">Reference: {state.reference}</p>}
   <p className="mt-4 text-sm leading-relaxed text-muted">Keep your reference. We will contact selected applicants when the contest rules, schedule and venue arrangements are finalized.</p>
@@ -49,7 +49,7 @@ export function CosplayContestForm(){
   <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="cos-fax">Leave blank</label><input id="cos-fax" name="fax_number" type="text" tabIndex={-1} autoComplete="off"/></div>
   {state.status==="error"&&<p role="alert" className="border border-magenta/50 bg-magenta/10 p-4 text-paper">{state.message}</p>}
   <Section number="01" title="Adult contact information">
-   <p className="text-sm leading-relaxed text-muted">An adult age 18+ must submit this form, including registrations for children or teen groups. Please do not enter a minor's private contact information.</p>
+   <p className="text-sm leading-relaxed text-muted">An adult age 18+ must submit this form, including registrations for children or teen groups. Please do not enter a minor&apos;s private contact information.</p>
    <div className="grid gap-5 sm:grid-cols-2">
     <Input name="contactName" label="Adult applicant / guardian name" errors={errors} required/>
     <Input name="email" label="Adult contact email" type="email" maxLength={254} errors={errors} required/>
@@ -71,7 +71,7 @@ export function CosplayContestForm(){
    </div>
    {(ageBand==="child"||ageBand==="teen")&&<div className="border-l-4 border-gold bg-ink-2 p-5">
     <p className="font-display text-lg uppercase text-gold">Guardian permission required</p>
-    <p className="mt-2 text-sm leading-relaxed text-muted">For minors, an adult must be the parent/legal guardian or an adult group representative who has permission from every minor participant's guardian. Final participation may require a separately signed consent form.</p>
+    <p className="mt-2 text-sm leading-relaxed text-muted">For minors, an adult must be the parent/legal guardian or an adult group representative who has permission from every minor participant&apos;s guardian. Final participation may require a separately signed consent form.</p>
     <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper/90"><input type="checkbox" name="guardianAck" required className="mt-1 h-5 w-5 shrink-0 accent-cyan"/><span>I confirm the guardian permission described above, and understand final youth eligibility and stage rules are still pending.</span></label>
     <ErrorText error={errors.guardianAck}/>
    </div>}

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createSupabaseServiceClient } from "@/lib/supabase/admin";
-import type { FloorMapRecord, FloorPinRecord, PublicFloorMap, PublicFloorPin } from "@/lib/floor-map/model";
+import type { FloorMapRecord, PublicFloorMap, PublicFloorPin } from "@/lib/floor-map/model";
 
 const PRIVATE_BUCKET="event-floor-plans";
 

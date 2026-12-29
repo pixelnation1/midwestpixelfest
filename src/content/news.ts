@@ -19,27 +19,53 @@ export type NewsArticle = {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "webb-hall-confirmed",
+    title: "Webb Hall confirmed for Midwest Pixel Fest 2027",
+    excerpt: "Meet us at Emporia State University on October 16–17. Tickets and vendor applications are open.",
+    publishedAt: "2026-12-29",
+    category: "Venue announcement",
+    seoTitle: "Midwest Pixel Fest confirms Webb Hall in Emporia",
+    seoDescription: "Join us October 16–17, 2027 at Webb Hall inside ESU Memorial Union, 1331 Market St., Emporia, Kansas.",
+    related: [
+      { href: "/tickets", label: "Buy Tickets" },
+      { href: "/travel", label: "Get Directions" },
+      { href: "/vendors/apply", label: "Apply to Exhibit" },
+      { href: "/sponsors", label: "Sponsor the Fest" },
+      { href: "/guests/inquiry", label: "Guest Inquiry" },
+    ],
+    body: [
+      { paragraphs: [
+        "We’ve secured Webb Hall for the first Midwest Pixel Fest. Join us Saturday and Sunday, October 16–17, 2027, inside the Memorial Union at Emporia State University, 1331 Market St., Emporia, KS 66801.",
+        "Weekend passes are $30, Saturday is $20 and Sunday is $15 before fees. Kids 12 and under get in free with a paid adult.",
+      ] },
+      { heading: "Bring your work to Emporia", paragraphs: [
+        "Vendor Hall, Artist Alley and cosplay creator applications are open. We’re also welcoming sponsor inquiries, panel proposals and guest introductions.",
+        "Check Travel for directions. We’ll post parking, accessible routes and check-in details as we finalize the layout.",
+      ] },
+    ],
+  },
+  {
     slug: "webb-hall-selected-as-planned-venue",
-    title: "Webb Hall at Emporia State University Selected for Midwest Pixel Fest 2027",
+    title: "Our venue tour at Webb Hall",
     excerpt:
-      "We've selected Webb Hall in ESU's Memorial Union as our planned home for October 16–17, 2027. Reservation is pending the final agreement and deposit.",
+      "We toured the Memorial Union at Emporia State University. December update: Webb Hall is confirmed for October 16–17, 2027.",
     publishedAt: "2026-11-06",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-29",
     category: "Venue update",
-    seoTitle: "Webb Hall Selected as Planned Midwest Pixel Fest 2027 Venue",
+    seoTitle: "Inside Webb Hall at Emporia State University",
     seoDescription:
-      "Midwest Pixel Fest 2027 has selected Webb Hall in Emporia State University's Memorial Union as its planned venue for October 16–17, 2027. Reservation pending.",
+      "See why we chose Webb Hall in Emporia for Midwest Pixel Fest 2027.",
     related: [
       { href: "/travel", label: "Plan Your Visit" },
-      { href: "/vendors", label: "Vendor Interest" },
+      { href: "/vendors", label: "Vendor Applications" },
       { href: "/sponsors", label: "Sponsorship Opportunities" },
       { href: "/tickets", label: "Buy Tickets" },
     ],
     body: [
       {
         paragraphs: [
-          "Midwest Pixel Fest is taking shape in Emporia, Kansas. Following our venue tour, we have selected Webb Hall at Emporia State University as the planned home of our inaugural convention on Saturday and Sunday, October 16–17, 2027.",
-          "Webb Hall is inside the ESU Memorial Union at 1331 Market St., Emporia, KS 66801. Our venue reservation is pending a signed agreement and deposit, so this is a venue selection announcement — not a confirmation that the space has been booked.",
+          "We chose Webb Hall after touring the Memorial Union at Emporia State University.",
+          "December 29 update: Webb Hall is confirmed for October 16–17, 2027 at 1331 Market St., Emporia, KS 66801.",
         ],
       },
       {
@@ -52,8 +78,7 @@ export const newsArticles: NewsArticle[] = [
       {
         heading: "What happens next",
         paragraphs: [
-          "We're working toward finalizing the reservation. Tickets are now available for purchase through Ticketleap via our Tickets page. Webb Hall is still our selected venue, not a confirmed booking; please review the venue notice and Ticketleap refund and transfer terms before purchasing. Vendor interest and sponsorship inquiries remain open.",
-          "We will publish an official booking confirmation and event-specific parking, access, and arrival details once the venue agreement is completed.",
+          "Tickets are available through Ticketleap. See Travel for directions and check back for event parking and arrival instructions.",
         ],
       },
     ],
@@ -63,13 +88,13 @@ export const newsArticles: NewsArticle[] = [
     slug: "midwest-pixel-fest-2027-dates-announced",
     title: "Midwest Pixel Fest 2027 Dates Announced: October 16–17",
     excerpt:
-      "Midwest Pixel Fest will be Saturday, October 16 and Sunday, October 17, 2027 in Emporia, Kansas. Venue details will follow.",
+      "Midwest Pixel Fest will be Saturday, October 16 and Sunday, October 17, 2027 in Emporia, Kansas. Webb Hall at ESU is confirmed.",
     publishedAt: "2026-08-31",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-29",
     category: "Announcement",
     seoTitle: "Midwest Pixel Fest 2027 Dates Announced: October 16–17",
     seoDescription:
-      "Midwest Pixel Fest 2027 is October 16–17 in Emporia, Kansas. Venue announcement coming later. Tickets, gaming, cosplay, and vendor details continue to roll out.",
+      "Midwest Pixel Fest 2027 is October 16–17 in Emporia, Kansas. Webb Hall at ESU is confirmed. Tickets, gaming, cosplay, and vendor details continue to roll out.",
     related: [
       { href: "/tickets", label: "Tickets" },
       { href: "/travel", label: "Travel" },
@@ -80,20 +105,20 @@ export const newsArticles: NewsArticle[] = [
       {
         paragraphs: [
           "Midwest Pixel Fest 2027 will take place Saturday, October 16 and Sunday, October 17, 2027 in Emporia, Kansas.",
-          "Public opening is currently planned for Saturday at 10:00 AM, with Sunday currently planned through 5:00 PM. Those hours can still shift with the venue.",
+          "Public opening is currently planned for Saturday at 10:00 AM, with Sunday currently planned through 5:00 PM. Final daily hours will appear on the Schedule page.",
         ],
       },
       {
-        heading: "Venue comes next",
+        heading: "Our venue",
         paragraphs: [
-          "Update (November 2026): We have selected Webb Hall inside ESU Memorial Union as our planned venue, with the reservation pending a signed agreement and deposit. See our newest venue update for details.",
+          "Webb Hall in the ESU Memorial Union is confirmed for both days.",
         ],
       },
       {
         heading: "What rolls out from here",
         paragraphs: [
-          "Update (November 7, 2026): Tickets are available for purchase through Ticketleap via our Tickets page. Webb Hall remains our selected venue with the agreement pending; review the venue notice before buying. Gaming, cosplay, collectibles, creators, vendors, and community programming continue to take shape for the weekend.",
-          "Join the update list so you hear about the venue, guests, and application windows in one place.",
+          "Visit Tickets to choose a pass. Check the schedule for programming updates.",
+          "Join the update list for guest announcements and programming news.",
         ],
       },
     ],
@@ -104,11 +129,11 @@ export const newsArticles: NewsArticle[] = [
     excerpt:
       "A new regional convention for gaming, cosplay, collectibles, and community is being built in Emporia for October 16–17, 2027.",
     publishedAt: "2026-08-31",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-29",
     category: "Announcement",
     seoTitle: "Midwest Pixel Fest Coming to Emporia, Kansas in 2027",
     seoDescription:
-      "Midwest Pixel Fest is a gaming, cosplay, and pop culture convention in Emporia, Kansas on October 16–17, 2027. Venue details will be announced here first.",
+      "Midwest Pixel Fest is a gaming, cosplay, and pop culture convention in Emporia, Kansas on October 16–17, 2027. Join us at Webb Hall at ESU.",
     related: [
       { href: "/about", label: "About" },
       { href: "/travel", label: "Travel" },
@@ -119,20 +144,20 @@ export const newsArticles: NewsArticle[] = [
       {
         paragraphs: [
           "Midwest Pixel Fest is a new regional convention being built in Emporia, Kansas for October 16–17, 2027. The weekend is meant for people who play games, wear costumes, hunt collectibles, sell their work, and show up for a packed convention floor.",
-          "This is the official site for tickets, guests, vendor applications, and travel information. Update (November 2026): Webb Hall at ESU has been selected as our planned venue; final reservation is still pending.",
+          "Find tickets, guests, vendor applications and travel information on this site.",
         ],
       },
       {
         heading: "What we can say now",
         paragraphs: [
-          "The inaugural weekend is October 16–17, 2027 in Emporia. The event is organized independently as Midwest Pixel Fest. Update (November 2026): Webb Hall at ESU is the selected venue, with the booking still pending.",
-          "If you are planning a trip from Kansas City, Wichita, Topeka, Lawrence, Manhattan, or farther into the Midwest, bookmark the Travel page. Hotel blocks and parking notes will land there after the venue is public.",
+          "The inaugural weekend is October 16–17, 2027 at Webb Hall in Emporia. Midwest Pixel Fest is independently organized.",
+          "If you are planning a trip from Kansas City, Wichita, Topeka, Lawrence, Manhattan, or farther into the Midwest, bookmark the Travel page. Hotel blocks and parking notes will land there when confirmed.",
         ],
       },
       {
         heading: "What happens next",
         paragraphs: [
-          "Update (November 7, 2026): Ticket checkout is open through Ticketleap, with admission options on our Tickets page. The Webb Hall reservation is still pending; review the venue status and ticket terms before purchasing. Guest names and application windows will be posted on this News page and on the matching topic pages. Join the update list for venue, guests, and vendor news.",
+          "Ticket sales and vendor applications are open. Join the update list for guest and exhibitor announcements.",
         ],
       },
     ],
@@ -172,7 +197,7 @@ export const newsArticles: NewsArticle[] = [
         heading: "Cosplay, vendors, and the rest of the weekend",
         paragraphs: [
           "A cosplay contest is planned, along with meetups and photo-friendly space. Rules, divisions, and registration will be published on the Cosplay page.",
-          "Vendor hall and artist alley applications are not open yet. Register interest on the Vendors page. Guest names will appear on the Guests page — no placeholders dressed up as confirmations.",
+          "Vendor Hall and Artist Alley applications are open. See the Guests page for official appearance announcements.",
         ],
       },
     ],
@@ -181,12 +206,12 @@ export const newsArticles: NewsArticle[] = [
     slug: "vendor-sponsor-and-guest-announcements-are-coming",
     title: "Vendor, Sponsor and Guest Announcements Are Coming",
     excerpt:
-      "Applications are not open yet. Guest names are not public yet. Here is where those announcements will live when they are real.",
+      "Vendor applications and sponsorship inquiries are open. Find out how to participate.",
     publishedAt: "2026-08-18",
     category: "Planning",
     seoTitle: "Vendor, Sponsor & Guest Announcements | Midwest Pixel Fest",
     seoDescription:
-      "Midwest Pixel Fest vendor applications, sponsor packages, and guest announcements are not live yet. This is where they will be posted for the Emporia, Kansas convention.",
+      "Explore Midwest Pixel Fest vendor applications, sponsor packages and guest updates for Emporia, Kansas.",
     related: [
       { href: "/vendors", label: "Vendors" },
       { href: "/sponsors", label: "Sponsors" },
@@ -196,21 +221,20 @@ export const newsArticles: NewsArticle[] = [
     body: [
       {
         paragraphs: [
-          "If you want a table, a partnership, or a name on the guest list, the honest status is the same: nothing is open for applications or confirmations yet.",
+          "Apply for vendor space, explore a partnership or introduce yourself through Guest Inquiry.",
           "That is intentional. We would rather publish a real window than collect forms we cannot answer.",
         ],
       },
       {
         heading: "Vendors and artists",
         paragraphs: [
-          "Vendor hall and artist alley applications will open on the Vendors page. Rates, booth sizes, power, load-in, and deadlines will be included with the form — not guessed in advance.",
-          "Until that form is live, register vendor interest on the Vendors page. That is not an application.",
+          "Visit Vendors to compare pricing, space options and credentials, then apply for Vendor Hall, Artist Alley or Cosplay Creator space.",
         ],
       },
       {
         heading: "Sponsors and guests",
         paragraphs: [
-          "Sponsorship categories are outlined on the Sponsors page. Packages, pricing, and a prospectus will follow. Guest announcements will be posted on the Guests page and in News, with appearance details when we have them.",
+          "Sponsorship levels and benefits are on the Sponsors page. Check Guests and News for confirmed appearances.",
           "If you are press or a creator covering the show, the Press page is where credentials and assets will be posted. Those processes are not open yet either.",
         ],
       },
@@ -239,5 +263,5 @@ export function formatNewsDate(isoDate: string): string {
     month: "long",
     day: "numeric",
     timeZone: "America/Chicago",
-  }).format(new Date(year, month - 1, day));
+  }).format(new Date(Date.UTC(year, month - 1, day, 12)));
 }

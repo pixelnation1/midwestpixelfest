@@ -82,7 +82,7 @@ export default function WeaponsPolicyPage() {
           Preliminary policy — venue review pending
         </p>
         <p className="mt-3 leading-relaxed text-paper">
-          Webb Hall at Emporia State University is our selected venue, but the venue agreement is not yet signed.
+          Webb Hall at Emporia State University is our confirmed venue.
           This is the organizer&apos;s preliminary safety policy, <strong>not a finalized or ESU-approved screening procedure</strong>.
           The final policy may become more restrictive to comply with the venue, applicable law and event security requirements.
           We will publish updates before the convention.

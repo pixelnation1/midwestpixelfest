@@ -35,7 +35,7 @@ export function TicketCta({
   ticketType,
 }: TicketCtaProps) {
   // Only the Tickets page may link directly to checkout. All other ticket
-  // CTAs route through the venue-status and travel notice first.
+  // CTAs route through the admission details first.
   const ticket = action ?? getTicketAction(
     intent === "purchase" && source === "tickets_page" ? "purchase" : "nav",
   );

@@ -128,7 +128,7 @@ export function buildSingleElimination(ids:string[]):SeedMatch[]{
  const size=2**Math.ceil(Math.log2(ids.length));
  const seeds=seededPositions(size);
  const matches:SeedMatch[]=[];
- let rounds=Math.log2(size);
+ const rounds=Math.log2(size);
  for(let r=1;r<=rounds;r++){
   const count=size/(2**r);
   for(let m=1;m<=count;m++){

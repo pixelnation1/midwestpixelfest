@@ -50,7 +50,7 @@ export function GuestExperienceDetails({guest}:{guest:PublicGuestExperience}) {
         {guest.combo_price_cents!==null&&<div className="border border-gold/40 bg-gold/5 p-4">
           <h3 className="font-display text-lg uppercase tracking-wide text-paper">Combo option</h3>
           <p className="mt-2 font-display text-xl text-gold">{formatGuestPrice(guest.combo_price_cents)}</p>
-          <p className="mt-2 text-xs text-muted">See the guest's details for eligible items</p>
+          <p className="mt-2 text-xs text-muted">See the guest&apos;s details for eligible items</p>
         </div>}
       </div>:<p className="mt-6 border border-gold/35 p-4 text-sm text-gold">Autograph and photo-op options have not been announced for this guest.</p>}
       {guest.autograph_details&&<p className="mt-5 whitespace-pre-wrap text-sm leading-relaxed text-muted"><strong className="text-paper">Autograph details:</strong> {guest.autograph_details}</p>}

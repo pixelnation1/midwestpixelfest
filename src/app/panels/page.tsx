@@ -17,7 +17,7 @@ const ideas=[
 export default function PanelPage(){return <InnerPage path="/panels" eyebrow="Programming / Join the conversation" title="Panels & Programming" intro="Have an idea the Midwest gaming and pop-culture community would love? We're inviting creators, fans and first-time presenters to help shape our inaugural programming.">
  <div className="border-l-4 border-gold bg-panel px-6 py-5">
   <h2 className="font-display text-2xl uppercase tracking-wide">Panel proposals are open</h2>
-  <p className="mt-3 leading-relaxed text-muted">Submit a panel idea for October 16–17, 2027. The final schedule, room assignments, capacity and A/V arrangements depend on the pending venue agreement. Proposals are reviewed individually and do not guarantee selection, free admission, payment or travel coverage.</p>
+  <p className="mt-3 leading-relaxed text-muted">Submit a panel idea for October 16–17, 2027. The final schedule, room assignments, capacity and A/V arrangements depend on the final event layout. Proposals are reviewed individually and do not guarantee selection, free admission, payment or travel coverage.</p>
   <Link href="/panels/submit" className="mt-6 inline-flex min-h-12 items-center bg-magenta px-6 py-3 font-display text-base uppercase tracking-widest text-ink hover:bg-gold">Propose a panel →</Link>
  </div>
  <section className="mt-12">

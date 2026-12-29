@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { VisitChecklist } from "@/components/first-timers/VisitChecklist";
 import { createPageMetadata } from "@/lib/seo";
-import { site, plannedVenue, ticketProducts } from "@/lib/site";
+import { site, confirmedVenue, ticketProducts } from "@/lib/site";
 import { isTicketSalesOpen } from "@/lib/tickets";
 
 export const metadata: Metadata = createPageMetadata({
@@ -36,7 +36,7 @@ const answers = [
   { q: "Do I have to wear a costume?", a: "No. Come as you are. Cosplay is welcome, not required. A comfortable outfit and shoes are a great choice for your first visit." },
   { q: "Can I bring my children?", a: "Yes. The event is being planned for all ages. Children 12 and under have free admission with a paid adult; check the Tickets page for any updates to admission terms. Children should remain with their responsible adult." },
   { q: "Are guest autographs, photos, and tournaments included?", a: "Not necessarily. Any special autograph, photo, tournament, or workshop pricing will be published with its official listing. Do not assume those activities are part of general admission." },
-  { q: "Where will I park and check in?", a: "Exact entry doors, check-in procedures, parking lots, and any accessibility routes will be published after the venue agreement and event operating plan are finalized." },
+  { q: "Where will I park and check in?", a: "Exact entry doors, check-in procedures, parking lots, and any accessibility routes will be published after the event operating plan is finalized." },
   { q: "Can I bring a cosplay prop?", a: "Functional weapons are not allowed. Prop inspection and replica rules will be published with the final cosplay policy. Contact the organizers before bringing anything you are unsure about." },
   { q: "What if I need an accommodation or have a question?", a: "Please contact the Midwest Pixel Fest team in advance. We can help you plan around available information and will publish confirmed accessibility and attendee-service details as they are finalized." },
 ];
@@ -81,7 +81,7 @@ export default function FirstTimersGuidePage() {
             Your first <span className="text-gold">Pixel Fest</span> starts here.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/85 sm:text-xl">
-            Never been to a gaming or comic convention? You're exactly who this guide is for. From getting in the door to finding your people, here's how to make the most of your first Midwest Pixel Fest.
+            Never been to a gaming or comic convention? You&apos;re exactly who this guide is for. From getting in the door to finding your people, here&apos;s how to make the most of your first Midwest Pixel Fest.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#before-you-go" className="inline-flex min-h-12 items-center justify-center bg-cyan px-6 py-3 font-display text-sm uppercase tracking-widest text-ink transition-colors hover:bg-gold">Start your guide <span aria-hidden="true" className="ml-2">↓</span></a>
@@ -119,14 +119,14 @@ export default function FirstTimersGuidePage() {
         <section id="before-you-go" className="scroll-mt-28">
           <StepHeading number="01" eyebrow="Know the essentials" title="Before you go" />
           <p className="max-w-3xl text-lg leading-relaxed text-muted">
-            Midwest Pixel Fest 2027 is our inaugural event in Emporia, Kansas. We're building a weekend around gaming, tabletop, collectibles, cosplay, artists, and community. More details will be posted as each part of the event is confirmed.
+            Midwest Pixel Fest 2027 is our inaugural event in Emporia, Kansas. We&apos;re building a weekend around gaming, tabletop, collectibles, cosplay, artists, and community. More details will be posted as each part of the event is confirmed.
           </p>
           <div className="mt-6 border-l-4 border-gold bg-panel p-5 sm:p-7">
-            <h3 className="font-display text-xl uppercase tracking-wide text-gold">Venue update — please read before booking travel</h3>
+            <h3 className="font-display text-xl uppercase tracking-wide text-gold">Where to go</h3>
             <p className="mt-3 leading-relaxed text-paper/85">
-              {plannedVenue.name} at {plannedVenue.institution}, inside Memorial Union at {plannedVenue.streetAddress}, {plannedVenue.city}, {plannedVenue.region}, is our selected venue. The reservation still requires a signed agreement and deposit. Until it's confirmed, avoid making nonrefundable hotel or travel arrangements.
+              {confirmedVenue.name} at {confirmedVenue.institution}, inside Memorial Union at {confirmedVenue.streetAddress}, {confirmedVenue.city}, {confirmedVenue.region}, is our confirmed venue.
             </p>
-            <p className="mt-3 text-sm text-muted">We'll publish verified entry, parking, accessibility, and hotel information on the <InlineLink href="/travel">Travel page</InlineLink>.</p>
+            <p className="mt-3 text-sm text-muted">We&apos;ll publish verified entry, parking, accessibility, and hotel information on the <InlineLink href="/travel">Travel page</InlineLink>.</p>
           </div>
         </section>
 
@@ -135,7 +135,7 @@ export default function FirstTimersGuidePage() {
         <section id="tickets" className="scroll-mt-28">
           <StepHeading number="02" eyebrow="Your admission" title="Tickets & checking in" />
           <p className="max-w-3xl leading-relaxed text-muted">
-            Start at our <InlineLink href="/tickets">official Tickets page</InlineLink>. {ticketsOpen ? "Admission is currently offered through Ticketleap, with a venue reservation notice displayed before checkout." : "Ticket types and prices are available to review; online sales are temporarily on hold."} Save your purchase confirmation where you can find it on event day. The exact check-in location, credentials, and entry process are still being planned.
+            Start at our <InlineLink href="/tickets">official Tickets page</InlineLink>. {ticketsOpen ? "Admission is currently offered through Ticketleap." : "Ticket types and prices are available to review; online sales are temporarily on hold."} Save your purchase confirmation where you can find it on event day. The exact check-in location, credentials, and entry process are still being planned.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {ticketProducts.map((item) => (
@@ -146,7 +146,7 @@ export default function FirstTimersGuidePage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm text-muted">Ticketleap fees may apply. Capacity and event details depend on the finalized venue agreement. Review refund and transfer terms before purchase.</p>
+          <p className="mt-4 text-sm text-muted">Ticketleap fees may apply. Review refund and transfer terms before purchase.</p>
         </section>
 
         <div className="my-12 border-t border-line" />
@@ -156,7 +156,7 @@ export default function FirstTimersGuidePage() {
           <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
             <div>
               <p className="leading-relaxed text-muted">Emporia is right on the I-35 corridor and is an easy place to plan a road trip from communities across Kansas. When you arrive, look for the official event entrance and attendee instructions we will publish closer to the show.</p>
-              <p className="mt-4 leading-relaxed text-muted">Exact parking lots, check-in times, wristbands or badges, bag rules, and any early pickup options have <strong className="text-paper">not</strong> been finalized. We'll share those details when we can verify them.</p>
+              <p className="mt-4 leading-relaxed text-muted">Exact parking lots, check-in times, wristbands or badges, bag rules, and any early pickup options have <strong className="text-paper">not</strong> been finalized. We&apos;ll share those details when we can verify them.</p>
               <Link href="/travel" className="mt-6 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan hover:text-ink">Travel and parking updates ↗</Link>
             </div>
             <div className="relative min-h-[220px] overflow-hidden border border-line">
@@ -169,7 +169,7 @@ export default function FirstTimersGuidePage() {
 
         <section id="what-to-do" className="scroll-mt-28">
           <StepHeading number="04" eyebrow="Find your lane" title="What do you do at a con?" />
-          <p className="mb-7 max-w-3xl leading-relaxed text-muted">There isn't a correct way to enjoy your first convention. Start with the things you love, check the schedule when it's published, and give yourself time to discover something new. Activities and participating guests will be confirmed individually.</p>
+          <p className="mb-7 max-w-3xl leading-relaxed text-muted">There isn&apos;t a correct way to enjoy your first convention. Start with the things you love, check the schedule when it&apos;s published, and give yourself time to discover something new. Activities and participating guests will be confirmed individually.</p>
           <div className="grid gap-4 md:grid-cols-2">
             {experiences.map((item) => (
               <article key={item.number} className="flex flex-col border border-line bg-panel p-6">
@@ -182,7 +182,7 @@ export default function FirstTimersGuidePage() {
           </div>
           <div className="mt-6 border border-cyan/25 bg-ink-2 p-5">
             <h3 className="font-display text-xl uppercase tracking-wide">Guests, panels & signings</h3>
-            <p className="mt-2 text-muted">Our guest lineup and programming are still being developed. Some meet-and-greets, autographs, photos, tournaments, or workshops may have additional charges or capacity limits. We'll label those details on official listings before the event.</p>
+            <p className="mt-2 text-muted">Our guest lineup and programming are still being developed. Some meet-and-greets, autographs, photos, tournaments, or workshops may have additional charges or capacity limits. We&apos;ll label those details on official listings before the event.</p>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
               <InlineLink href="/guests">Guest announcements</InlineLink>
               <InlineLink href="/schedule">Schedule updates</InlineLink>
@@ -199,12 +199,12 @@ export default function FirstTimersGuidePage() {
               <Image src="/images/cosplay/cosplay-convention-hall.jpg" alt="Cosplayer wearing a handmade costume at a convention" fill sizes="(min-width: 1024px) 360px, 100vw" className="object-cover object-center" />
             </div>
             <div>
-              <p className="leading-relaxed text-muted">Whether your costume took six months or you're wearing your favorite gaming shirt, you'll fit right in. A cosplay contest and community meetups are planned, with specific rules and times to come.</p>
+              <p className="leading-relaxed text-muted">Whether your costume took six months or you&apos;re wearing your favorite gaming shirt, you&apos;ll fit right in. A cosplay contest and community meetups are planned, with specific rules and times to come.</p>
               <ul className="mt-5 space-y-3 text-paper/90">
                 <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>Ask permission before photographing anyone.</li>
-                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>Don't touch costumes, props, or other attendees without consent.</li>
-                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>Functional weapons aren't allowed. Read our <Link href="/weapons-policy" className="text-cyan underline underline-offset-4">Weapons & Props Policy</Link> for preliminary guidance; final venue procedures are forthcoming.</li>
-                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>You don't need a costume to enjoy cosplay.</li>
+                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>Don&apos;t touch costumes, props, or other attendees without consent.</li>
+                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>Functional weapons aren&apos;t allowed. Read our <Link href="/weapons-policy" className="text-cyan underline underline-offset-4">Weapons & Props Policy</Link> for preliminary guidance; final venue procedures are forthcoming.</li>
+                <li className="flex gap-3"><span className="text-magenta" aria-hidden="true">◆</span>You don&apos;t need a costume to enjoy cosplay.</li>
               </ul>
               <p className="mt-5"><InlineLink href="/cosplay">Cosplay details and rules</InlineLink></p>
             </div>
@@ -234,7 +234,7 @@ export default function FirstTimersGuidePage() {
             Have accessibility or family-service questions? <InlineLink href="/attendee-services">Read the Attendee Services & Accessibility guide</InlineLink>.
           </p>
           <p className="mt-5 text-sm text-muted">
-            Want more to do while you're here? <InlineLink href="/visit-emporia">Explore our Visit Emporia guide</InlineLink>.
+            Want more to do while you&apos;re here? <InlineLink href="/visit-emporia">Explore our Visit Emporia guide</InlineLink>.
           </p>
           <p className="mt-5 text-sm text-muted">Questions about accommodations, family planning, or event policies? <InlineLink href="/contact">Contact the Midwest Pixel Fest team.</InlineLink></p>
         </section>

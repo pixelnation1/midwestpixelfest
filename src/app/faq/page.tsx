@@ -21,7 +21,7 @@ export default function FaqPage() {
       breadcrumbLabel="FAQ"
       eyebrow="Questions"
       title="FAQ"
-      intro="Our planned venue is Webb Hall at Emporia State University. The reservation is pending final agreement, while ticket prices and event dates are already published. Find the current answers here."
+      intro="Webb Hall at Emporia State University is confirmed for October 16–17, 2027. Find answers about tickets, travel and participation."
       after={<EmailSignup />}
     >
       <JsonLd data={buildFaqPageJsonLd()} />

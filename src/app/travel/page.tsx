@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = createPageMetadata({
   title: "Travel to Midwest Pixel Fest | Emporia, Kansas",
   description:
-    "Plan your trip to Midwest Pixel Fest 2027, October 16–17, at our selected venue: Webb Hall, ESU Memorial Union, 1331 Market St., Emporia, KS. Reservation pending final agreement.",
+    "Plan your trip to Midwest Pixel Fest 2027, October 16–17, at our venue: Webb Hall, ESU Memorial Union, 1331 Market St., Emporia, KS.",
   path: "/travel",
 });
 
@@ -24,11 +24,11 @@ const fromCities = [
   },
   {
     name: "Wichita",
-    note: "A common I-35 approach from the southwest. Details about ESU Memorial Union parking and hotels will follow after booking.",
+    note: "A common I-35 approach from the southwest. Details about ESU Memorial Union parking and hotels will be posted here.",
   },
   {
     name: "Topeka",
-    note: "A regional trip to Emporia along the I-35 corridor. Webb Hall at ESU is our selected venue.",
+    note: "A regional trip to Emporia along the I-35 corridor. Webb Hall at ESU is our venue.",
   },
   {
     name: "Lawrence",
@@ -40,7 +40,7 @@ const fromCities = [
   },
   {
     name: "Surrounding Midwest",
-    note: "Emporia is a regional meeting point, not only a hometown show. Overnight and parking details will follow the venue reservation.",
+    note: "Emporia is a regional meeting point, not only a hometown show. Overnight and parking details will be posted here.",
   },
 ];
 
@@ -51,22 +51,23 @@ export default function TravelPage() {
       breadcrumbLabel="Travel"
       eyebrow="Getting here"
       title="Travel to Midwest Pixel Fest"
-      intro={`${site.dateLongLabel} in ${site.location}. Our selected venue is Webb Hall at Emporia State University. Reservation pending a signed agreement and deposit.`}
+      intro={`${site.dateLongLabel} in ${site.location}. Our venue is Webb Hall at Emporia State University. Confirmed.`}
       after={<EmailSignup />}
     >
       <EventInfoPanel className="mb-10" compact />
 
-      <ContentSection title="Our selected venue: Webb Hall at ESU">
+      <ContentSection title="Our venue: Webb Hall at ESU">
         <p>
           Webb Hall is located inside the Emporia State University Memorial Union,
-          1331 Market St., Emporia, KS 66801. We have selected it as the planned
-          home for Midwest Pixel Fest 2027. The reservation is not yet finalized;
-          the booking remains pending a signed agreement and deposit.
+          1331 Market St., Emporia, KS 66801.
+        </p>
+        <p>
+          <a className="inline-flex min-h-11 items-center text-cyan underline underline-offset-4" href="https://www.google.com/maps/dir/?api=1&destination=1331+Market+St%2C+Emporia%2C+KS+66801">Get directions to Memorial Union →</a>
         </p>
         <p>
           The venue offers meeting and event facilities with food service and
           audiovisual capabilities. Room layouts, amenities, and attendee entry
-          instructions will be published after contracting with ESU.
+          instructions will be published as they are finalized.
         </p>
       </ContentSection>
 
@@ -74,7 +75,7 @@ export default function TravelPage() {
         <p>
           Most people will arrive by car. We are not listing unverified mileage
           or drive times. Use the notes below as a planning sketch, and check
-          back for finalized arrival and parking instructions after booking.
+          back for final arrival and parking instructions.
         </p>
       </ContentSection>
 
@@ -99,9 +100,9 @@ export default function TravelPage() {
 
       <ContentSection id="parking" title="Parking">
         <p>
-          We plan to use Webb Hall in the ESU Memorial Union. Exact event parking
+          Event parking
           lots, accessibility routes, and any shuttle details will be published
-          after the venue reservation and arrival arrangements are finalized.
+          once the arrival plan is approved.
         </p>
       </ContentSection>
 

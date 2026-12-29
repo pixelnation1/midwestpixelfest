@@ -99,7 +99,7 @@ export default async function AdminTournamentsPage(){
      </article>)}
     {!rows.length&&<div className="border border-line bg-panel p-7">
       <h3 className="font-display text-2xl uppercase text-paper">No tournaments created yet</h3>
-      <p className="mt-3 text-muted">Create a draft above. We won't show anything publicly until you approve it.</p>
+      <p className="mt-3 text-muted">Create a draft above. We won&apos;t show anything publicly until you approve it.</p>
      </div>}
    </div>
   </section>

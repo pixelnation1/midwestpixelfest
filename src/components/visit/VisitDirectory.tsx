@@ -28,15 +28,6 @@ const symbols: Record<VisitCategory, string> = {
   shopping: "◆",
 };
 
-const labels: Record<VisitCategory, string> = {
-  family: "Family",
-  gaming: "Games",
-  arts: "Arts",
-  dining: "Dining",
-  outdoors: "Outdoors",
-  shopping: "Shopping",
-};
-
 export function VisitDirectory() {
   const [category, setCategory] = useState<Selection>("all");
   const [search, setSearch] = useState("");

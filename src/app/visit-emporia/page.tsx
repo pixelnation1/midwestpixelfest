@@ -78,7 +78,7 @@ export default function VisitEmporiaPage() {
               Visit <span className="text-gold">Emporia.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/85 sm:text-xl">
-              You're coming for the games, creators and cosplay. Stay for great food, local shops, family outings and a whole city worth exploring.
+              You&apos;re coming for the games, creators and cosplay. Stay for great food, local shops, family outings and a whole city worth exploring.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#explore" className="inline-flex min-h-12 items-center justify-center bg-magenta px-6 py-3 font-display text-sm uppercase tracking-widest text-ink shadow-[4px_4px_0_var(--color-cyan)] hover:bg-gold">
@@ -119,7 +119,7 @@ export default function VisitEmporiaPage() {
       <section className="border-b border-line bg-ink-2">
         <Container className="py-8">
           <p className="max-w-5xl text-sm leading-relaxed text-muted sm:text-base">
-            <strong className="text-paper">Planning note:</strong> Webb Hall at Emporia State University is our selected convention venue, but the reservation is pending a signed agreement and deposit. Please avoid nonrefundable travel purchases until the booking is confirmed. For official event arrival details, use our <Link href="/travel" className="text-cyan underline underline-offset-4">Travel page</Link>.
+            <strong className="text-paper">Planning note:</strong> Webb Hall is inside ESU Memorial Union at 1331 Market St., Emporia, KS 66801. For official event arrival details, use our <Link href="/travel" className="text-cyan underline underline-offset-4">Travel page</Link>.
           </p>
         </Container>
       </section>
@@ -186,14 +186,14 @@ export default function VisitEmporiaPage() {
           </div>
           <div className="mt-9 border-l-4 border-gold bg-panel px-5 py-5">
             <p className="font-display text-xl uppercase tracking-wide text-paper">Visiting for PixelFest?</p>
-            <p className="mt-2 leading-relaxed text-muted">Any future convention-weekend discounts or official business partnerships will be announced only after they're confirmed. Businesses featured here are independent suggestions, not endorsers of the event.</p>
+            <p className="mt-2 leading-relaxed text-muted">Any future convention-weekend discounts or official business partnerships will be announced only after they&apos;re confirmed. Businesses featured here are independent suggestions, not endorsers of the event.</p>
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/travel" className="inline-flex min-h-11 items-center justify-center bg-magenta px-5 py-3 font-display text-sm uppercase tracking-widest text-ink">
               Hotels & travel
             </Link>
             <Link href="/first-timers-guide" className="inline-flex min-h-11 items-center justify-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan">
-              First-timer's guide
+              First-timer&apos;s guide
             </Link>
             <Link href="/info" className="inline-flex min-h-11 items-center justify-center border border-line px-5 py-3 font-display text-sm uppercase tracking-widest text-paper">
               All attendee info

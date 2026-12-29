@@ -26,7 +26,7 @@ export type TicketCtaIntent = "nav" | "purchase";
 
 /**
  * Nav / hero: always route through the internal Tickets page so attendees
- * see venue-booking disclosures before leaving for checkout.
+ * see admission details before leaving for checkout.
  * Purchase: "Get Tickets" when checkout is live, otherwise fallback copy.
  * Only explicit purchase actions link directly to the validated checkout URL.
  */

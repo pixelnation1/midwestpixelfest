@@ -62,7 +62,7 @@ export default async function InvitedAuthorsPage(){
     </h2>
     <p className="mt-4 leading-relaxed text-muted">
       Every great game, comic, novel and fictional universe starts with a story.
-      We're making room for the storytellers behind them—whether they're
+      We&apos;re making room for the storytellers behind them—whether they&apos;re
       established authors or newer voices with something valuable to share.
     </p>
     <div className="mt-6 border-t border-line pt-5">
@@ -71,8 +71,7 @@ export default async function InvitedAuthorsPage(){
         October 16–17, 2027 · Emporia, Kansas
       </p>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        The selected Webb Hall venue reservation and specific programming
-        space remain subject to final agreement and scheduling.
+        Webb Hall at ESU is confirmed. We will share session locations and times as the program takes shape.
       </p>
     </div>
    </div>
@@ -125,7 +124,7 @@ export default async function InvitedAuthorsPage(){
      <p className="font-pixel text-[11px] uppercase tracking-widest text-cyan">The first chapter is being written</p>
      <h3 className="mt-4 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Author announcements coming soon.</h3>
      <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted">
-      We're starting conversations with talented authors. No invited author
+      We&apos;re starting conversations with talented authors. No invited author
       appearances have been publicly confirmed yet. Only agreed, approved
       participants will be listed here.
      </p>
@@ -149,7 +148,7 @@ export default async function InvitedAuthorsPage(){
    <h2 className="font-display text-2xl uppercase tracking-wide text-paper">Interested in sharing your work?</h2>
    <p className="mt-3 max-w-3xl leading-relaxed text-muted">
     Our invited author placements are curated individually. If you are an
-    author with ideas for a panel, reading or workshop, you're welcome to
+    author with ideas for a panel, reading or workshop, you&apos;re welcome to
     introduce yourself through our guest inquiry page. This is not an
     open application or a confirmed invitation.
    </p>

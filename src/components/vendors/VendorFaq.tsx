@@ -12,7 +12,7 @@ export function VendorFaq() {
         id="vendor-faq-heading"
         eyebrow="Questions"
         title="Vendor FAQ"
-        description="What we can confirm now, and what will be published with official applications."
+        description="Find answers about applying, paying for space and preparing your booth."
         tone="cyan"
       />
       <div className="mt-10 divide-y divide-line border border-line bg-panel">

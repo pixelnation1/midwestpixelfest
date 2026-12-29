@@ -20,7 +20,7 @@ export default function CosplayRegisterPage(){
   <div className="mb-8 border-l-4 border-gold bg-panel p-6">
    <h2 className="font-display text-xl uppercase text-gold">A few things to know first</h2>
    <p className="mt-3 leading-relaxed text-muted">This is an application for organizer review, not a confirmed contest slot. Divisions, judging, eligibility, stage times, awards, venue requirements and admission terms will be finalized before selections are confirmed. Applications are currently being collected without payment.</p>
-   <p className="mt-3 text-sm text-muted">For registrants under 18, an adult must complete the form and confirm parental/guardian permission. Avoid sharing children's private contact details or medical histories.</p>
+   <p className="mt-3 text-sm text-muted">For registrants under 18, an adult must complete the form and confirm parental/guardian permission. Avoid sharing children&apos;s private contact details or medical histories.</p>
   </div>
   <div className="border border-line bg-panel p-5 sm:p-8"><CosplayContestForm/></div>
   <p className="mt-7 text-sm text-muted">Need to review the <Link href="/cosplay/contest" className="text-cyan underline">contest information</Link>, <Link href="/weapons-policy" className="text-cyan underline">prop safety guidance</Link>, or <Link href="/attendee-services" className="text-cyan underline">accessibility resources</Link>? Those details are available before submitting.</p>

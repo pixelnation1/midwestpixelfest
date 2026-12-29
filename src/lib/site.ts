@@ -21,12 +21,9 @@ export type Venue = {
 /**
  * Confirmed public event facts.
  *
- * event.venue stays null until a signed venue agreement is in place.
- * plannedVenue reflects the venue selected after the site tour, not a booking.
- * ticketUrl: public checkout link. Venue booking remains pending, and all
- * purchase flows must show that disclosure before leaving for checkout.
+ * Venue confirmed by the organizer on December 29, 2026.
  */
-export const plannedVenue = {
+export const confirmedVenue = {
   name: "Webb Hall",
   institution: "Emporia State University",
   building: "Memorial Union",
@@ -34,7 +31,7 @@ export const plannedVenue = {
   city: "Emporia",
   region: "KS",
   postalCode: "66801",
-  status: "reservation pending" as const,
+  status: "confirmed" as const,
 } as const;
 
 export const event = {
@@ -45,7 +42,14 @@ export const event = {
   endDate: "2027-10-17T17:00:00-05:00",
   doorsLabel: "Saturday at 10:00 AM",
   closeLabel: "Sunday at 5:00 PM",
-  venue: null as Venue | null,
+  venue: {
+    name: `${confirmedVenue.name}, ${confirmedVenue.building}, ${confirmedVenue.institution}`,
+    streetAddress: confirmedVenue.streetAddress,
+    addressLocality: confirmedVenue.city,
+    addressRegion: confirmedVenue.region,
+    postalCode: confirmedVenue.postalCode,
+    addressCountry: "US",
+  } satisfies Venue,
   ticketUrl:
     "https://events.ticketleap.com/tickets/midwestpixelfest/midwest-pixel-fest-2027",
 };
@@ -99,10 +103,10 @@ export const site = {
   year: event.year,
   dateLabel: "October 16–17, 2027",
   dateLongLabel: "Saturday, October 16 – Sunday, October 17, 2027",
-  venueLabel: "Webb Hall at Emporia State University — selected venue; reservation pending",
+  venueLabel: event.venue.name,
   tagline: "Gaming • Cosplay • Collectibles • Community",
   description:
-    "Midwest Pixel Fest is a gaming, cosplay, collectibles, and pop-culture convention planned for Webb Hall at Emporia State University in Emporia, Kansas on October 16–17, 2027. Venue reservation pending.",
+    "Join Midwest Pixel Fest at Webb Hall in Emporia State University’s Memorial Union, October 16–17, 2027, for gaming, cosplay and collectibles in Emporia, Kansas.",
   defaultTitle:
     "Midwest Pixel Fest 2027 | Gaming, Cosplay & Pop Culture Convention in Kansas",
   siteUrl,
@@ -377,7 +381,7 @@ export function getFaqs() {
     {
       question: "Where is Midwest Pixel Fest?",
       answer:
-        "We have selected Webb Hall inside Emporia State University\u0027s Memorial Union, 1331 Market St., Emporia, KS 66801, as our planned venue. The reservation is pending a signed agreement and deposit; we will confirm the booking once completed.",
+        "Webb Hall, Memorial Union, Emporia State University, 1331 Market St., Emporia, KS 66801. Check the Travel page for directions and parking updates.",
     },
     {
       question: "How much are tickets?",
@@ -386,8 +390,8 @@ export function getFaqs() {
     {
       question: "Are tickets available yet?",
       answer: ticketsLive
-        ? "Yes. Tickets can be purchased through the Tickets page and Ticketleap. Webb Hall is our selected venue, but the reservation is still pending a signed agreement and deposit. Please review the venue status and refund/transfer terms before purchasing, and avoid nonrefundable travel arrangements until the booking is confirmed."
-        : "Ticket types and prices are posted on the Tickets page. Ticket sales are temporarily on hold while we finalize the venue agreement. Join the update list for the next announcement.",
+        ? "Yes. Choose your pass on Ticketleap through our Tickets page. Add a free ticket for each child age 12 or younger attending with a paid adult."
+        : "Online sales are temporarily on hold. Check the Tickets page for updates.",
     },
     {
       question: "Is Midwest Pixel Fest family-friendly?",
@@ -457,12 +461,12 @@ export function getFaqs() {
     {
       question: "Is parking available?",
       answer:
-        "Venue-specific parking, lots, and any shuttle notes will be posted on the Travel page after the venue is confirmed.",
+        "We will publish event parking lots, drop-off points and accessible routes on the Travel page when those arrangements are final.",
     },
     {
       question: "Are refunds available?",
       answer:
-        "Refund and transfer terms are shown during Ticketleap checkout. Midwest Pixel Fest will publish any additional ticket policy on the Tickets page if one is confirmed.",
+        "Review the terms for your Ticketleap order. For refund, transfer, postponement or cancellation questions, contact the organizer through Ticketleap or our Contact page before buying.",
     },
     {
       question: "Can I bring cosplay props?",
@@ -472,12 +476,12 @@ export function getFaqs() {
     {
       question: "Will there be food?",
       answer:
-        "The planned venue, ESU Memorial Union, has on-site food service. Any event-specific food arrangements will be announced after the reservation and catering details are finalized.",
+        "ESU Memorial Union has food service. We will share event dining options and hours when confirmed.",
     },
     {
       question: "Is the event accessible?",
       answer:
-        "Accessibility information — including entry, seating, and service details we can commit to — will be published after the venue is confirmed. If you have a question before that, use the Contact page or the update list.",
+        "See Attendee Services for current access information. Contact us in advance about accommodations while we finalize event routes and seating.",
     },
     {
       question: "Who is organizing the event?",

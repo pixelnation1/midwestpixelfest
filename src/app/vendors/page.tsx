@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ScenePhoto } from "@/components/media/ScenePhoto";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -88,9 +89,9 @@ export default function VendorsPage() {
           Invited programming is not a standard paid booth application; table space,
           book sales and other arrangements are agreed on individually.
         </p>
-        <a href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
+        <Link href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
           Learn about invited author guests →
-        </a>
+        </Link>
       </div>
 
       <VendorHallVsAlley />

@@ -11,7 +11,7 @@ export function VendorDetailsComing() {
       <SectionHeading
         id="vendor-details-heading"
         eyebrow="Vendor packet"
-        title="More vendor details coming with applications"
+        title="What the vendor packet will cover"
         description={
           vendorPricingPublished
             ? "Space sizes, published prices, and included credentials are listed above. Furniture, electricity, load-in, and other venue-dependent policies will be released with the official vendor packet."

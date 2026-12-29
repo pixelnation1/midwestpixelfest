@@ -29,7 +29,7 @@ export default function AboutPage() {
       breadcrumbLabel="About"
       eyebrow="The fest"
       title="About Midwest Pixel Fest"
-      intro={`${site.name} is a gaming, cosplay, collectibles, and pop-culture convention coming to ${site.location} on ${site.dateLabel}. Webb Hall at Emporia State University is our selected venue, with the reservation still pending.`}
+      intro={`${site.name} is a gaming, cosplay, collectibles, and pop-culture convention coming to ${site.location} on ${site.dateLabel}. Webb Hall at Emporia State University is our confirmed venue.`}
     >
       <ContentSection title="What is Midwest Pixel Fest?">
         <p>
@@ -41,9 +41,7 @@ export default function AboutPage() {
         </p>
         <p>
           The official home for tickets, guests, applications, and travel is
-          this website. We have selected Webb Hall at Emporia State University
-          as our planned venue. The reservation and final venue details are
-          pending a signed agreement and deposit.
+          this website. Join us at Webb Hall inside the ESU Memorial Union, 1331 Market St., Emporia, KS 66801.
         </p>
       </ContentSection>
 
@@ -55,8 +53,7 @@ export default function AboutPage() {
           communities.
         </p>
         <p>
-          Exact drive times and parking maps will be published after the venue
-          is confirmed. Until then, the Travel page is the place to watch.
+          Visit the Travel page for directions to Memorial Union and event parking updates.
         </p>
       </ContentSection>
 
@@ -89,12 +86,16 @@ export default function AboutPage() {
         </ul>
       </div>
 
-      <ContentSection title="Our event, our community">
+      <ContentSection title="Who organizes Midwest Pixel Fest?">
         <p>
-          Midwest Pixel Fest is being built as its own regional convention for
+          Nate Jobe and the Midwest Pixel Fest team are building an independent regional convention for
           gaming, independent comics, cosplay, artists, and collectibles — with
           Emporia as the home base. Our event planning and finances are separate
           from other local businesses.
+        </p>
+        <p>
+          Contact the organizers at{" "}
+          <a className="break-all text-cyan underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> about the convention, partnerships or booking inquiries.
         </p>
       </ContentSection>
 

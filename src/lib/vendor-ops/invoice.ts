@@ -53,9 +53,7 @@ export function buildSquareInvoiceSummary(offer: VendorOffer): string {
   lines.push("Event:");
   lines.push(`${site.dateLabel}`);
   lines.push(site.location);
-  if (!event.venue) {
-    lines.push("Venue TBA");
-  }
+  lines.push(event.venue.name);
 
   return lines.join("\n");
 }

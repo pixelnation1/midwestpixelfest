@@ -68,10 +68,7 @@ export default function SchedulePage() {
 
       <ContentSection title="Planned public hours">
         <p>
-          Public opening is currently planned for {event.doorsLabel} on
-          Saturday, October 16. Sunday is currently planned through{" "}
-          {event.closeLabel.replace("Sunday at ", "")} on October 17. Those
-          hours can shift with the venue. They are not a locked door schedule.
+          We plan to open on {event.doorsLabel}, October 16, and close on {event.closeLabel}, October 17 (Central time). Check back for final daily hours.
         </p>
       </ContentSection>
 

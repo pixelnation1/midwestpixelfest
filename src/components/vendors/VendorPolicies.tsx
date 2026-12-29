@@ -110,9 +110,7 @@ export function VendorPoliciesContent() {
           does not provide individualized tax or legal advice.
         </p>
         <p>
-          Final venue, load-in, setup, furniture, electricity, insurance, and
-          floor-plan information will be provided later. {site.location} is
-          confirmed; the venue is TBA.
+          {site.venueLabel} is confirmed. We will share load-in times, setup, furniture, electricity, insurance and floor plan details in the vendor packet.
         </p>
       </ContentSection>
 
@@ -120,7 +118,7 @@ export function VendorPoliciesContent() {
         <p>These items are not final on this page:</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Event cancellation / postponement refund policy</li>
-          <li>Venue name, load-in hours, and electrical pricing</li>
+          <li>Load-in hours, and electrical pricing</li>
           <li>The full vendor agreement (this page is not the vendor contract)</li>
         </ul>
         <p>

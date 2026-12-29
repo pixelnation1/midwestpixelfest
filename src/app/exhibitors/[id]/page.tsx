@@ -67,7 +67,7 @@ export default async function ExhibitorProfilePage({ params }: Props) {
       </div>
       <div className="min-w-0">
         <p className="font-pixel text-[11px] uppercase tracking-widest text-cyan">Meet the exhibitor</p>
-        <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper">What you'll find</h2>
+        <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper">What you&apos;ll find</h2>
         <p className="mt-5 whitespace-pre-wrap break-words text-lg leading-relaxed text-muted">
           {exhibitor.shortDescription ||
             "Come meet this confirmed exhibitor at the Midwest Pixel Fest marketplace."}

@@ -45,8 +45,7 @@ export default async function FloorMapPage() {
             {maps.length>0?"Official published sections":"Floor plan preparation is underway"}
           </p>
           <p className="mt-2 max-w-4xl leading-relaxed text-muted">
-            Webb Hall at Emporia State University's Memorial Union is our selected venue.
-            The reservation still requires a signed agreement and deposit.
+            Webb Hall at Emporia State University&apos;s Memorial Union is our confirmed venue.
             Exact room assignments, booths, accessibility routes and attendee entry instructions are not final until confirmed.
           </p>
         </div>

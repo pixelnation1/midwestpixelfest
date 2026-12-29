@@ -66,9 +66,7 @@ export function buildSiteGraphJsonLd(): JsonLd {
 }
 
 /**
- * Event JSON-LD uses city-level location until a venue is named.
- * When the venue is finalized, set event.venue in src/lib/site.ts
- * (name + streetAddress + locality) so this node can become a named Place.
+ * The named Place uses the same confirmed address as the attendee guide.
  * Ticket offers are included only when a public checkout URL exists, and only
  * for confirmed products in ticketProducts. Do not invent availability,
  * validFrom, inventory, fees, or quantities.

@@ -12,7 +12,7 @@ export function VendorHallVsAlley() {
         id="hall-vs-alley-heading"
         eyebrow="Placement"
         title="Vendor Hall, Artist Alley, and Cosplay Creators"
-        description="Choose the closest fit when you register interest. Cosplay creators who sell products may ultimately be placed in Artist Alley or Vendor Hall depending on product mix, space request, and floor planning."
+        description="Choose the closest fit when you apply. Cosplay creators who sell products may ultimately be placed in Artist Alley or Vendor Hall depending on product mix, space request, and floor planning."
         tone="cyan"
       />
       <div className="mt-10 grid min-w-0 gap-4 lg:grid-cols-3">

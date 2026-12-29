@@ -8,7 +8,7 @@ const paths = [
   {
     eyebrow: "Attendees",
     title: "Join the weekend",
-    body: "Tickets are available through Ticketleap. Weekend $30, Saturday $20, Sunday $15; kids 12 and under free with a paid adult. Webb Hall is selected but the reservation is pending. Review details before purchasing.",
+    body: "Tickets are available through Ticketleap. Weekend $30, Saturday $20, Sunday $15; kids 12 and under free with a paid adult. Join us at Webb Hall in Emporia.",
     primary: "tickets" as const,
     secondary: { href: "/tickets", label: "Ticket Types", variant: "secondary" as const },
   },
@@ -70,7 +70,7 @@ export function InvolveSection({ audience = "all" }: { audience?: "all" | "atten
               </h2>
               <p className="mt-3 flex-1 text-muted">
                 {item.primary === "tickets" && !salesOpen
-                  ? "Ticket prices are posted. Sales are on hold while the venue agreement is finalized. Join the list for the next announcement."
+                  ? "Ticket prices are posted. Sales are on hold. Join the list for the next announcement."
                   : item.body}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">

@@ -4,13 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Confirm the active scope against the latest changes below.
-- **Completed work** — See recent commits for recorded changes.
-- **Tests** — No results recorded in this handoff yet.
-- **Deployment** — Unverified. Check the deployed revision before assuming it is live.
-- **Open issues** — Review [open issues](https://github.com/pixelnation1/midwestpixelfest/issues) and pending checks.
-- **Decisions** — No architecture decisions recorded here yet.
-- **Next step** — Review [open pull requests](https://github.com/pixelnation1/midwestpixelfest/pulls) and confirm outstanding verification before continuing.
+- **Current phase** — Phase 1A, public accuracy and trust, 2026-12-29.
+- **Completed** — Organizer confirmed Webb Hall, ESU Memorial Union. Updated attendee, vendor, guest and press information, event schema, invoice summaries, venue news, directions, ticket fee disclosures and links. Preserved original news URLs and fixed date handling. Cleaned up lint issues.
+- **Checks** — Production build, lint and 80 tests passed locally. Checked 52 public routes and the homepage and ticket links in Chromium at 1440 and 390 px, including mobile menu. No transactions or real submissions.
+- **Deployment** — Awaiting live verification at commit time.
+- **Decisions / open items** — No changes to external Ticketleap settings, payments or contractual terms. Verify organizer refund/transfer terms and recheck fees if pricing changes. Event parking, access routes, final floor plan and daily hours remain separate from venue confirmation.
+- **Next** — Verify live desktop and mobile routes. Hold Phase 1B until requested.
 
 ## Repository activity
 

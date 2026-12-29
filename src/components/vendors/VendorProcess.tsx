@@ -11,7 +11,7 @@ export function VendorProcess() {
       <SectionHeading
         id="vendor-process-heading"
         eyebrow="Process"
-        title="How vendor applications will work"
+        title="How vendor applications work"
         description="Vendor and Artist Alley applications are free to submit. Registering interest does not guarantee acceptance, reserve a booth, require payment, or create a contract. An approved space is confirmed only after payment is received."
         tone="magenta"
       />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { GuestAnnouncementCard, GuestCard } from "@/components/retro/GuestCard";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -35,7 +36,7 @@ export default async function GuestsPage() {
     >
       {announced.length===0 ? <div className="mb-10 overflow-hidden border border-magenta/40 bg-panel px-6 py-10 text-center pixel-frame">
         <p className="font-pixel text-[11px] uppercase tracking-[0.28em] text-gold">
-          Now loading
+          Guest lineup
         </p>
         <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-5xl">
           Guest announcements coming
@@ -50,26 +51,26 @@ export default async function GuestsPage() {
         <h2 className="font-display text-2xl uppercase text-paper">Autographs & Photo Opportunities</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">
           Looking to meet a guest, get something signed, or take a photo?
-          We'll publish official guest-by-guest prices, booking instructions and
+          We&apos;ll publish official guest-by-guest prices, booking instructions and
           schedules as soon as those experiences are confirmed.
         </p>
-        <a href="/guests/autographs" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
+        <Link href="/guests/autographs" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
           Autographs & Photo Ops →
-        </a>
+        </Link>
       </div>
 
       <div className="mb-10 border border-gold/30 bg-panel p-6 sm:p-8">
         <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">A separate author guest track</p>
         <h2 className="mt-3 font-display text-2xl uppercase tracking-wide text-paper">Invited Author Guest Program</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          We're welcoming storytelling into the programming lineup with invited
+          We&apos;re welcoming storytelling into the programming lineup with invited
           authors who can contribute readings, workshops, writing panels and signings.
           This is separate from the regular paid Artist Alley application process.
           Confirmed author appearances will be announced only after agreements are finalized.
         </p>
-        <a href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
+        <Link href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
           Explore the Invited Author Program →
-        </a>
+        </Link>
       </div>
 
       <ContentSection title="Who may appear">

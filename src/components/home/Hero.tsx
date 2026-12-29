@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { SiteLogo } from "@/components/brand/SiteLogo";
 import { TicketCta } from "@/components/cta/TicketCta";
@@ -95,24 +96,24 @@ export function Hero() {
 
           <div className="mt-6 max-w-xl border-l-4 border-gold bg-ink/85 px-4 py-4">
             <p className="font-pixel text-[10px] uppercase tracking-[0.16em] text-gold">
-              Venue selected for 2027
+              Venue confirmed for 2027
             </p>
             <p className="mt-2 font-display text-2xl uppercase tracking-wide text-paper">
               Webb Hall · Emporia State University
             </p>
             <p className="mt-1 text-sm text-muted">
-              Memorial Union, Emporia, Kansas. Reservation pending final agreement.
+              Memorial Union · 1331 Market St., Emporia, KS 66801
             </p>
-            <a
-              href="/news/webb-hall-selected-as-planned-venue"
+            <Link
+              href="/news/webb-hall-confirmed"
               className="mt-3 inline-block text-sm font-semibold text-cyan underline underline-offset-4 transition-colors hover:text-magenta"
             >
               Read our venue update
-            </a>
+            </Link>
           </div>
 
           <p className="mt-6 font-pixel text-[11px] uppercase tracking-[0.18em] text-gold">
-            Tickets on sale now · Weekend $30 · Saturday $20 · Sunday $15
+            Tickets on sale now · Weekend $30 · Saturday $20 · Sunday $15 plus fees · Kids 12 &amp; under free with a paid adult
           </p>
 
           <div className="mt-5 flex flex-col gap-4 sm:mt-6 sm:flex-row">

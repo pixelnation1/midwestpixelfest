@@ -104,7 +104,7 @@ export default async function AdminGuestExperienceDetail({params}:{
    </p>
    <h1 className="mt-3 font-display text-4xl uppercase tracking-wide text-paper">{g.display_name}</h1>
    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
-    Update this guest's public-facing signing information. Negotiated terms and
+    Update this guest&apos;s public-facing signing information. Negotiated terms and
     draft prices stay private until an executed guest agreement exists and you
     explicitly approve the public announcement.
    </p>
@@ -144,14 +144,14 @@ export default async function AdminGuestExperienceDetail({params}:{
     </div>
     <label className="flex items-start gap-3 text-sm leading-relaxed text-paper">
      <input type="checkbox" name="contractVerified" value="yes" className="mt-1 h-5 w-5 accent-cyan"/>
-     I verify that an executed guest appearance agreement is on file if I select "Signed agreement."
+     I verify that an executed guest appearance agreement is on file if I select &quot;Signed agreement.&quot;
     </label>
 
     <div className="border-t border-line pt-6">
      <h3 className="font-display text-2xl uppercase text-paper">Guest Experiences & Prices</h3>
      <p className="mt-3 text-sm leading-relaxed text-muted">
       Leave a price blank until it is confirmed with the guest representative.
-      The public page will say "Price to be announced" rather than inventing an amount.
+      The public page will say &quot;Price to be announced&quot; rather than inventing an amount.
       Prices are USD, and no purchase link is enabled by default.
      </p>
      <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -221,7 +221,7 @@ export default async function AdminGuestExperienceDetail({params}:{
      <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-paper">
       <input type="checkbox" name="publish" value="yes"
        defaultChecked={g.is_published} className="mt-1 h-5 w-5 accent-cyan"/>
-      Publish this signed guest's official public profile and available experiences
+      Publish this signed guest&apos;s official public profile and available experiences
      </label>
      <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper">
       <input type="checkbox" name="approvePublication" value="yes"

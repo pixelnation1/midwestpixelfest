@@ -16,7 +16,7 @@ export async function VendorDirectory() {
     />
     {vendors.length === 0 ? (
       <p className="mt-8 max-w-2xl border border-line bg-panel p-6 text-muted sm:p-8">
-        We haven't announced any confirmed exhibitors yet. The directory will
+        We haven&apos;t announced any confirmed exhibitors yet. The directory will
         grow as applications are confirmed and vendors approve their public profiles.
       </p>
     ) : (

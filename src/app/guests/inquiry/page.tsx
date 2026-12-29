@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { GuestInquiryForm } from "@/components/forms/GuestInquiryForm";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -41,12 +42,12 @@ export default function GuestInquiryPage() {
         <h2 className="font-display text-xl uppercase tracking-wide text-paper">Are you an author?</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           Our invitation-based Author Guest Program is separate from paid Artist Alley.
-          You're welcome to introduce your writing, books, or workshop idea here,
-          but an inquiry doesn't guarantee a guest invitation, table or appearance.
+          You&apos;re welcome to introduce your writing, books, or workshop idea here,
+          but an inquiry doesn&apos;t guarantee a guest invitation, table or appearance.
         </p>
-        <a href="/guests/authors" className="mt-4 inline-flex min-h-11 items-center font-display text-sm uppercase tracking-wider text-cyan underline">
+        <Link href="/guests/authors" className="mt-4 inline-flex min-h-11 items-center font-display text-sm uppercase tracking-wider text-cyan underline">
           Read the Invited Author Guest Program →
-        </a>
+        </Link>
       </div>
       <RelatedLinks
         links={[

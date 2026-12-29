@@ -366,7 +366,7 @@ export const vendorAddOns: readonly VendorAddOn[] = [
     id: "electricity",
     name: "Electricity",
     price: vendorPricing.electricity,
-    note: "Electrical access and pricing will be announced after the venue and facility requirements are finalized.",
+    note: "Electrical access and pricing will be announced after facility requirements are finalized.",
   },
 ];
 
@@ -511,13 +511,13 @@ export const cosplayCreatorFit = [
 export const vendorApplicationSteps = [
   {
     step: "01",
-    title: "Register interest",
-    body: "Tell us about your business or creative work now so we can reach you when official applications launch. There is no payment at this step.",
+    title: "Choose your category",
+    body: "Pick Vendor Hall, Artist Alley or Cosplay Creator based on what you plan to sell.",
   },
   {
     step: "02",
-    title: "Applications open",
-    body: "Interested vendors and artists are notified when the official application launches. Vendor and Artist Alley applications are free to submit.",
+    title: "Compare spaces",
+    body: "Check booth sizes, prices and included credentials before requesting a space.",
   },
   {
     step: "03",
@@ -666,19 +666,8 @@ const standard = vendorPricing.standard10x10;
 
 export const vendorFaqs = [
   {
-    question: "When do vendor applications open?",
-    answer:
-      "Applications are now open for Vendor Hall, Artist Alley, and Cosplay Creator / Vendor. Apply through the Vendors page.",
-  },
-  {
-    question: "Are applications open yet?",
-    answer:
-      "Yes. Vendor Hall, Artist Alley, and Cosplay Creator / Vendor applications are now open. Applications are free to submit and subject to review and available space.",
-  },
-  {
-    question: "How do I know when applications open?",
-    answer:
-      "Applications are open now. Choose your application type at /vendors/apply.",
+    question: "Are applications open?",
+    answer: "Yes. Apply for Vendor Hall, Artist Alley or Cosplay Creator space. You do not need to register interest first.",
   },
   {
     question: "Is there an application fee?",
@@ -703,7 +692,7 @@ export const vendorFaqs = [
   {
     question: "What's the difference between Vendor Hall and Artist Alley?",
     answer:
-      "Vendor Hall is for businesses selling products such as video games, retro games, trading cards, TCG accessories, collectibles, tabletop, board games, RPG products, gaming accessories, apparel, pop-culture merchandise, retail inventory, and specialty convention merchandise. Artist Alley is intended primarily for creators selling their own work, such as original artwork, prints, comics, zines, crafts, handmade goods, commissions, and creator merchandise. Cosplay creators who sell prints, props, accessories, commissions, or creator merchandise can register as Cosplay Creator / Vendor and may be placed in Artist Alley or Vendor Hall depending on product mix, space request, and floor planning. Resale-heavy retailers are not an automatic fit for Artist Alley. If you are not sure which fits, register interest and choose the closest option. Final placement can be determined during the application process.",
+      "Vendor Hall is for businesses selling products such as video games, retro games, trading cards, TCG accessories, collectibles, tabletop, board games, RPG products, gaming accessories, apparel, pop-culture merchandise, retail inventory, and specialty convention merchandise. Artist Alley is intended primarily for creators selling their own work, such as original artwork, prints, comics, zines, crafts, handmade goods, commissions, and creator merchandise. Cosplay creators who sell prints, props, accessories, commissions, or creator merchandise can register as Cosplay Creator / Vendor and may be placed in Artist Alley or Vendor Hall depending on product mix, space request, and floor planning. Resale-heavy retailers are not an automatic fit for Artist Alley. If you are not sure which fits, choose the closest option. Final placement can be determined during the application process.",
   },
   {
     question: "Can cosplay creators vend at Midwest Pixel Fest?",
@@ -758,7 +747,7 @@ export const vendorFaqs = [
   {
     question: "Will electricity be available?",
     answer:
-      "Electrical access and pricing will be announced after the venue and facility requirements are finalized.",
+      "Electrical access and pricing will be announced after facility requirements are finalized.",
   },
   {
     question: "Can vendors sell trading cards?",
@@ -773,7 +762,7 @@ export const vendorFaqs = [
   {
     question: "Can artists take commissions?",
     answer:
-      "Commission policies will be included in the vendor packet with official applications. Artists can note commissions when registering interest.",
+      "Commission policies will be included in the vendor packet. Artists can note commissions when applying.",
   },
   {
     question: "Can vendors share booth space?",

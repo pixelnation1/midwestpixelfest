@@ -41,16 +41,16 @@ export function FloorMapExplorer({maps}:{maps:PublicFloorMap[]}) {
      <p className="font-pixel text-[11px] uppercase tracking-[.2em] text-cyan">Official show floor</p>
      <h2 className="mt-5 font-display text-4xl uppercase tracking-wide text-paper sm:text-5xl">Floor map coming soon.</h2>
      <p className="mx-auto mt-4 max-w-md leading-relaxed text-paper/80">
-      We're finalizing the venue agreement and floor plan. The approved map,
+      We&apos;re finalizing the floor plan. The approved map,
       booth numbers, entrances and activity locations will appear here when confirmed.
      </p>
      <Link href="/exhibitors" className="mt-7 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-wider text-cyan hover:bg-cyan/10">Explore exhibitors</Link>
     </div>
    </div>
    <div className="border border-line bg-panel p-6 sm:p-8">
-    <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">What's being planned</p>
+    <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">What&apos;s being planned</p>
     <h3 className="mt-4 font-display text-3xl uppercase tracking-wide text-paper">Discover the spaces.</h3>
-    <p className="mt-4 text-sm leading-relaxed text-muted">These are proposed activities, not a diagram of where they'll be located.</p>
+    <p className="mt-4 text-sm leading-relaxed text-muted">These are proposed activities, not a diagram of where they&apos;ll be located.</p>
     <div className="mt-6 grid grid-cols-2 gap-3">
      {["Video & retro gaming","Tabletop & TCGs","Vendors & Artist Alley","Cosplay activities","Panels & guests","Attendee services"].map((name,i)=>
       <div key={name} className="border border-cyan/20 bg-ink p-3">

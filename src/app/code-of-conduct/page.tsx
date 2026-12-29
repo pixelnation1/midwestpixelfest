@@ -143,8 +143,7 @@ export default function CodeOfConductPage() {
           online channels. It operates alongside applicable laws, ticket terms and venue rules.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Webb Hall at Emporia State University is our selected 2027 venue, but the final
-          agreement is pending. We will publish any additional venue-specific requirements
+          Webb Hall at Emporia State University is our 2027 venue. We will publish additional venue-specific requirements
           and confirmed on-site safety contacts before the event.
         </p>
       </div>
@@ -246,7 +245,7 @@ export default function CodeOfConductPage() {
           <div className="border border-line bg-panel p-6">
             <h3 className="font-display text-2xl uppercase tracking-wide text-paper">Good sportsmanship</h3>
             <p className="mt-3 leading-relaxed text-muted">
-              Follow posted game and tournament rules, respect opponents, don't
+              Follow posted game and tournament rules, respect opponents, don&apos;t
               cheat or damage equipment, and let staff address disputes. Do not
               pressure or exploit other players, especially minors, during trading
               or games. Do not block accessible routes or emergency exits.
@@ -257,7 +256,7 @@ export default function CodeOfConductPage() {
             <p className="mt-3 leading-relaxed text-muted">
               Respect booth boundaries, vendor rules and the time of guests,
               creators and staff. No theft, counterfeit goods, unlawful sales or
-              deliberate interference with someone else's work. Exhibitors
+              deliberate interference with someone else&apos;s work. Exhibitors
               must also follow applicable <Link href="/vendors/policies" className="text-cyan underline underline-offset-4">vendor policies</Link>.
             </p>
           </div>
