@@ -22,7 +22,7 @@ function Session({session}:{session:PublicGuestSession}) {
  </li>;
 }
 
-export function GuestExperienceDetails({guest}:{guest:PublicGuestExperience}) {
+export function GuestExperienceDetails({guest,profile=false}:{guest:PublicGuestExperience;profile?:boolean}) {
  const services=serviceTypes.filter(type=>guest[type.field]);
  const hasServices=services.length>0;
  return <article className="min-w-0 overflow-hidden border border-cyan/25 bg-panel" id={"guest-"+guest.slug}>
@@ -37,9 +37,9 @@ export function GuestExperienceDetails({guest}:{guest:PublicGuestExperience}) {
     </div>
     <div className="flex min-w-0 flex-col p-6 sm:p-8">
       <p className="font-pixel text-[10px] uppercase tracking-[.17em] text-gold">Confirmed guest · {guest.role_label}</p>
-      <h2 className="mt-3 break-words font-display text-3xl uppercase leading-tight tracking-wide text-paper sm:text-4xl">
+      {!profile&&<h2 className="mt-3 break-words font-display text-3xl uppercase leading-tight tracking-wide text-paper sm:text-4xl">
        {guest.display_name}
-      </h2>
+      </h2>}
       <p className="mt-4 leading-relaxed text-muted">{guest.bio}</p>
       {hasServices?<div className="mt-6 grid gap-3 sm:grid-cols-2">
         {services.map(type=><div key={type.field} className="border border-paper/15 bg-ink/40 p-4">
@@ -61,9 +61,9 @@ export function GuestExperienceDetails({guest}:{guest:PublicGuestExperience}) {
         className="mt-6 inline-flex min-h-11 self-start items-center bg-magenta px-6 py-3 font-display text-sm uppercase tracking-widest text-ink hover:bg-gold">
          View official guest experience booking <span className="sr-only">(opens in new tab)</span>
        </a>}
-      <Link href={"/guests/"+guest.slug} className="mt-6 inline-flex min-h-11 self-start items-center font-display text-sm uppercase tracking-widest text-cyan hover:text-gold">
+      {!profile&&<Link href={"/guests/"+guest.slug} className="mt-6 inline-flex min-h-11 self-start items-center font-display text-sm uppercase tracking-widest text-cyan hover:text-gold">
         View guest profile →
-      </Link>
+      </Link>}
     </div>
   </div>
   <div className="border-t border-line p-5 sm:p-7">

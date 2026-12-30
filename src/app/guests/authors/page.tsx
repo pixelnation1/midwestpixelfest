@@ -1,3 +1,4 @@
+import "../guests.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -28,7 +29,7 @@ const principles=[
 export default async function InvitedAuthorsPage(){
  const authors=await listPublicInvitedAuthors();
  return <InnerPage
-  path="/guests/authors"
+  className="guest-page guest-inner" mood="business" path="/guests/authors"
   eyebrow="Literature / Community programming"
   title="Invited Author Guest Program"
   intro="Stories belong at a gaming and pop-culture convention. We're building space for authors who bring imagination, conversation and practical creative knowledge to Midwest Pixel Fest."
@@ -153,7 +154,7 @@ export default async function InvitedAuthorsPage(){
     open application or a confirmed invitation.
    </p>
    <div className="mt-6 flex flex-wrap gap-3">
-    <Link href="/guests/inquiry" className="inline-flex min-h-11 items-center bg-magenta px-5 py-3 font-display text-sm uppercase tracking-wider text-ink hover:bg-gold">
+    <Link href="/guests/inquiry?track=author" className="inline-flex min-h-11 items-center bg-magenta px-5 py-3 font-display text-sm uppercase tracking-wider text-ink hover:bg-gold">
       Introduce yourself
     </Link>
     <Link href="/panels/submit" className="inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-wider text-cyan">

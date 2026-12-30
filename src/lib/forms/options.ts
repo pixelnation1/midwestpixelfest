@@ -42,6 +42,7 @@ export const VOLUNTEER_AREAS = [
 ] as const;
 
 export const GUEST_CATEGORIES = [
+  "Actor",
   "Creator",
   "Streamer",
   "Author",

@@ -54,7 +54,7 @@ export function operationalEmailSubject(
     case "volunteer_interest":
       return "[Midwest Pixel Fest] New Volunteer Interest";
     case "guest_inquiry":
-      return "[Midwest Pixel Fest] New Guest Inquiry";
+      return fields.representation === "agency" ? "[Midwest Pixel Fest] Guest Agency Inquiry" : "[Midwest Pixel Fest] New Guest Inquiry";
     case "press_inquiry":
       return "[Midwest Pixel Fest] New Press Inquiry";
     case "panel_submission":

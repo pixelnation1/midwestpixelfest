@@ -158,6 +158,9 @@ export async function submitForm(
     return successAfterPersist(kind, parsed.data.fields);
   }
 
+  if (kind === "guest_inquiry") {
+    console.info("mpf_guest_funnel", { stage: "inquiry_submitted", channel: parsed.data.fields.representation === "agency" ? "agency" : "self" });
+  }
   return successState(SUCCESS_COPY[kind] ?? SUCCESS_COPY.contact);
 }
 

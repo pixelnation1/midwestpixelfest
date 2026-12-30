@@ -1,3 +1,5 @@
+import "../guests.css";
+import {GuestActions} from "@/components/guests/GuestActions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -19,7 +21,7 @@ const sections = [
 const options = [
  { label: "At the guest table", title: "Autographs", text: "Have a guest sign a photo or an eligible item from your collection. Options, personalization and fees depend on the guest.", detail: "Check the item type and number of signatures included before paying." },
  { label: "Your phone or camera", title: "Table photos & selfies", text: "An informal photo with a guest at their table, when offered. Ask the guest’s representative about availability and whether an autograph-and-photo combo is available.", detail: "A table photo is a separate option from a professional photo session." },
- { label: "Scheduled photography", title: "Professional photo ops", text: "A photographer-managed session, if announced for a participating guest. The listing will explain the time, group limits and any print or digital delivery included.", detail: "Professional photography services have not yet been announced for 2027." },
+ { label: "Scheduled photography", title: "Professional photo ops", text: "A photographer-managed session, if announced for a participating guest. The listing will explain the time, group limits and any print or digital delivery included.", detail: "Check the guest listing for booking instructions." },
 ];
 const faqs=[
  {q:"Are autographs included in convention admission?",a:"No general inclusion has been announced. Autographs, selfies and professional photos may cost extra, depending on the guest and their confirmed terms. Published guest-specific prices take precedence."},
@@ -34,35 +36,30 @@ const faqs=[
 export default async function GuestAutographsPage() {
  const published = await listPublicGuestExperiences();
  const available = published.filter(g => g.autograph_available || g.photo_op_available || g.selfie_available);
- return <InnerPage path="/guests/autographs" mood="business"
+ return <InnerPage className="guest-page guest-inner guest-photos" path="/guests/autographs" mood="business"
   eyebrow="Midwest Pixel Fest 2027 · Guest experiences"
-  title="Autographs & Photo Opportunities"
-  intro="A signed keepsake. A photo together. A moment with someone whose work you love. Find the details you need to plan your guest experience."
+  title="Autographs & photo ops"
+  intro="Check what each guest offers before buying admission. Signatures, selfies and professional photos may cost extra."
   crumbs={[{name:"Home",path:"/"},{name:"Guests",path:"/guests"},{name:"Autographs & Photo Ops",path:"/guests/autographs"}]}
-  actions={[{href:"#pricing",label:"View guest pricing",variant:"primary"},{href:"/guests",label:"Explore the guest lineup",variant:"secondary"}]}
+  actions={[{href:"#pricing",label:available.length?"View guest pricing":"Check availability",variant:"primary"},{href:"/guests",label:"Explore the guest lineup",variant:"secondary"}]}
  >
   <nav aria-label="On this page" className="mb-12 flex flex-wrap gap-x-7 gap-y-3 border-y border-line py-5">
    {sections.map(([id,label]) => <a key={id} href={"#"+id} className="inline-flex min-h-11 items-center text-sm font-semibold text-muted transition-colors hover:text-cyan">{label} <span aria-hidden="true" className="ml-2 text-cyan">↓</span></a>)}
   </nav>
-  <aside className="mb-14 border-l-2 border-gold bg-panel px-6 py-5">
-   <h2 className="font-display text-xl uppercase tracking-wide text-paper">Admission and guest experiences are separate.</h2>
-   <p className="mt-2 max-w-4xl leading-relaxed text-muted">Convention admission does not include a paid autograph or photo opportunity unless a specific listing says it does. Review the guest’s options and purchase terms before making plans.</p>
-  </aside>
-
   <section id="pricing" className="scroll-mt-28">
    <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Pricing & availability</p>
-   <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Find your guest. Plan your experience.</h2>
+   <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Guest options and prices</h2>
    <p className="mt-4 max-w-3xl leading-relaxed text-muted">Confirmed guest options and prices appear here as they are announced. Review the full guest details for item restrictions, packages, payment methods and session times.</p>
    {available.length > 0 ? <>
-    <div className="mt-7 overflow-x-auto border border-line">
+    <div className="guest-prices mt-7 overflow-x-auto border border-line">
      <table className="w-full min-w-[600px] text-left text-sm">
       <caption className="sr-only">Confirmed guest autograph and photo pricing</caption>
       <thead className="bg-panel text-paper"><tr>{["Guest", "Autograph", "Table photo / selfie", "Professional photo"].map(label => <th scope="col" key={label} className="px-5 py-4 font-semibold">{label}</th>)}</tr></thead>
       <tbody className="divide-y divide-line">{available.map(g => <tr key={g.id}>
        <th scope="row" className="px-5 py-5 font-semibold"><a href={"#guest-"+g.slug} className="text-cyan hover:text-gold">{g.display_name}</a></th>
-       <td className="px-5 py-5 text-muted">{g.autograph_available ? formatGuestPrice(g.autograph_price_cents) : "Not offered"}</td>
-       <td className="px-5 py-5 text-muted">{g.selfie_available ? formatGuestPrice(g.selfie_price_cents) : "Not offered"}</td>
-       <td className="px-5 py-5 text-muted">{g.photo_op_available ? formatGuestPrice(g.photo_op_price_cents) : "Not offered"}</td>
+       <td data-label="Autograph" className="px-5 py-5 text-muted">{g.autograph_available ? formatGuestPrice(g.autograph_price_cents) : "Not offered"}</td>
+       <td data-label="Selfie" className="px-5 py-5 text-muted">{g.selfie_available ? formatGuestPrice(g.selfie_price_cents) : "Not offered"}</td>
+       <td data-label="Professional photo" className="px-5 py-5 text-muted">{g.photo_op_available ? formatGuestPrice(g.photo_op_price_cents) : "Not offered"}</td>
       </tr>)}</tbody>
      </table>
     </div>
@@ -70,15 +67,15 @@ export default async function GuestAutographsPage() {
     <div className="mt-8 space-y-7">{available.map(g => <GuestExperienceDetails key={g.id} guest={g} />)}</div>
    </> : <div className="mt-8 grid gap-6 border border-line bg-panel p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
     <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-cyan">2027 announcements ahead</p>
-     <h3 className="mt-3 font-display text-3xl uppercase text-paper">Guest pricing is coming soon.</h3>
-     <p className="mt-3 max-w-2xl leading-relaxed text-muted">Autograph and photo packages are not on sale yet. As participating guests are announced, this page will show their confirmed options, prices and booking instructions.</p></div>
-    <Link href="/guests" className="inline-flex min-h-12 items-center justify-center border border-cyan px-5 py-3 font-display uppercase tracking-wide text-cyan hover:bg-cyan/10">Guest announcements →</Link>
+     <h3 className="mt-3 font-display text-3xl uppercase text-paper">No packages on sale yet.</h3>
+     <p className="mt-3 max-w-2xl leading-relaxed text-muted">We’ll post confirmed fees and booking instructions here as guests announce their plans.</p></div>
    </div>}
   </section>
 
+  <GuestActions/>
   <section id="experiences" className="mt-16 scroll-mt-28 border-t border-line pt-12">
    <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Know the difference</p>
-   <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Three ways to make a memory.</h2>
+   <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">What each option covers</h2>
    <div className="mt-8 grid gap-5 lg:grid-cols-3">{options.map((o,i) => <article key={o.title} className="flex flex-col border border-line bg-panel p-6 sm:p-7">
     <span className="font-display text-4xl text-cyan/60">0{i+1}</span>
     <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gold">{o.label}</p>

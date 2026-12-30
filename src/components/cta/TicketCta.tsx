@@ -9,6 +9,7 @@ export type TicketClickSource =
   | "homepage"
   | "tickets_page"
   | "gaming"
+  | "guests"
   | "cosplay";
 
 export type TicketClickType = "weekend" | "saturday" | "sunday" | "kids";

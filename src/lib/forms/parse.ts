@@ -1,3 +1,4 @@
+import { appearanceDays } from "@/lib/guest-path";
 import { parseVendorApplication } from "@/lib/forms/vendor-application";
 import { parseSponsorAssets } from "@/lib/sponsor-ops/parse-assets";
 import { parseSponsorCommitment } from "@/lib/sponsor-ops/parse-commitment";
@@ -287,6 +288,12 @@ export function parseAndValidate(
 
   if (kind === "guest_inquiry") {
     const name = clean(readString(formData, "name"));
+    const representation = clean(readString(formData, "representation")) || "self";
+    const agency = representation === "agency" ? clean(readString(formData, "agency")) : "";
+    const availability = clean(readString(formData, "availability"));
+    addError(errors, "representation", requireOneOf(representation, ["self","agency"], "a contact type"));
+    addError(errors, "agency", optionalText(agency, "Agency", FIELD_LIMITS.medium));
+    if (availability) addError(errors, "availability", requireOneOf(availability, appearanceDays, "an availability option"));
     const stageName = clean(readString(formData, "stageName"));
     const email = clean(readString(formData, "email"));
     const website = clean(readString(formData, "website"));
@@ -296,7 +303,7 @@ export function parseAndValidate(
     const why = clean(readString(formData, "why"));
     const needs = clean(readString(formData, "needs"));
     addError(errors, "name", requiredText(name, "your name"));
-    addError(errors, "stageName", optionalText(stageName, "Professional name"));
+    addError(errors, "stageName", representation === "agency" ? requiredText(stageName, "the guest’s name") : optionalText(stageName, "Professional name"));
     addError(errors, "email", validateEmail(email));
     addError(errors, "website", optionalUrl(website));
     addError(errors, "social", optionalUrl(social));
@@ -306,6 +313,9 @@ export function parseAndValidate(
     addError(errors, "needs", optionalText(needs, "Appearance notes", FIELD_LIMITS.message));
     Object.assign(fields, {
       name,
+      representation,
+      agency,
+      availability,
       stageName,
       email,
       website,

@@ -74,6 +74,8 @@ const FIELD_LABELS: Record<string, string> = {
   ageRange: "Age range",
   availability: "Availability",
   experience: "Experience",
+  representation: "Submitted by",
+  agency: "Agency or management",
   stageName: "Professional name",
   social: "Social / profile URL",
   category: "Category",

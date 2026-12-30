@@ -1,134 +1,182 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-import { GuestAnnouncementCard, GuestCard } from "@/components/retro/GuestCard";
-import { InnerPage } from "@/components/pages/InnerPage";
-import { CtaStrip } from "@/components/ui/CtaStrip";
-import { ContentSection } from "@/components/ui/ContentSection";
+import Image from "next/image";
+import { Container } from "@/components/ui/Container";
+import { GuestActions } from "@/components/guests/GuestActions";
+import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/structured-data";
 import { createPageMetadata } from "@/lib/seo";
-import { guestCategories, getAllGuests } from "@/content/guests";
+import { getAllGuests } from "@/content/guests";
 import { site } from "@/lib/site";
 import { listPublicGuestExperiences } from "@/lib/persistence/guest-experiences";
-
+import "./guests.css";
 export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = createPageMetadata({
-  title: "Special Guests | Midwest Pixel Fest 2027",
+export const metadata = createPageMetadata({
+  title: "Guests & Creators | Midwest Pixel Fest 2027",
   description:
-    "Guest announcements for Midwest Pixel Fest 2027 in Emporia, Kansas. Creators, artists, streamers, authors, performers, and community guests will be posted here first.",
+    "Follow official Midwest Pixel Fest guest announcements, plan signings and photos, or propose an appearance for October 16–17 at Webb Hall in Emporia, Kansas.",
   path: "/guests",
 });
-
+const links = [
+  [
+    "Autographs & photos",
+    "Check signing fees, personal item rules and photo options before you head to the guest tables.",
+    "/guests/autographs",
+    "Plan a signing",
+  ],
+  [
+    "Invited authors",
+    "Explore readings, writing workshops and conversations with authors at the festival.",
+    "/guests/authors",
+    "Author program",
+  ],
+  [
+    "Panels & events",
+    "Check the weekend schedule as sessions are announced, or propose your own discussion.",
+    "/schedule",
+    "Weekend schedule",
+  ],
+];
 export default async function GuestsPage() {
   const published = await listPublicGuestExperiences();
-  const siteGuests = getAllGuests();
   const announced = [
-    ...published.map(g=>({slug:g.slug,name:g.display_name,role:g.role_label,bio:g.bio,image:g.image_url??undefined})),
-    ...siteGuests.filter(g=>!published.some(p=>p.slug===g.slug)),
+    ...published.map((g) => ({
+      slug: g.slug,
+      name: g.display_name,
+      role: g.role_label,
+      bio: g.bio,
+      image: g.image_url,
+    })),
+    ...getAllGuests().filter((g) => !published.some((p) => p.slug === g.slug)),
   ];
-
   return (
-    <InnerPage
-      path="/guests"
-      breadcrumbLabel="Guests"
-      eyebrow="Talent & creators"
-      title="Special guests"
-      intro={announced.length > 0 ? `Meet the confirmed guests joining Midwest Pixel Fest on ${site.dateLabel} in ${site.location}. Guest schedules and experiences are announced as they are finalized.` : `Guest announcements are coming. Confirmed names for ${site.dateLabel} in ${site.location} will appear here.`}
-    >
-      {announced.length===0 ? <div className="mb-10 overflow-hidden border border-magenta/40 bg-panel px-6 py-10 text-center pixel-frame">
-        <p className="font-pixel text-[11px] uppercase tracking-[0.28em] text-gold">
-          Guest lineup
-        </p>
-        <h2 className="mt-3 font-display text-3xl uppercase tracking-wide text-paper sm:text-5xl">
-          Guest announcements coming
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted">
-          Until a name is published on this page, it is not official. Appearance
-          schedules will follow once the programming grid is built.
-        </p>
-      </div> : null}
-
-      <div className="mb-10 border border-cyan/25 bg-ink-2 p-5 sm:p-7">
-        <h2 className="font-display text-2xl uppercase text-paper">Autographs & Photo Opportunities</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          Looking to meet a guest, get something signed, or take a photo?
-          We&apos;ll publish official guest-by-guest prices, booking instructions and
-          schedules as soon as those experiences are confirmed.
-        </p>
-        <Link href="/guests/autographs" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
-          Autographs & Photo Ops →
-        </Link>
-      </div>
-
-      <div className="mb-10 border border-gold/30 bg-panel p-6 sm:p-8">
-        <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">A separate author guest track</p>
-        <h2 className="mt-3 font-display text-2xl uppercase tracking-wide text-paper">Invited Author Guest Program</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          We&apos;re welcoming storytelling into the programming lineup with invited
-          authors who can contribute readings, workshops, writing panels and signings.
-          This is separate from the regular paid Artist Alley application process.
-          Confirmed author appearances will be announced only after agreements are finalized.
-        </p>
-        <Link href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
-          Explore the Invited Author Program →
-        </Link>
-      </div>
-
-      <ContentSection title="Who may appear">
-        <p>
-          Midwest Pixel Fest may feature creators, artists, streamers, authors,
-          performers, and industry or community personalities.
-        </p>
-      </ContentSection>
-
-      <ul className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {guestCategories.map((item) => (
-          <li
-            key={item}
-            className="border border-line bg-panel px-4 py-3 font-display uppercase tracking-[0.12em]"
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
-
-      {announced.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {announced.map((guest) => (
-            <li key={guest.slug}>
-              <GuestCard guest={guest} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <li>
-            <GuestAnnouncementCard />
-          </li>
-          <li className="hidden sm:block">
-            <GuestAnnouncementCard />
-          </li>
-          <li className="hidden lg:block">
-            <GuestAnnouncementCard />
-          </li>
-        </ul>
-      )}
-
-      <CtaStrip
-        className="mt-10"
-        title="Creators and talent"
-        actions={[
-          { href: "/guests/inquiry", label: "Guest Inquiry" },
-          { href: "/panels/submit", label: "Panel Submissions", variant: "secondary" },
-          { href: "/guests/autographs", label: "Autographs & Photo Ops", variant: "secondary" },
-          { href: "/guests/authors", label: "Invited Authors", variant: "secondary" },
-          { href: "/press", label: "Press", variant: "secondary" },
-        ]}
-      >
-        <p>
-          If you are interested in appearing, send an inquiry. Submission does
-          not guarantee an invitation or appearance.
-        </p>
-      </CtaStrip>
-    </InnerPage>
+    <div className="guest-page">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Guests", path: "/guests" },
+        ])}
+      />
+      <section className="guest-hero">
+        <Image
+          src="/images/guests/panel-microphone.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
+        <Container className="relative">
+          <p className="guest-label">{site.dateLabel} · Emporia, KS</p>
+          <h1>
+            Guests <span>&amp; creators</span>
+          </h1>
+          <p>
+            {announced.length
+              ? "Explore the official lineup for Midwest Pixel Fest at Webb Hall. Check each guest’s profile for scheduled appearances."
+              : "Our first guest announcements are still ahead. Join the Midwest Pixel Fest email list to find out who’s coming to Webb Hall."}
+          </p>
+          <GuestActions onLineup />
+          <Link href="#appear" className="guest-invite">
+            Talent &amp; booking agents ↓
+          </Link>
+        </Container>
+      </section>
+      <Container>
+        {announced.length > 0 && (
+          <section className="guest-block" id="lineup">
+            <p className="guest-label">Official lineup</p>
+            <h2>Featured guests</h2>
+            <div className="guest-lineup">
+              {announced.map((g) => (
+                <Link key={g.slug} href={"/guests/" + g.slug}>
+                  {g.image ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={g.image} alt="" loading="lazy" />
+                  ) : (
+                    <span aria-hidden="true">{g.name.slice(0, 1)}</span>
+                  )}
+                  <div>
+                    <p className="guest-label">{g.role}</p>
+                    <h3>{g.name}</h3>
+                    <p className="line-clamp-3">{g.bio}</p>
+                    <b>View profile →</b>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+        <section className="guest-block">
+          <h2>Plan your weekend</h2>
+          <div className="guest-grid">
+            {links.map(([title, body, path, label]) => (
+              <Link href={path} key={path}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+                <b>{label} →</b>
+              </Link>
+            ))}
+          </div>
+          <p>
+            Convention admission and paid guest experiences are separate. A pass
+            doesn’t guarantee a meeting, signature or photo.
+          </p>
+        </section>
+        <section id="appear" className="guest-block guest-split">
+          <div>
+            <p className="guest-label">Talent &amp; representation</p>
+            <h2>Appear at Pixel Fest</h2>
+            <p>
+              Bring fans behind the scenes of a favorite game, lead a live voice
+              acting demo or host a creator Q&amp;A at{" "}
+              <Link href="/travel">Webb Hall, Emporia State University</Link>.
+            </p>
+            <p>
+              Share your availability, credits and appearance needs. We review
+              proposals before discussing invitations and terms.
+            </p>
+            <div className="guest-actions">
+              <Link href="/guests/inquiry" className="fest-ticket">
+                Propose an appearance
+              </Link>
+              <Link href="/guests/inquiry?track=agency">
+                Represent a guest →
+              </Link>
+            </div>
+          </div>
+          <div className="guest-choices">
+            <h3>Choose your path</h3>
+            {[
+              ["Actors", "/guests/inquiry?track=actor"],
+              ["Voice talent", "/guests/inquiry?track=voice"],
+              [
+                "Artists, streamers & creators",
+                "/guests/inquiry?track=creator",
+              ],
+              ["Authors & workshop leaders", "/guests/inquiry?track=author"],
+              ["Panel proposals", "/panels/submit"],
+              ["Selling books, art or merchandise", "/vendors"],
+              ["Press & media", "/press"],
+            ].map(([title, path]) => (
+              <Link key={path} href={path}>
+                {title}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="guest-block guest-split" id="updates">
+          <div>
+            <p className="guest-label">Festival email list</p>
+            <h2>Get guest announcements</h2>
+            <p>
+              Hear about new guests, signing schedules and festival news. You
+              can also follow <Link href="/news">official announcements</Link>.
+            </p>
+          </div>
+          <NewsletterForm />
+        </section>
+      </Container>
+    </div>
   );
 }
