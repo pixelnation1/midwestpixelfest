@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1M, database-free festival website, 2026-12-29.
 - **Completed** — Removed database clients and staff console. Forms use server-side email with provider acceptance checks and retry guidance. Public directories, appearances, schedule, maps and tournaments use approved files. Preserved Phase 1L calculators and email drafts.
 - **Checks** — Build, lint and 116 tests passed. Local Chromium at six widths from 320 to 1440 px. Three vendor and six sponsor scenarios with simulated delivery. Contact rejection, retained answers and retry verified at 390 and 1440 px.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel 89680e0 and 76edd6c READY. Production Chromium passed at 320, 390, 768, 900, 1024 and 1440 px including online vendor and sponsor forms, public pages and legacy admin redirects. PDF and QR verified at 390 and 1440 px. Checked 51 sitemap pages and 13 social previews. No error logs on either Phase 1M deployment during verification.
 - **Decisions** — Keep Ticketleap and the private Command Center separate. Use docs/forms-and-email.md. Confirm capacity manually. Publish only approved records.
 - **Open items** — No legacy records migrated. Live inbox receipt unverified.
-- **Next** — Verify production.
+- **Next** — Verify receipt of an authorized live inquiry at the organizer inbox. Simulated panel, cosplay, guest and update request email flows passed at 390 and 1440 px.
 
 ## Repository activity
 
