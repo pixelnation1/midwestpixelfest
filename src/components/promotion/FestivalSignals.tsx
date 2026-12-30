@@ -40,6 +40,16 @@ export function FestivalSignals() {
     function click(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
       const a = event.target.closest("a");
+      if (a?.protocol === "mailto:" && a.closest("[data-email-inquiry]"))
+        signal("inquiry_email_click");
+      if (a?.origin === location.origin) {
+        if (path === "/vendors" && a.pathname.startsWith("/vendors/apply/"))
+          signal("vendor_apply_click");
+        if (path === "/sponsors" && a.pathname === "/sponsors/inquiry")
+          signal("sponsor_inquiry_click");
+        if (path === "/sponsors" && a.pathname === "/sponsors/prospectus.pdf")
+          signal("prospectus_click");
+      }
       if (
         a &&
         a.origin === location.origin &&

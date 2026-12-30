@@ -10,6 +10,7 @@ import { Select } from "@/components/forms/Select";
 import { TextArea } from "@/components/forms/TextArea";
 import { TextInput } from "@/components/forms/TextInput";
 import { useFieldError } from "@/components/forms/FormContext";
+import {quantity} from "@/lib/booth-plan";
 import { spacePrice, vendorChannel } from "@/lib/marketplace";
 import { trackEvent, ANALYTICS_EVENTS } from "@/lib/analytics";
 import { FIELD_LIMITS } from "@/lib/forms/validate";
@@ -40,6 +41,8 @@ import {
 
 type VendorApplicationFormProps = {
   initialSpace?: string;
+  initialBadges?: string;
+  initialTables?: string;
   founding: boolean;
   applicationType: OfficialApplicationType;
 };
@@ -159,7 +162,7 @@ function SpaceRequestField({
 
 export function VendorApplicationForm({
   applicationType,
-  initialSpace,
+  initialSpace,initialBadges,initialTables,
   founding,
 }: VendorApplicationFormProps) {
   const [space, setSpace] = useState(initialSpace ?? "");
@@ -616,7 +619,7 @@ export function VendorApplicationForm({
           max={20}
           step={1}
           inputMode="numeric"
-          defaultValue="0"
+          defaultValue={String(quantity(initialBadges,20)??0)}
           hint={`Current extra vendor badge price: ${extraBadgePrice}. Approval is subject to availability.`}
         />
         <TextInput
@@ -629,7 +632,7 @@ export function VendorApplicationForm({
           max={10}
           step={1}
           inputMode="numeric"
-          defaultValue="0"
+          defaultValue={String(quantity(initialTables,10)??0)}
           hint={`Current extra table price: ${extraTablePrice}. Approval is subject to availability.`}
         />
         <RadioGroup

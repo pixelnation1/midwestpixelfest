@@ -6,7 +6,13 @@ import {
   vendorPricing,
 } from "@/lib/vendors";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
-export function MarketOptions({ founding }: { founding: boolean }) {
+export function MarketOptions({
+  founding,
+  online,
+}: {
+  founding: boolean;
+  online: boolean;
+}) {
   const rate = founding ? "founding" : "regular";
   const paths = [
     {
@@ -57,7 +63,11 @@ export function MarketOptions({ founding }: { founding: boolean }) {
             href={cta.href}
             external={cta.external}
             className="fest-ticket"
-            label={cta.mode === "apply" ? "Apply · " + title : cta.label}
+            label={
+              cta.mode === "apply"
+                ? (online ? "Apply · " : "Ask about ") + title
+                : cta.label
+            }
             eventName={ANALYTICS_EVENTS.vendor_path_select}
             eventPayload={{ channel: key }}
           />

@@ -10,6 +10,7 @@ import { TextInput } from "@/components/forms/TextInput";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 import { FIELD_LIMITS } from "@/lib/forms/validate";
 import {
+  findPackageByInquiryLabel,
   OTHER_INTEREST_VALUE,
   getSponsorshipLevelOptions,
   isCustomSponsorshipSelection,
@@ -47,6 +48,7 @@ export function SponsorInquiryForm({
 }: SponsorInquiryFormProps) {
   const [level, setLevel] = useState(defaultLevel ?? "");
   const [showOther, setShowOther] = useState(false);
+  const chosen=findPackageByInquiryLabel(level);
   const showCustomAmount = isCustomSponsorshipSelection(level);
 
   const started = useRef(false);
@@ -80,6 +82,7 @@ export function SponsorInquiryForm({
         { href: "/", label: "Explore Midwest Pixel Fest" },
       ]}
     >
+      {chosen&&<p className="rounded-lg border border-line bg-panel p-5 text-paper"><strong className="text-gold">{level}</strong> · {chosen.shortDescription} <a className="text-cyan underline" href="#sponsor-partnership">Change level</a></p>}
       <FormSection title="Your contact details">
         <div className="partner-fields">
           <TextInput

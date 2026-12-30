@@ -44,6 +44,13 @@ export function channel(value: string | null) {
   return sources.find((s) => s === value?.toLowerCase()) ?? "direct";
 }
 export const stages = [
+  "inquiry_email_click",
+  "booth_estimate",
+  "vendor_apply_click",
+  "sponsor_compare",
+  "benefit_search",
+  "prospectus_click",
+  "sponsor_inquiry_click",
   "ticket_link",
   "ticket_page",
   "pass_selected",

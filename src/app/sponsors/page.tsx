@@ -73,6 +73,7 @@ export default function SponsorsPage() {
               See levels from $250
             </Link>
             <Link href="/sponsors/inquiry">Talk to our team →</Link>
+            <a className="partner-pdf" href="/sponsors/prospectus.pdf" download>Download prospectus (PDF) ↓</a>
           </div>
         </Container>
       </section>

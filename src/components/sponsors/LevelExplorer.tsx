@@ -1,4 +1,5 @@
 "use client";
+import { signal } from "@/components/promotion/FestivalSignals";
 import { useState } from "react";
 import { EventCta } from "@/components/cta/EventCta";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
@@ -14,15 +15,7 @@ import {
   type SponsorshipPackage,
 } from "@/lib/sponsorships";
 const levels = getComparisonPackages();
-const highlights: Record<string, string> = {
-  community:
-    "Website listing, digital recognition and a group social thank-you.",
-  bronze: "Enhanced logo placement and general event signage.",
-  silver: "A dedicated social post and recognition in digital event materials.",
-  gold: "Prominent signage and additional social recognition. Ask about on-site space.",
-  presenting:
-    "Premier logo placement and custom planning with the festival team.",
-};
+import { matchesForBenefit, highlights } from "@/lib/sponsor-guide";
 function name(p: SponsorshipPackage) {
   return p.name.replace(" Sponsor", "");
 }
@@ -41,12 +34,74 @@ function Ask({ p }: { p: SponsorshipPackage }) {
 }
 export function LevelExplorer() {
   const [pair, setPair] = useState([1, 2]);
+  const [goal, setGoal] = useState("");
+  const benefit = getComparisonBenefits().find((b) => b.id === goal);
+  const matches = benefit ? matchesForBenefit(benefit.id) : [];
   return (
     <>
       <section className="partner-block" id="packages">
         <div className="partner-title">
           <h2>Sponsorship levels</h2>
           {showBenefitComparison && <a href="#compare">Compare benefits ↓</a>}
+        </div>
+        <div className="benefit-picker">
+          <label>
+            Which benefit matters most?
+            <select
+              value={goal}
+              onChange={(e) => {
+                const item = getComparisonBenefits().find(
+                  (b) => b.id === e.target.value,
+                );
+                setGoal(e.target.value);
+                if (item) {
+                  signal("benefit_search");
+                  const options = matchesForBenefit(item.id).map((p) =>
+                    levels.findIndex((l) => l.id === p.id),
+                  );
+                  if (options.length)
+                    setPair([
+                      options[0],
+                      options[1] ?? (options[0] === 0 ? 1 : options[0] - 1),
+                    ]);
+                }
+              }}
+            >
+              <option value="">Choose a benefit</option>
+              {getComparisonBenefits().map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div aria-live="polite">
+            {benefit ? (
+              <>
+                {matches.length ? (
+                  <>
+                    <strong>{matches.map((p) => name(p)).join(" · ")}</strong>
+                    <p>
+                      {name(matches[0])} starts at{" "}
+                      {packagePriceDisplay(matches[0])}.{" "}
+                      {getPackageBenefit(matches[0], benefit.id).status ===
+                      "included"
+                        ? "This benefit is included."
+                        : "This opportunity requires approval and is subject to availability."}
+                    </p>
+                    <a href="#compare">View the comparison ↓</a>
+                  </>
+                ) : (
+                  <a href="/sponsors/inquiry">Ask about custom options →</a>
+                )}
+              </>
+            ) : (
+              <p>
+                Find the first level that fits your goals, then compare the
+                details side by side.
+              </p>
+            )}
+          </div>
         </div>
         <div className="tier-grid">
           {levels.map((p) => (
@@ -91,6 +146,7 @@ export function LevelExplorer() {
                       aria-label={i === 0 ? "First level" : "Second level"}
                       value={idx}
                       onChange={(e) => {
+                        signal("sponsor_compare");
                         const next = Number(e.target.value);
                         setPair(
                           pair.map((n, j) =>
@@ -112,7 +168,10 @@ export function LevelExplorer() {
             </thead>
             <tbody>
               {getComparisonBenefits().map((b) => (
-                <tr key={b.id}>
+                <tr
+                  key={b.id}
+                  className={goal === b.id ? "benefit-focus" : undefined}
+                >
                   <th scope="row">{b.label}</th>
                   {pair.map((idx) => {
                     const cell = getPackageBenefit(levels[idx], b.id);

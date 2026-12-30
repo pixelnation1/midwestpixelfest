@@ -1,3 +1,5 @@
+import { canReceive } from "@/lib/persistence/intake";
+import { EmailInquiry } from "@/components/forms/EmailInquiry";
 import type { Metadata } from "next";
 import { SponsorInquiryForm } from "@/components/forms/SponsorInquiryForm";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -43,10 +45,18 @@ export default async function SponsorInquiryPage({
       mood="business"
     >
       <TrackPageEvent name={ANALYTICS_EVENTS.sponsor_inquiry_view} />
-      <SponsorInquiryForm
-        defaultLevel={level}
-        defaultArea={inquiryArea(params.area)}
-      />
+      {(await canReceive("sponsor_inquiry")) ? (
+        <SponsorInquiryForm
+          defaultLevel={level}
+          defaultArea={inquiryArea(params.area)}
+        />
+      ) : (
+        <EmailInquiry
+          topic="Sponsorship"
+          choice={level}
+          area={inquiryArea(params.area)}
+        />
+      )}
       <RelatedLinks
         links={[
           { href: "/sponsors", label: "Sponsorship Opportunities" },

@@ -1,3 +1,5 @@
+import { canReceive } from "@/lib/persistence/intake";
+import { EmailInquiry } from "@/components/forms/EmailInquiry";
 import { preferredSpace, foundingActive } from "@/lib/marketplace";
 import "../../market.css";
 import type { Metadata } from "next";
@@ -23,13 +25,19 @@ export const metadata: Metadata = createPageMetadata({
 export default async function ArtistAlleyApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ space?: string | string[] }>;
+  searchParams: Promise<{
+    space?: string | string[];
+    badges?: string;
+    tables?: string;
+  }>;
 }) {
   if (!artistApplicationsOpen) {
     return <VendorApplyClosed variant="artist" />;
   }
 
-  const initial = preferredSpace("Artist Alley", (await searchParams).space);
+  const online = await canReceive("vendor_application");
+  const params = await searchParams;
+  const initial = preferredSpace("Artist Alley", params.space);
   return (
     <InnerPage
       className="market market-apply"
@@ -50,14 +58,27 @@ export default async function ArtistAlleyApplyPage({
         name={ANALYTICS_EVENTS.vendor_application_view}
         payload={{ channel: "artist" }}
       />
-      <VendorApplicationIntro />
-      <div className="mt-8 min-w-0">
-        <VendorApplicationForm
-          initialSpace={initial?.id}
-          founding={foundingActive()}
-          applicationType="Artist Alley"
+      {online ? (
+        <>
+          <VendorApplicationIntro />
+          <div className="mt-8 min-w-0">
+            <VendorApplicationForm
+              initialSpace={initial?.id}
+              initialBadges={params.badges}
+              initialTables={params.tables}
+              founding={foundingActive()}
+              applicationType="Artist Alley"
+            />
+          </div>
+        </>
+      ) : (
+        <EmailInquiry
+          topic="Artist Alley"
+          choice={initial?.name}
+          badges={params.badges}
+          tables={params.tables}
         />
-      </div>
+      )}
     </InnerPage>
   );
 }

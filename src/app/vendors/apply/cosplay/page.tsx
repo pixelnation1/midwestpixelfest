@@ -1,3 +1,5 @@
+import { canReceive } from "@/lib/persistence/intake";
+import { EmailInquiry } from "@/components/forms/EmailInquiry";
 import { preferredSpace, foundingActive } from "@/lib/marketplace";
 import "../../market.css";
 import type { Metadata } from "next";
@@ -26,16 +28,19 @@ export const metadata: Metadata = createPageMetadata({
 export default async function CosplayVendorApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ space?: string | string[] }>;
+  searchParams: Promise<{
+    space?: string | string[];
+    badges?: string;
+    tables?: string;
+  }>;
 }) {
   if (!cosplayVendorApplicationsOpen) {
     return <VendorApplyClosed variant="cosplay" />;
   }
 
-  const initial = preferredSpace(
-    "Cosplay Creator / Vendor",
-    (await searchParams).space,
-  );
+  const online = await canReceive("vendor_application");
+  const params = await searchParams;
+  const initial = preferredSpace("Cosplay Creator / Vendor", params.space);
   return (
     <InnerPage
       className="market market-apply"
@@ -56,14 +61,27 @@ export default async function CosplayVendorApplyPage({
         name={ANALYTICS_EVENTS.vendor_application_view}
         payload={{ channel: "cosplay" }}
       />
-      <VendorApplicationIntro />
-      <div className="mt-8 min-w-0">
-        <VendorApplicationForm
-          initialSpace={initial?.id}
-          founding={foundingActive()}
-          applicationType="Cosplay Creator / Vendor"
+      {online ? (
+        <>
+          <VendorApplicationIntro />
+          <div className="mt-8 min-w-0">
+            <VendorApplicationForm
+              initialSpace={initial?.id}
+              initialBadges={params.badges}
+              initialTables={params.tables}
+              founding={foundingActive()}
+              applicationType="Cosplay Creator / Vendor"
+            />
+          </div>
+        </>
+      ) : (
+        <EmailInquiry
+          topic="Cosplay Creator"
+          choice={initial?.name}
+          badges={params.badges}
+          tables={params.tables}
         />
-      </div>
+      )}
     </InnerPage>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { BoothPlanner } from "./BoothPlanner";
 import { useState } from "react";
 import { EventCta } from "@/components/cta/EventCta";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
@@ -9,7 +10,13 @@ import {
   formatVendorPrice,
 } from "@/lib/vendors";
 import { spacePrice } from "@/lib/marketplace";
-export function CompareSpaces({ founding }: { founding: boolean }) {
+export function CompareSpaces({
+  founding,
+  online,
+}: {
+  founding: boolean;
+  online: boolean;
+}) {
   const [cosplay, setCosplay] = useState(false);
   return (
     <>
@@ -43,6 +50,13 @@ export function CompareSpaces({ founding }: { founding: boolean }) {
                 <p>
                   {space.dimensions ? space.dimensions + " ft" : "Table space"}{" "}
                   · {space.inclusions.at(-1)}
+                  <small className="booth-status">
+                    {cta.mode === "apply"
+                      ? online
+                        ? "Applications open · Placement by review"
+                        : "Ask by email · Placement by review"
+                      : "Interest list only"}
+                  </small>
                 </p>
               </div>
               <div>
@@ -60,9 +74,11 @@ export function CompareSpaces({ founding }: { founding: boolean }) {
                   className="market-request"
                   label={
                     cta.mode === "apply"
-                      ? cosplay
-                        ? "Cosplay application"
-                        : "Request space"
+                      ? !online
+                        ? "Ask about space"
+                        : cosplay
+                          ? "Cosplay application"
+                          : "Request space"
                       : cta.label
                   }
                   eventName={ANALYTICS_EVENTS.vendor_space_select}
@@ -73,6 +89,12 @@ export function CompareSpaces({ founding }: { founding: boolean }) {
           );
         })}
       </ul>
+      <BoothPlanner
+        online={online}
+        founding={founding}
+        cosplay={cosplay}
+        setCosplay={setCosplay}
+      />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { canReceive } from "@/lib/persistence/intake";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -29,7 +30,8 @@ export const metadata = createPageMetadata({
     "Compare booth prices and credentials for Midwest Pixel Fest, October 16–17 at Webb Hall in Emporia, Kansas. Apply for Vendor Hall, Artist Alley or cosplay creator space for free.",
   path: "/vendors",
 });
-export default function VendorsPage() {
+export default async function VendorsPage() {
+  const online = await canReceive("vendor_application");
   const founding = foundingActive(),
     cta = getVendorPrimaryCta();
   return (
@@ -63,6 +65,7 @@ export default function VendorsPage() {
             <Link href="#vendor-pricing" className="fest-ticket">
               Compare spaces
             </Link>
+            <Link href="#booth-planner">Estimate costs →</Link>
             <Link href="/exhibitors">Browse exhibitors →</Link>
           </div>
         </Container>
@@ -72,10 +75,12 @@ export default function VendorsPage() {
           <h2>Find your spot</h2>
           <p>
             {cta.mode === "apply"
-              ? "Applications are open and free. We review each request before sending an offer."
+              ? !online
+                ? "Online applications are temporarily unavailable. Choose a space to ask about availability by email."
+                : "Applications are open and free. We review each request before sending an offer."
               : "Register your interest for application updates."}
           </p>
-          <MarketOptions founding={founding} />
+          <MarketOptions founding={founding} online={online} />
         </section>
         <section className="market-section" id="vendor-pricing">
           <p className="market-label">Two days · One price</p>
@@ -88,7 +93,7 @@ export default function VendorsPage() {
               end placements depend on the floor plan.
             </p>
           )}
-          <CompareSpaces founding={founding} />
+          <CompareSpaces founding={founding} online={online} />
           <details id="vendor-addons">
             <summary>Extra badges, tables and electricity</summary>
             {vendorAddOns.map((a) => (

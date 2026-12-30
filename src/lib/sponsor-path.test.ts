@@ -36,3 +36,18 @@ test("sponsor tracking rejects untrusted categories and foreign origins", () => 
   assert.equal(post("gold", "cross-site"), 400);
   assert.equal(inquiryTier("invalid"), "unselected");
 });
+import { matchesForBenefit } from "./sponsor-guide";
+test("benefit finder distinguishes eligibility from excluded levels", () => {
+  assert.deepEqual(
+    matchesForBenefit("general_event_signage").map((p) => p.id),
+    ["bronze", "silver", "gold", "presenting"],
+  );
+  assert.deepEqual(
+    matchesForBenefit("on_site_brand_activation").map((p) => p.id),
+    ["gold", "presenting"],
+  );
+  assert.deepEqual(
+    matchesForBenefit("premier_placement").map((p) => p.id),
+    ["presenting"],
+  );
+});

@@ -1,3 +1,5 @@
+import { canReceive } from "@/lib/persistence/intake";
+import { EmailInquiry } from "@/components/forms/EmailInquiry";
 import { preferredSpace, foundingActive } from "@/lib/marketplace";
 import "../../market.css";
 import type { Metadata } from "next";
@@ -23,13 +25,19 @@ export const metadata: Metadata = createPageMetadata({
 export default async function VendorHallApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ space?: string | string[] }>;
+  searchParams: Promise<{
+    space?: string | string[];
+    badges?: string;
+    tables?: string;
+  }>;
 }) {
   if (!vendorApplicationsOpen) {
     return <VendorApplyClosed variant="vendor" />;
   }
 
-  const initial = preferredSpace("Vendor Hall", (await searchParams).space);
+  const online = await canReceive("vendor_application");
+  const params = await searchParams;
+  const initial = preferredSpace("Vendor Hall", params.space);
   return (
     <InnerPage
       className="market market-apply"
@@ -50,14 +58,27 @@ export default async function VendorHallApplyPage({
         name={ANALYTICS_EVENTS.vendor_application_view}
         payload={{ channel: "vendor" }}
       />
-      <VendorApplicationIntro />
-      <div className="mt-8 min-w-0">
-        <VendorApplicationForm
-          initialSpace={initial?.id}
-          founding={foundingActive()}
-          applicationType="Vendor Hall"
+      {online ? (
+        <>
+          <VendorApplicationIntro />
+          <div className="mt-8 min-w-0">
+            <VendorApplicationForm
+              initialSpace={initial?.id}
+              initialBadges={params.badges}
+              initialTables={params.tables}
+              founding={foundingActive()}
+              applicationType="Vendor Hall"
+            />
+          </div>
+        </>
+      ) : (
+        <EmailInquiry
+          topic="Vendor Hall"
+          choice={initial?.name}
+          badges={params.badges}
+          tables={params.tables}
         />
-      </div>
+      )}
     </InnerPage>
   );
 }

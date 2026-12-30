@@ -1,3 +1,4 @@
+import { canReceive } from "@/lib/persistence/intake";
 import type { Metadata } from "next";
 import { VendorApplyClosed } from "@/components/vendors/VendorApplyClosed";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export const metadata: Metadata = createPageMetadata({
     : { index: true, follow: true },
 });
 
-export default function VendorApplyHubPage() {
+export default async function VendorApplyHubPage() {
   if (applicationsClosed) {
     return <VendorApplyClosed variant="all" />;
   }
@@ -48,7 +49,10 @@ export default function VendorApplyHubPage() {
       intro="Choose Vendor Hall, Artist Alley, or Cosplay Creator / Vendor. Submitting an application does not guarantee acceptance, require payment, or reserve a booth. Cosplay vendor applications are not guest applications."
       mood="business"
     >
-      <MarketOptions founding={foundingActive()} />
+      <MarketOptions
+        online={await canReceive("vendor_application")}
+        founding={foundingActive()}
+      />
       <p className="mt-6">
         <Link className="text-cyan underline" href="/vendors#vendor-pricing">
           Compare all five spaces and included credentials

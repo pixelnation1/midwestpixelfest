@@ -424,3 +424,58 @@
     font-size: 14px;
   }
 }
+.benefit-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 22px;
+  align-items: center;
+  border: var(--line);
+  border-radius: 10px;
+  background: #161631;
+  padding: clamp(16px, 2vw, 26px);
+  margin-top: 24px;
+}
+.benefit-picker label {
+  font-weight: 700;
+  font-size: 19px;
+}
+.benefit-picker select {
+  display: block;
+  width: 100%;
+  font: 500 16px var(--font-barlow);
+  min-height: 48px;
+  background: #0b0b22;
+  color: white;
+  border: 1px solid #797b9c;
+  border-radius: 6px;
+  margin-top: 10px;
+  padding: 8px;
+}
+.benefit-picker strong {
+  color: var(--sun);
+  font-size: 19px;
+}
+.benefit-picker div p:not(.partner-label) {
+  margin: 4px 0;
+}
+.benefit-picker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.benefit-focus {
+  background: #242147;
+  outline: 2px solid var(--sun);
+  outline-offset: -2px;
+}
+.partner-actions .partner-pdf {
+  color: #8ff3ff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 760px) {
+  .benefit-picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
