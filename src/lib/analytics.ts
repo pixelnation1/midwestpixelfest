@@ -31,6 +31,7 @@ export const ANALYTICS_EVENTS = {
   contact_submit: "contact_submit",
   sponsor_page_view: "sponsor_page_view",
   sponsor_package_select: "sponsor_package_select",
+  sponsor_inquiry_view: "sponsor_inquiry_view",
   sponsor_inquiry_start: "sponsor_inquiry_start",
   sponsor_custom_partnership_click: "sponsor_custom_partnership_click",
   sponsor_interest_area_select: "sponsor_interest_area_select",

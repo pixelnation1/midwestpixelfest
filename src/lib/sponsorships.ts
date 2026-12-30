@@ -886,7 +886,7 @@ export function inquiryHrefForPackage(pkg: SponsorshipPackage): string {
  * Never returns untrusted query values.
  */
 export function levelFromQuery(value: string | undefined): string | undefined {
-  if (!value) return undefined;
+  if (typeof value !== "string" || !value) return undefined;
   const trimmed = value.trim();
   const lowered = trimmed.toLowerCase();
   const pkg = sponsorshipPackages.find(

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { SponsorInquiryForm } from "@/components/forms/SponsorInquiryForm";
 import { InnerPage } from "@/components/pages/InnerPage";
 import { TrackPageEvent } from "@/components/seo/TrackPageEvent";
-import { ContentSection } from "@/components/ui/ContentSection";
+import { inquiryArea } from "@/lib/sponsor-path";
+import "../partners.css";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { createPageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+
 import { levelFromQuery } from "@/lib/sponsorships";
 
 export const metadata: Metadata = createPageMetadata({
@@ -17,7 +18,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 type SponsorInquiryPageProps = {
-  searchParams: Promise<{ level?: string; interest?: string }>;
+  searchParams: Promise<{ level?: string; interest?: string; area?: string }>;
 };
 
 export default async function SponsorInquiryPage({
@@ -28,6 +29,7 @@ export default async function SponsorInquiryPage({
 
   return (
     <InnerPage
+      className="partners partner-form"
       path="/sponsors/inquiry"
       breadcrumbLabel="Become a Sponsor"
       crumbs={[
@@ -36,29 +38,15 @@ export default async function SponsorInquiryPage({
         { name: "Become a Sponsor" },
       ]}
       eyebrow="Partnership inquiry"
-      title="Become a Midwest Pixel Fest Sponsor"
-      intro={`Tell us about your business and how you want to be involved with ${site.name} in ${site.location}. We review inquiries and follow up using the contact information you provide. Submitting this form expresses interest and does not by itself create a sponsorship agreement.`}
+      title="Sponsorship inquiry"
+      intro="Tell us who you want to reach at Midwest Pixel Fest. We’ll follow up by email to discuss fit and availability. No payment or commitment is required."
       mood="business"
     >
-      <TrackPageEvent name={ANALYTICS_EVENTS.sponsor_inquiry_start} />
-
-      <ContentSection title="This is an inquiry, not a commitment">
-        <p>
-          Submitting this form does not create a contract, does not require
-          payment, does not reserve sponsorship inventory, does not guarantee
-          exclusivity, and does not activate sponsorship benefits.
-        </p>
-        <p>
-          The legally operative sponsorship paperwork is sent after Midwest
-          Pixel Fest accepts a partnership. We do not collect signatures,
-          card numbers, or bank details on this page.
-        </p>
-      </ContentSection>
-
-      <div className="border border-line bg-panel p-6 sm:p-8">
-        <SponsorInquiryForm defaultLevel={level} />
-      </div>
-
+      <TrackPageEvent name={ANALYTICS_EVENTS.sponsor_inquiry_view} />
+      <SponsorInquiryForm
+        defaultLevel={level}
+        defaultArea={inquiryArea(params.area)}
+      />
       <RelatedLinks
         links={[
           { href: "/sponsors", label: "Sponsorship Opportunities" },

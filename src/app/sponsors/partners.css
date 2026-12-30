@@ -1,0 +1,426 @@
+.partners {
+  background: #09091c;
+  color: #fffaf1;
+  --line: 1px solid #373555;
+  --sun: #ffda51;
+  font-family: var(--font-barlow), sans-serif;
+}
+.partners :is(section, div, article, p)[id] {
+  scroll-margin-top: 100px;
+}
+.partner-hero {
+  isolation: isolate;
+  position: relative;
+  padding: clamp(44px, 4vw, 72px) 0;
+  border-bottom: var(--line);
+}
+.partner-hero img,
+.partner-hero:before {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 70% 47%;
+  z-index: -2;
+}
+.partner-hero:before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #070720fa, #090920db 34%, transparent 72%),
+    linear-gradient(0deg, #09091c95, transparent 50%);
+}
+.partners h1,
+.partners h2,
+.partners h3,
+.tier-grid strong {
+  font:
+    700 34px/1.16 var(--font-oswald),
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.partners h1 {
+  font-size: clamp(40px, 5.1vw, 80px);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  transform: skewX(-6deg);
+  margin: 12px 0 20px;
+  width: fit-content;
+}
+.partners h1 span {
+  display: block;
+  color: var(--sun);
+}
+.partner-hero p {
+  max-width: 490px;
+  font-size: 19px;
+  line-height: 1.48;
+}
+.partner-hero p a,
+.partner-block a:not(.fest-ticket, .idea-grid a) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.partners .partner-label {
+  font-size: 14px;
+  color: var(--sun);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.partner-actions,
+.partner-title,
+.pair-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-weight: 700;
+  margin-top: 25px;
+}
+.partner-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+}
+.partner-title {
+  margin: 0;
+  justify-content: space-between;
+}
+.partner-block {
+  padding: 42px 0;
+  border-bottom: var(--line);
+}
+.partner-block p:not(.partner-label),
+.partner-extra p {
+  font-size: 17px;
+  color: #d2d2e6;
+  line-height: 1.5;
+  margin: 14px 0 0;
+  max-width: 80ch;
+}
+.partner-block a:not(.fest-ticket) {
+  color: #7beaff;
+  font-weight: 600;
+}
+.tier-grid,
+.partner-paths,
+.idea-grid,
+.partner-fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.tier-grid article,
+.idea-grid a:not(.fest-ticket) {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #242042, #12122b);
+  border: var(--line);
+  border-radius: 8px;
+  padding: clamp(16px, 1.4vw, 24px);
+}
+.tier-grid article {
+  border-top: 3px solid var(--sun);
+}
+.tier-grid article:nth-child(1) {
+  border-top-color: #87e8f3;
+}
+.tier-grid article:nth-child(2) {
+  border-top-color: #eba678;
+}
+.tier-grid article:nth-child(3) {
+  border-top-color: #b7c2df;
+}
+.tier-grid article:last-child {
+  border-top-color: #f188ca;
+}
+.partners h3 {
+  font-size: 23px;
+}
+.tier-grid strong {
+  font-size: 36px;
+  color: var(--sun);
+  margin-top: 10px;
+}
+.partners .tier-grid p {
+  font-size: 16px;
+  margin: 12px 0 22px;
+}
+.partners .tier-grid a.fest-ticket,
+.partners .idea-grid a.fest-ticket,
+.partners .pair-actions a.fest-ticket {
+  white-space: normal;
+  text-align: center;
+  padding: 12px 8px;
+}
+.tier-grid .fest-ticket {
+  margin-top: auto;
+}
+.tier-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  text-align: left;
+}
+.tier-table :is(td, th) {
+  border-bottom: var(--line);
+  padding: 15px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.tier-table thead th {
+  background: #211e40;
+  position: sticky;
+  top: 80px;
+  vertical-align: middle;
+  z-index: 2;
+}
+.tier-table tr > :first-child {
+  width: 24%;
+}
+.tier-table select {
+  max-width: 100%;
+  background: #09091c;
+  color: white;
+  font-size: 17px;
+  padding: 10px;
+  border: 1px solid #77739c;
+  border-radius: 5px;
+}
+.tier-table th span {
+  display: inline-block;
+  margin: 5px 12px;
+  color: var(--sun);
+  font-size: 19px;
+}
+.tier-table td[data-status="included"] {
+  color: #9af0cc;
+}
+.tier-table td[data-status="available"] {
+  color: #7beaff;
+}
+.tier-table td[data-status="priority"] {
+  color: var(--sun);
+}
+.partners .tier-table p {
+  font-size: 15px;
+  margin: 3px 0 0;
+}
+.pair-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-left: 24%;
+  gap: 14px;
+}
+.partner-paths,
+.partner-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.partner-paths article {
+  border-left: 3px solid var(--sun);
+  padding: 4px 18px;
+}
+.partner-paths article:last-child {
+  border-color: #7beaff;
+}
+.idea-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.idea-grid a:not(.fest-ticket):hover {
+  border-color: #7beaff;
+}
+.idea-grid b {
+  font-size: 18px;
+}
+.partners .idea-grid p {
+  font-weight: 400;
+  font-size: 16px;
+  margin: 6px 0 0;
+}
+.partner-block details,
+.partner-extra {
+  padding: 16px 0;
+  margin-top: 6px;
+  border-bottom: var(--line);
+}
+.partners summary {
+  color: #fffaf1;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.partners summary::marker {
+  color: #7beaff;
+}
+.partner-end {
+  margin: 0;
+  padding: 36px 0 64px;
+}
+.partner-form > header > div,
+.partner-form > div {
+  padding-block: 32px;
+  max-width: 960px;
+}
+.partner-form h1 {
+  font-size: clamp(32px, 5vw, 60px);
+}
+.partner-form form fieldset {
+  min-width: 0;
+  background: #15142e;
+  border-radius: 8px;
+}
+.partner-form form > fieldset > legend {
+  font: 700 22px var(--font-oswald);
+  color: var(--sun);
+}
+.partner-form form :is(input, textarea, select) {
+  scroll-margin-top: 110px;
+  max-width: 100%;
+  min-width: 0;
+}
+.partner-form form :is(input:not([type="checkbox"]), textarea, select) {
+  font-size: 16px;
+}
+.partner-form form label:has(input:checked) {
+  color: var(--sun);
+}
+.partner-form form button[type="submit"] {
+  font: 700 18px var(--font-barlow);
+  letter-spacing: 0;
+  color: #09091c;
+  background: var(--sun);
+  box-shadow: none;
+  border-radius: 5px;
+  text-transform: none;
+  white-space: normal;
+}
+@media (max-width: 1120px) {
+  .tier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .idea-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .tier-table thead th {
+    top: 64px;
+  }
+  .partner-hero:before {
+    background: linear-gradient(90deg, #09091cf0, #09091cbb 42%, #09091c55);
+  }
+}
+@media (max-width: 780px) {
+  .tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .partner-paths {
+    grid-template-columns: 1fr;
+  }
+  .tier-table,
+  .tier-table :is(thead, tbody) {
+    display: block;
+  }
+  .tier-table thead {
+    position: sticky;
+    top: 64px;
+    z-index: 2;
+  }
+  .tier-table thead th {
+    position: static;
+  }
+  .tier-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tier-table tr > :first-child {
+    grid-column: 1/-1;
+    width: 100%;
+    background: #181731;
+  }
+  .tier-table thead tr > :first-child {
+    display: none;
+  }
+  .tier-table :is(td, th) {
+    padding: 10px;
+  }
+  .tier-table select {
+    width: 100%;
+    font-size: 16px;
+    padding: 9px 3px;
+  }
+  .tier-table th span {
+    margin: 6px 0 0;
+  }
+  .pair-actions {
+    margin-left: 0;
+  }
+  .partner-hero p {
+    font-size: 17px;
+  }
+  .partner-block {
+    padding: 30px 0;
+  }
+  .partners h2 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 620px) {
+  .partner-hero:before {
+    background: #09091cb5;
+  }
+  .partners .partner-label {
+    font-size: 12px;
+  }
+  .partner-fields,
+  .tier-grid,
+  .idea-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tier-grid article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .tier-grid strong {
+    font-size: 29px;
+    margin: 0;
+  }
+  .tier-grid :is(p, a, small) {
+    grid-column: 1/-1;
+  }
+  .partners .tier-grid p {
+    margin: 7px 0 14px;
+  }
+  .partner-form form > fieldset {
+    padding: 14px;
+  }
+  .partner-form > header nav ol {
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+  .partner-actions {
+    gap: 10px 16px;
+  }
+  .partner-form form > fieldset > legend {
+    font-size: 19px;
+  }
+}
+@media (max-width: 380px) {
+  .partners h1 {
+    font-size: 32px;
+  }
+  .partners h3 {
+    font-size: 20px;
+  }
+  .partners .tier-table p {
+    font-size: 14px;
+  }
+}

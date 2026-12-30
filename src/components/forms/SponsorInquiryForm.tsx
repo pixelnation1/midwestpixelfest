@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { inquiryTier } from "@/lib/sponsor-path";
+import { useState, useRef, useCallback } from "react";
 import { Checkbox, CheckboxGroup } from "@/components/forms/Checkbox";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { Select } from "@/components/forms/Select";
@@ -17,6 +18,7 @@ import {
 
 type SponsorInquiryFormProps = {
   defaultLevel?: string;
+  defaultArea?: string;
 };
 
 function FormSection({
@@ -39,13 +41,36 @@ function FormSection({
   );
 }
 
-export function SponsorInquiryForm({ defaultLevel }: SponsorInquiryFormProps) {
+export function SponsorInquiryForm({
+  defaultLevel,
+  defaultArea,
+}: SponsorInquiryFormProps) {
   const [level, setLevel] = useState(defaultLevel ?? "");
   const [showOther, setShowOther] = useState(false);
   const showCustomAmount = isCustomSponsorshipSelection(level);
 
+  const started = useRef(false);
+  const payload = useCallback(() => ({ tier: inquiryTier(level) }), [level]);
+  function firstEdit() {
+    if (started.current) return;
+    started.current = true;
+    const el = document.getElementById(
+      "sponsor-partnership",
+    ) as HTMLSelectElement | null;
+    const tier = inquiryTier(el?.value);
+    trackEvent(ANALYTICS_EVENTS.sponsor_inquiry_start, { tier });
+    void fetch("/sponsors/inquiry/activity", {
+      method: "POST",
+      headers: { "x-mpf-tier": tier },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+    }).catch(() => {});
+  }
   return (
     <InquiryForm
+      onFirstEdit={firstEdit}
+      getAnalyticsPayload={payload}
       kind="sponsor_inquiry"
       submitLabel="Send Sponsorship Inquiry"
       successTitle="Sponsorship Inquiry Received"
@@ -55,100 +80,53 @@ export function SponsorInquiryForm({ defaultLevel }: SponsorInquiryFormProps) {
         { href: "/", label: "Explore Midwest Pixel Fest" },
       ]}
     >
-      <FormSection title="Business / Organization Information">
-        <TextInput
-          id="sponsor-company"
-          name="company"
-          label="Business / Organization Name"
-          required
-          autoComplete="organization"
-          maxLength={FIELD_LIMITS.medium}
-        />
-        <TextInput
-          id="sponsor-contact"
-          name="contactName"
-          label="Contact Name"
-          required
-          autoComplete="name"
-          maxLength={FIELD_LIMITS.short}
-        />
-        <TextInput
-          id="sponsor-title"
-          name="title"
-          label="Title / Position"
-          autoComplete="organization-title"
-          maxLength={FIELD_LIMITS.short}
-        />
-        <TextInput
-          id="sponsor-phone"
-          name="phone"
-          label="Phone"
-          type="tel"
-          autoComplete="tel"
-          maxLength={FIELD_LIMITS.phone}
-        />
-        <TextInput
-          id="sponsor-email"
-          name="email"
-          label="Email"
-          type="email"
-          required
-          autoComplete="email"
-          maxLength={FIELD_LIMITS.email}
-        />
-        <TextInput
-          id="sponsor-website"
-          name="website"
-          label="Website"
-          type="text"
-          autoComplete="url"
-          maxLength={FIELD_LIMITS.url}
-        />
-        <TextInput
-          id="sponsor-address"
-          name="address"
-          label="Business Address"
-          autoComplete="street-address"
-          maxLength={FIELD_LIMITS.medium}
-        />
-        <div className="grid gap-6 sm:grid-cols-3">
+      <FormSection title="Your contact details">
+        <div className="partner-fields">
           <TextInput
-            id="sponsor-city"
-            name="city"
-            label="City"
-            autoComplete="address-level2"
+            id="sponsor-company"
+            name="company"
+            label="Organization"
+            required
+            autoComplete="organization"
+            maxLength={FIELD_LIMITS.medium}
+          />
+          <TextInput
+            id="sponsor-contact"
+            name="contactName"
+            label="Your name"
+            required
+            autoComplete="name"
             maxLength={FIELD_LIMITS.short}
           />
           <TextInput
-            id="sponsor-state"
-            name="state"
-            label="State"
-            autoComplete="address-level1"
-            maxLength={FIELD_LIMITS.short}
+            id="sponsor-email"
+            name="email"
+            label="Email"
+            type="email"
+            required
+            autoComplete="email"
+            maxLength={FIELD_LIMITS.email}
           />
           <TextInput
-            id="sponsor-zip"
-            name="zip"
-            label="ZIP"
-            autoComplete="postal-code"
-            maxLength={20}
+            id="sponsor-phone"
+            name="phone"
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={FIELD_LIMITS.phone}
           />
         </div>
       </FormSection>
-
-      <FormSection
-        title="Sponsorship"
-        description="Choosing a level does not reserve it. Custom inquiries can include a proposed amount — not payment details."
-      >
+      <FormSection title="Your sponsorship">
         <Select
           id="sponsor-partnership"
           name="partnership"
-          label="Sponsorship Level Interested In"
+          label="Preferred level"
           required
           options={getSponsorshipLevelOptions()}
           defaultValue={defaultLevel}
           onValueChange={setLevel}
-          hint="Submitting this form expresses your interest in sponsoring Midwest Pixel Fest and does not by itself create a sponsorship agreement."
+          hint="Choose Not Sure Yet if you’d like a recommendation."
         />
         {showCustomAmount ? (
           <TextInput
@@ -160,15 +138,18 @@ export function SponsorInquiryForm({ defaultLevel }: SponsorInquiryFormProps) {
           />
         ) : null}
         <CheckboxGroup
-          legend="Specific Sponsorship Interests"
+          legend="Areas of interest"
           name="areas"
+          initialOption={defaultArea}
           options={sponsorshipInterestAreas}
           required={false}
           hint="Select every area that applies."
           onToggle={(value, checked) => {
             if (value === OTHER_INTEREST_VALUE) setShowOther(checked);
             if (checked) {
-              trackEvent(ANALYTICS_EVENTS.sponsor_interest_area_select, { area: value });
+              trackEvent(ANALYTICS_EVENTS.sponsor_interest_area_select, {
+                area: value,
+              });
             }
           }}
         />
@@ -180,56 +161,102 @@ export function SponsorInquiryForm({ defaultLevel }: SponsorInquiryFormProps) {
             maxLength={FIELD_LIMITS.medium}
           />
         ) : null}
-      </FormSection>
-
-      <FormSection
-        title="How should we represent your business?"
-        description="This is how your business or organization may be identified in sponsorship materials if your partnership is approved. If your sponsorship is approved, we'll request a high-resolution PNG, JPG, SVG, or PDF logo for event and promotional materials. Do not upload a logo with this inquiry."
-      >
-        <TextInput
-          id="sponsor-display-name"
-          name="displayName"
-          label="Display Name"
-          maxLength={FIELD_LIMITS.medium}
-        />
-        <TextInput
-          id="sponsor-display-link"
-          name="displayLink"
-          label="Website / Social Link"
-          type="text"
-          maxLength={FIELD_LIMITS.url}
-        />
-      </FormSection>
-
-      <FormSection
-        title="Marketing / logo contact"
-        description="Optional. Use this if someone else will supply graphics after a sponsorship is approved."
-      >
-        <TextInput
-          id="sponsor-marketing-contact"
-          name="marketingContact"
-          label="Marketing / Logo Contact Name"
-          maxLength={FIELD_LIMITS.short}
-        />
-        <TextInput
-          id="sponsor-marketing-email"
-          name="marketingEmail"
-          label="Marketing / Logo Contact Email"
-          type="email"
-          maxLength={FIELD_LIMITS.email}
-        />
-      </FormSection>
-
-      <FormSection title="Notes">
         <TextArea
           id="sponsor-notes"
           name="notes"
-          label="Additional comments"
+          label="What would you like to accomplish?"
+          hint="Share your goals, audience or an idea for the weekend."
           rows={4}
           maxLength={FIELD_LIMITS.message}
         />
       </FormSection>
-
+      <details
+        className="partner-extra"
+        onInvalidCapture={(e) => {
+          e.currentTarget.open = true;
+        }}
+      >
+        <summary>
+          Business address, public listing and logo contact (optional)
+        </summary>
+        <p>
+          Use these fields if you already know how you’d like to be listed or
+          who will supply your logo. We’ll ask for artwork after approval.
+        </p>
+        <div className="partner-fields">
+          <TextInput
+            id="sponsor-title"
+            name="title"
+            label="Title / Position"
+            autoComplete="organization-title"
+            maxLength={FIELD_LIMITS.short}
+          />
+          <TextInput
+            id="sponsor-website"
+            name="website"
+            label="Website"
+            type="text"
+            autoComplete="url"
+            maxLength={FIELD_LIMITS.url}
+          />
+          <TextInput
+            id="sponsor-address"
+            name="address"
+            label="Business Address"
+            autoComplete="street-address"
+            maxLength={FIELD_LIMITS.medium}
+          />
+          <div className="grid gap-6 sm:grid-cols-3">
+            <TextInput
+              id="sponsor-city"
+              name="city"
+              label="City"
+              autoComplete="address-level2"
+              maxLength={FIELD_LIMITS.short}
+            />
+            <TextInput
+              id="sponsor-state"
+              name="state"
+              label="State"
+              autoComplete="address-level1"
+              maxLength={FIELD_LIMITS.short}
+            />
+            <TextInput
+              id="sponsor-zip"
+              name="zip"
+              label="ZIP"
+              autoComplete="postal-code"
+              maxLength={20}
+            />
+          </div>
+          <TextInput
+            id="sponsor-display-name"
+            name="displayName"
+            label="Display Name"
+            maxLength={FIELD_LIMITS.medium}
+          />
+          <TextInput
+            id="sponsor-display-link"
+            name="displayLink"
+            label="Website / Social Link"
+            type="text"
+            maxLength={FIELD_LIMITS.url}
+          />
+          <TextInput
+            id="sponsor-marketing-contact"
+            name="marketingContact"
+            label="Marketing / Logo Contact Name"
+            maxLength={FIELD_LIMITS.short}
+          />
+          <TextInput
+            id="sponsor-marketing-email"
+            name="marketingEmail"
+            label="Marketing / Logo Contact Email"
+            type="email"
+            maxLength={FIELD_LIMITS.email}
+          />
+        </div>
+      </details>
       <p className="text-sm text-muted">
         Submitting a sponsorship inquiry does not create a contract, require
         payment, reserve inventory, guarantee exclusivity, or activate benefits.

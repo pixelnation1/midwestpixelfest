@@ -63,9 +63,9 @@ export function InquiryForm({
   const [state, action, pending] = useActionState(submitForm, idleFormState);
   const form = useRef<HTMLFormElement>(null);
   const result = useRef<HTMLDivElement>(null);
-  const vendor = kind === "vendor_application";
+  const preserve = kind === "vendor_application" || kind === "sponsor_inquiry";
   useEffect(() => {
-    if (!vendor || state.status === "idle") return;
+    if (!preserve || state.status === "idle") return;
     const target =
       state.status === "success"
         ? result.current
@@ -75,11 +75,13 @@ export function InquiryForm({
           form.current?.querySelector<HTMLElement>('[role="alert"]') ??
           form.current);
     if (target) {
+      const details = target.closest("details");
+      if (details) details.open = true;
       if (target.tabIndex < 0) target.tabIndex = -1;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "center" });
     }
-  }, [state, vendor]);
+  }, [state, preserve]);
   const [submissionId] = useState(() => crypto.randomUUID());
 
   useEffect(() => {
@@ -93,7 +95,7 @@ export function InquiryForm({
 
   if (state.status === "success") {
     return (
-      <div ref={result} className={vendor ? undefined : "contents"}>
+      <div ref={result} className={preserve ? undefined : "contents"}>
         <FormSuccess
           title={successTitle}
           message={state.message}
@@ -119,7 +121,7 @@ export function InquiryForm({
             : undefined
         }
         onSubmit={
-          vendor
+          preserve
             ? (e) => {
                 // Avoid React resetting uncontrolled fields when a server action returns validation errors.
                 e.preventDefault();

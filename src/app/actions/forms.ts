@@ -1,5 +1,6 @@
 "use server";
 
+import { inquiryTier } from "@/lib/sponsor-path";
 import { vendorChannel } from "@/lib/marketplace";
 import { OFFICIAL_APPLICATION_TYPES } from "@/lib/vendor-application";
 import { createApplicationReference } from "@/lib/forms/vendor-application";
@@ -154,12 +155,7 @@ export async function submitForm(
   }
 
   if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
-    const reference = parsed.data.fields.sponsorReference;
-    const referenceText =
-      typeof reference === "string" && reference
-        ? ` Sponsor reference: ${reference}.`
-        : "";
-    return successState(`${SUCCESS_COPY[kind]}${referenceText}`);
+    return successAfterPersist(kind, parsed.data.fields);
   }
 
   return successState(SUCCESS_COPY[kind] ?? SUCCESS_COPY.contact);
@@ -175,6 +171,9 @@ function successAfterPersist(kind: string, fields: Record<string, string | strin
     return successState(`${SUCCESS_COPY.vendor_application}${referenceText}`);
   }
   if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
+    if (kind === "sponsor_inquiry") {
+      console.info("mpf_sponsor_funnel", { stage: "submitted", tier: inquiryTier(fields.partnership) });
+    }
     const reference = fields.sponsorReference;
     const referenceText =
       typeof reference === "string" && reference ? ` Sponsor reference: ${reference}.` : "";

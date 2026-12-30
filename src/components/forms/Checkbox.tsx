@@ -15,7 +15,10 @@ export function Checkbox({ id, name, label, error, required }: CheckboxProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="flex min-h-11 items-start gap-3 text-sm leading-relaxed text-muted">
+      <label
+        htmlFor={id}
+        className="flex min-h-11 items-start gap-3 text-sm leading-relaxed text-muted"
+      >
         <input
           id={id}
           name={name}
@@ -44,6 +47,7 @@ type CheckboxGroupProps = {
   error?: string;
   required?: boolean;
   hint?: string;
+  initialOption?: string;
   onToggle?: (value: string, checked: boolean) => void;
 };
 
@@ -55,6 +59,7 @@ export function CheckboxGroup({
   required = true,
   hint,
   onToggle,
+  initialOption,
 }: CheckboxGroupProps) {
   const fieldError = useFieldError(name, error);
   const hintId = hint ? `${name}-hint` : undefined;
@@ -86,11 +91,15 @@ export function CheckboxGroup({
       ) : null}
       <div className="grid gap-2 sm:grid-cols-2">
         {options.map((option) => (
-          <label key={option} className="flex min-h-11 items-center gap-3 text-sm text-muted">
+          <label
+            key={option}
+            className="flex min-h-11 items-center gap-3 text-sm text-muted"
+          >
             <input
               type="checkbox"
               name={name}
               value={option}
+              defaultChecked={initialOption === option}
               onChange={
                 onToggle
                   ? (event) => onToggle(option, event.target.checked)

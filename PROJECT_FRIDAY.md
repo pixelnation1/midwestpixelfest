@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1D, vendor acquisition and onboarding, 2026-12-29.
-- **Completed** — New vendor landing page, three application paths, five weekend rates with credentials, cosplay routing, editable space preferences, section navigation, preservation of answers on validation errors and application tracking.
-- **Checks** — Production build, lint and 87 tests passed. Chromium checks at 320, 390, 768, 900, 1024 and 1440 px. Tested all three paths and invalid submissions at 390 and 1440. All three synthetic submissions reached the isolated mock webhook, confirmation screen and submission log.
-- **Deployment** — Vercel a67199b and 6766f0d READY. All 52 public pages reached. Production Chromium verified all six widths on Vendor Hall plus Artist Alley, cosplay and application hub at 390 and 1440 px. Test start signals intercepted in browser to keep live counts clean.
-- **Decisions** — Existing prices, review process, agreements, payment and public directory permissions retained. Vercel runtime log mpf_vendor_funnel records channel (artist, vendor, cosplay) and stage (started on first edit, submitted after successful handling). Counts are events, not unique users. Use stored applications for authoritative totals. GA4 events are conditional on existing configuration.
-- **Open items** — No live application, email, invoice or payment generated. Phase 1C external Ticketleap listing draft and refund policy still pending organizer access.
-- **Next** — Phase 1D live. Phase 1E sponsorships awaits authorization.
+- **Current phase** — Phase 1E, sponsorship acquisition, 2026-12-29.
+- **Completed** — Five sponsorship levels, two-level comparison across 12 benefits, custom interest links, local and corporate ideas, condensed inquiry with optional details, error recovery and tracking. Preserved prices, fulfillment rules, publication controls and closed agreement and asset forms.
+- **Checks** — Production build, lint and 90 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px. Silver, custom gaming and undecided mock submissions at 390 and 1440 recovered from invalid URLs, retained data and returned references via an isolated test receiver.
+- **Deployment** — Production verification pending.
+- **Decisions** — Vercel runtime log mpf_sponsor_funnel records tier and stage (started on first edit, submitted on successful handling). Counts are events, not unique sponsors. Tier can change between stages. GA4 events depend on configuration. Stored inquiries are authoritative.
+- **Open items** — No live submission, email, payment, commitment or sponsor publication tested. Phase 1C Ticketleap listing and policy remain external.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 
