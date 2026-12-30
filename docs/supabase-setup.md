@@ -1,3 +1,5 @@
+> Historical only. Phase 1M retired this setup. Use [the current workflow](forms-and-email.md).
+
 # Organizer database and admin setup
 
 This site uses **Supabase Postgres + Auth** for vendor and sponsorship operations. Do not put credentials in this file.

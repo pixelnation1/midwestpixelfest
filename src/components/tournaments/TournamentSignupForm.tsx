@@ -1,4 +1,5 @@
 "use client";
+import {keepEntry} from "@/components/forms/keepEntry";
 
 import { useActionState, useCallback, useState } from "react";
 import Link from "next/link";
@@ -22,9 +23,9 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
  const [age,setAge]=useState("");
  const errors=state.fieldErrors;
  if(state.status==="success")return <div role="status" className="border border-cyan/35 bg-[#111a2e] p-6 sm:p-9">
-   <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">Submission recorded</p>
+   <p className="font-pixel text-[11px] uppercase tracking-widest text-gold">Organizer review</p>
    <h2 className="mt-4 font-display text-3xl uppercase text-paper">
-    {state.registrationStatus==="waitlisted"?"You are on the waitlist":"You're registered!"}
+    Request sent
    </h2>
    <p className="mt-4 leading-relaxed text-muted">{state.message}</p>
    <p className="mt-5 border border-cyan/35 bg-ink px-4 py-4 font-display text-xl text-cyan">
@@ -37,7 +38,7 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
    <Link href="/tournaments" className="mt-6 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase text-cyan">Tournament directory</Link>
   </div>;
 
- return <form ref={initForm} action={action} className="space-y-7">
+ return <form ref={initForm} action={action} onSubmit={keepEntry(action,pending)} className="space-y-7">
    <input type="hidden" name="submissionId" value={submissionId}/>
    <input type="hidden" name="tournamentId" value={tournament.id}/>
    <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -46,9 +47,9 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
    </div>
    {state.status==="error"&&<p role="alert" className="border border-magenta/35 bg-magenta/10 p-4 text-paper">{state.message}</p>}
    <div className="border-b border-line pb-6">
-    <h3 className="font-display text-2xl uppercase text-paper">Player / team registration</h3>
+    <h3 className="font-display text-2xl uppercase text-paper">Player / team request</h3>
     <p className="mt-3 text-sm leading-relaxed text-muted">
-     An adult must complete this form. If a competitor is under 18,
+     A place is only confirmed when the team replies. An adult must complete this form. If a competitor is under 18,
      their parent/guardian or authorized adult representative must register and
      confirm guardian permission. We do not ask for birthdates or minors&apos; private contact details.
     </p>
@@ -125,7 +126,7 @@ export function TournamentSignupForm({tournament}:{tournament:TournamentPublic})
    <ErrorText value={errors.privacyAck}/>
    <button type="submit" disabled={pending||!submissionId}
     className="inline-flex min-h-12 w-full items-center justify-center bg-magenta px-6 py-3 font-display text-base uppercase tracking-wider text-ink hover:bg-gold disabled:opacity-50 sm:w-auto">
-    {pending?"Submitting...":"Register / Join Waitlist"}
+    {pending?"Submitting...":"Request a place"}
    </button>
   </form>;
 }

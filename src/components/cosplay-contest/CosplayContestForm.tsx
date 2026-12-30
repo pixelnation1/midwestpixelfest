@@ -1,4 +1,5 @@
 "use client";
+import {keepEntry} from "@/components/forms/keepEntry";
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export function CosplayContestForm(){
   <p className="mt-4 text-sm leading-relaxed text-muted">Keep your reference. We will contact selected applicants when the contest rules, schedule and venue arrangements are finalized.</p>
   <Link href="/cosplay/contest" className="mt-6 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase text-cyan">Return to contest information</Link>
  </div>;
- return <form action={action} className="space-y-9">
+ return <form action={action} onSubmit={keepEntry(action,pending)} className="space-y-9">
   <input type="hidden" name="submissionId" value={submissionId}/>
   <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="cos-fax">Leave blank</label><input id="cos-fax" name="fax_number" type="text" tabIndex={-1} autoComplete="off"/></div>
   {state.status==="error"&&<p role="alert" className="border border-magenta/50 bg-magenta/10 p-4 text-paper">{state.message}</p>}

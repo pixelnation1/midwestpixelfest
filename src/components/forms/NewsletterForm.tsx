@@ -13,7 +13,7 @@ export function NewsletterForm() {
   return (
     <InquiryForm
       kind="newsletter"
-      successNote="Look for guest announcements, exhibitor news and schedule updates in your inbox."
+      successNote="The festival team will review your request for guest, exhibitor and schedule updates."
       successLinks={[
         { href: "/tickets", label: "Compare passes" },
         { href: "/schedule", label: "Plan your weekend" },
@@ -26,7 +26,7 @@ export function NewsletterForm() {
         }
       }}
       submitLabel="Join the List"
-      successTitle="Thanks for signing up"
+      successTitle="Update request received"
     >
       <input
         ref={source}
@@ -52,7 +52,7 @@ export function NewsletterForm() {
         label="I want updates about Midwest Pixel Fest."
       />
       <p className="text-sm text-muted">
-        Read our{" "}
+        This sends your opt-in request to our team by email. Read our{" "}
         <a href="/privacy" className="underline">
           Privacy Policy
         </a>{" "}

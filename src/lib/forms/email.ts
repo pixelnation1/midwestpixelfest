@@ -23,6 +23,8 @@ export { isResendConfigured, isOperationalResendConfigured };
 type OperationalKind = OperationalFormKind;
 
 const KIND_LABELS: Record<OperationalKind, string> = {
+  newsletter: "Festival update request",
+  tournament_request: "Tournament entry request",
   contact: "Contact",
   vendor_interest: "Vendor Interest",
   vendor_application: "Vendor / Artist Application",
@@ -37,6 +39,7 @@ const KIND_LABELS: Record<OperationalKind, string> = {
 };
 
 const FIELD_LABELS: Record<string, string> = {
+  tournamentReference: "Tournament request reference",
   email: "Email",
   firstName: "First name",
   name: "Name",
@@ -215,9 +218,13 @@ function formatFieldValue(value: string | string[]): string {
   return value;
 }
 
-function fieldRows(fields: Record<string, string | string[]>): { label: string; value: string }[] {
+function fieldRows(
+  fields: Record<string, string | string[]>,
+): { label: string; value: string }[] {
   return Object.entries(fields)
-    .filter(([, value]) => (Array.isArray(value) ? value.length > 0 : value.length > 0))
+    .filter(([, value]) =>
+      Array.isArray(value) ? value.length > 0 : value.length > 0,
+    )
     .map(([key, value]) => ({
       label: FIELD_LABELS[key] ?? key,
       value: formatFieldValue(value),
@@ -241,131 +248,138 @@ function formatSubmittedAt(iso: string): string {
   return `${value("month")} ${value("day")}, ${value("year")} at ${value("hour")}:${value("minute")} ${value("dayPeriod")} CT`;
 }
 
-const VENDOR_APPLICATION_SECTIONS: Array<{ heading: string; keys: string[] }> = [
-  {
-    heading: "SYSTEM",
-    keys: ["applicationReference", "applicationStatus", "applicationType"],
-  },
-  {
-    heading: "CONTACT",
-    keys: [
-      "contactName",
-      "businessName",
-      "email",
-      "phone",
-      "website",
-      "socialPrimary",
-      "socialAdditional",
-      "street",
-      "city",
-      "state",
-      "zip",
-      "country",
-    ],
-  },
-  {
-    heading: "BUSINESS",
-    keys: ["businessDescription", "yearsActive", "vendedBefore", "priorEvents"],
-  },
-  {
-    heading: "MERCHANDISE",
-    keys: [
-      "primaryCategory",
-      "secondaryCategories",
-      "whatYouSell",
-      "cosplayCreatorName",
-      "cosplaySellTypes",
-      "creatorOwnWorkMajority",
-      "programmingInterest",
-      "mixOriginal",
-      "mixLicensed",
-      "mixSecondhand",
-      "mixOther",
-      "ownWorkMajority",
-      "ownWorkPercent",
-      "offersCommissions",
-      "productionMethod",
-      "inventoryTypes",
-      "mysteryMerchandise",
-      "mysteryDescription",
-    ],
-  },
-  {
-    heading: "SPACE / ADD-ONS",
-    keys: [
-      "spaceRequestLabel",
-      "spaceRequest",
-      "additionalSpace",
-      "additionalSpaceDetails",
-      "extraBadges",
-      "extraTables",
-      "electricityRequested",
-    ],
-  },
-  {
-    heading: "STAFF / SETUP",
-    keys: [
-      "primaryRepName",
-      "additionalRepNames",
-      "tallDisplays",
-      "tallDisplayDescription",
-      "displayElements",
-      "boothSetupNotes",
-    ],
-  },
-  {
-    heading: "COMPLIANCE",
-    keys: [
-      "merchandisePolicy",
-      "aiGenerated",
-      "aiDescription",
-      "sellsFood",
-      "taxAcknowledgment",
-      "insuranceStatus",
-      "hoursCommitment",
-      "hoursExplanation",
-    ],
-  },
-  {
-    heading: "BOOTH SHARING",
-    keys: [
-      "boothSharing",
-      "shareBusinessName",
-      "shareContactName",
-      "shareEmail",
-      "shareDescription",
-    ],
-  },
-  {
-    heading: "ACKNOWLEDGMENTS",
-    keys: [
-      "cancellationAck",
-      "noPaymentAck",
-      "paymentIfApprovedAck",
-      "ackAccurate",
-      "ackNoGuarantee",
-      "ackSpaceAssignment",
-      "ackEventRules",
-      "ackProhibitedRemoval",
-      "ackLegal",
-      "ackBoothShare",
-      "ackLaterDetails",
-      "contactConsent",
-    ],
-  },
-  {
-    heading: "SIGNATURE",
-    keys: [
-      "legalName",
-      "signatureBusinessName",
-      "electronicSignature",
-      "signatureDate",
-      "signatureAuthAck",
-    ],
-  },
-];
+const VENDOR_APPLICATION_SECTIONS: Array<{ heading: string; keys: string[] }> =
+  [
+    {
+      heading: "SYSTEM",
+      keys: ["applicationReference", "applicationStatus", "applicationType"],
+    },
+    {
+      heading: "CONTACT",
+      keys: [
+        "contactName",
+        "businessName",
+        "email",
+        "phone",
+        "website",
+        "socialPrimary",
+        "socialAdditional",
+        "street",
+        "city",
+        "state",
+        "zip",
+        "country",
+      ],
+    },
+    {
+      heading: "BUSINESS",
+      keys: [
+        "businessDescription",
+        "yearsActive",
+        "vendedBefore",
+        "priorEvents",
+      ],
+    },
+    {
+      heading: "MERCHANDISE",
+      keys: [
+        "primaryCategory",
+        "secondaryCategories",
+        "whatYouSell",
+        "cosplayCreatorName",
+        "cosplaySellTypes",
+        "creatorOwnWorkMajority",
+        "programmingInterest",
+        "mixOriginal",
+        "mixLicensed",
+        "mixSecondhand",
+        "mixOther",
+        "ownWorkMajority",
+        "ownWorkPercent",
+        "offersCommissions",
+        "productionMethod",
+        "inventoryTypes",
+        "mysteryMerchandise",
+        "mysteryDescription",
+      ],
+    },
+    {
+      heading: "SPACE / ADD-ONS",
+      keys: [
+        "spaceRequestLabel",
+        "spaceRequest",
+        "additionalSpace",
+        "additionalSpaceDetails",
+        "extraBadges",
+        "extraTables",
+        "electricityRequested",
+      ],
+    },
+    {
+      heading: "STAFF / SETUP",
+      keys: [
+        "primaryRepName",
+        "additionalRepNames",
+        "tallDisplays",
+        "tallDisplayDescription",
+        "displayElements",
+        "boothSetupNotes",
+      ],
+    },
+    {
+      heading: "COMPLIANCE",
+      keys: [
+        "merchandisePolicy",
+        "aiGenerated",
+        "aiDescription",
+        "sellsFood",
+        "taxAcknowledgment",
+        "insuranceStatus",
+        "hoursCommitment",
+        "hoursExplanation",
+      ],
+    },
+    {
+      heading: "BOOTH SHARING",
+      keys: [
+        "boothSharing",
+        "shareBusinessName",
+        "shareContactName",
+        "shareEmail",
+        "shareDescription",
+      ],
+    },
+    {
+      heading: "ACKNOWLEDGMENTS",
+      keys: [
+        "cancellationAck",
+        "noPaymentAck",
+        "paymentIfApprovedAck",
+        "ackAccurate",
+        "ackNoGuarantee",
+        "ackSpaceAssignment",
+        "ackEventRules",
+        "ackProhibitedRemoval",
+        "ackLegal",
+        "ackBoothShare",
+        "ackLaterDetails",
+        "contactConsent",
+      ],
+    },
+    {
+      heading: "SIGNATURE",
+      keys: [
+        "legalName",
+        "signatureBusinessName",
+        "electronicSignature",
+        "signatureDate",
+        "signatureAuthAck",
+      ],
+    },
+  ];
 
 const SPONSOR_SECTIONS: Array<{ heading: string; keys: string[] }> = [
+  { heading: "REFERENCE", keys: ["sponsorReference", "sponsorshipStatus"] },
   {
     heading: "BUSINESS",
     keys: [
@@ -433,11 +447,17 @@ function vendorApplicationRows(
   return sectionRows(fields, VENDOR_APPLICATION_SECTIONS);
 }
 
-function sourcePathFor(payload: DeliveryPayload, kind: OperationalKind): string {
+function sourcePathFor(
+  payload: DeliveryPayload,
+  kind: OperationalKind,
+): string {
   return operationalSourcePath(kind, payload.fields);
 }
 
-function submissionMetaText(payload: DeliveryPayload, kind: OperationalKind): string[] {
+function submissionMetaText(
+  payload: DeliveryPayload,
+  kind: OperationalKind,
+): string[] {
   return [
     `Form type: ${KIND_LABELS[kind]}`,
     `Submitted: ${formatSubmittedAt(payload.submittedAt)}`,
@@ -445,7 +465,10 @@ function submissionMetaText(payload: DeliveryPayload, kind: OperationalKind): st
   ];
 }
 
-function submissionMetaHtml(payload: DeliveryPayload, kind: OperationalKind): string {
+function submissionMetaHtml(
+  payload: DeliveryPayload,
+  kind: OperationalKind,
+): string {
   return `<strong>Form type:</strong> ${escapeHtml(KIND_LABELS[kind])}<br />
       <strong>Submitted:</strong> ${escapeHtml(formatSubmittedAt(payload.submittedAt))}<br />
       <strong>Source page:</strong> ${escapeHtml(sourcePathFor(payload, kind))}`;
@@ -455,7 +478,10 @@ function buildSectionedText(
   payload: DeliveryPayload,
   kind: OperationalKind,
   title: string,
-  sections: Array<{ heading: string; rows: { label: string; value: string }[] }>,
+  sections: Array<{
+    heading: string;
+    rows: { label: string; value: string }[];
+  }>,
 ): string {
   const lines = [
     `Midwest Pixel Fest — ${title}`,
@@ -477,7 +503,10 @@ function buildSectionedHtml(
   payload: DeliveryPayload,
   kind: OperationalKind,
   title: string,
-  sections: Array<{ heading: string; rows: { label: string; value: string }[] }>,
+  sections: Array<{
+    heading: string;
+    rows: { label: string; value: string }[];
+  }>,
 ): string {
   const sectionsHtml = sections
     .map((section) => {
@@ -529,7 +558,8 @@ function buildSponsorHtml(payload: DeliveryPayload): string {
 }
 
 function vendorApplicationTitle(payload: DeliveryPayload): string {
-  if (payload.fields.applicationType === "Artist Alley") return "Artist Alley Application";
+  if (payload.fields.applicationType === "Artist Alley")
+    return "Artist Alley Application";
   if (payload.fields.applicationType === "Cosplay Creator / Vendor") {
     return "Cosplay Creator / Vendor Application";
   }
@@ -600,7 +630,7 @@ export function isOperationalKind(kind: FormKind): kind is OperationalKind {
 
 /**
  * Sends an operational notification via Resend.
- * Does not log field contents. Does not handle newsletter signups.
+ * Does not log field contents.
  * From is never taken from user input. Reply-To may be the validated submitter email.
  */
 export async function sendOperationalEmail(
@@ -621,14 +651,26 @@ export async function sendOperationalEmail(
 
   const rawReply = payload.fields.email;
   const replyTo =
-    typeof rawReply === "string" && isSafeReplyTo(rawReply) ? rawReply : undefined;
+    typeof rawReply === "string" && isSafeReplyTo(rawReply)
+      ? rawReply
+      : undefined;
 
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const reference =
+      payload.fields.applicationReference ||
+      payload.fields.sponsorReference ||
+      payload.fields.panelReference ||
+      payload.fields.contestReference ||
+      payload.fields.tournamentReference;
+    const subject = operationalEmailSubject(kind, payload.fields);
+    const { data, error } = await resend.emails.send({
       from,
       to,
-      subject: operationalEmailSubject(kind, payload.fields),
+      subject:
+        typeof reference === "string" && /^MPF-[A-Z0-9-]+$/.test(reference)
+          ? subject + " [" + reference + "]"
+          : subject,
       html:
         kind === "sponsor_inquiry"
           ? buildSponsorHtml(payload)
@@ -644,9 +686,13 @@ export async function sendOperationalEmail(
       ...(replyTo ? { replyTo } : {}),
     });
 
+    if (!error && !data?.id) return { ok: false, code: "delivery_failed" };
     if (error) {
       const errorName =
-        typeof error === "object" && error && "name" in error && typeof error.name === "string"
+        typeof error === "object" &&
+        error &&
+        "name" in error &&
+        typeof error.name === "string"
           ? error.name
           : "unknown";
       const statusCode =

@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1L, vendor and sponsorship acquisition, 2026-12-29.
-- **Completed** — All five spaces compared with costs and break-even orders, application status, carryover of space and extra requests, sponsor benefit finder, two-page PDF with QR code and inquiry link, and referral events. Vendor and sponsor pages check intake availability and offer prefilled email drafts when online intake is unavailable.
-- **Checks** — Build, lint, 116 tests passed. Six Chromium widths from 320 to 1440 px with configured local webhook and simulated unavailable storage. Three vendor and six sponsor mock submissions with validation retries. PDF content and QR decode checked at 390 and 1440 px.
-- **Deployment** — Vercel 973ce5c and 6791706 READY. Live Chromium at 320, 390, 768, 900, 1024 and 1440 px confirmed calculator, selected benefits, inquiry email fallbacks and intercepted tracking. PDF downloaded and QR decoded on desktop and mobile. Verified metadata on 51 sitemap pages and 13 social previews. Production form storage blocked.
-- **Decisions** — No unverified inventory or attendance numbers. Application status is separate from booth approval. Only selections carry forward, not sales or expense assumptions. Existing storage-before-notification requirement preserved. Email draft clicks are not submissions.
-- **Open items** — Supabase project midwestpixelfest reported INACTIVE and restart was blocked by outstanding billing. Public guest and exhibitor reads failed in production logs. After billing resolution restore and verify database connectivity, listings and form persistence. No live submission or email sent.
-- **Next** — Resolve Supabase billing and recheck online intake before moving on.
+- **Current phase** — Phase 1M, database-free festival website, 2026-12-29.
+- **Completed** — Removed database clients and staff console. Forms use server-side email with provider acceptance checks and retry guidance. Public directories, appearances, schedule, maps and tournaments use approved files. Preserved Phase 1L calculators and email drafts.
+- **Checks** — Build, lint and 116 tests passed. Local Chromium at six widths from 320 to 1440 px. Three vendor and six sponsor scenarios with simulated delivery. Contact rejection, retained answers and retry verified at 390 and 1440 px.
+- **Deployment** — Production verification pending.
+- **Decisions** — Keep Ticketleap and the private Command Center separate. Use docs/forms-and-email.md. Confirm capacity manually. Publish only approved records.
+- **Open items** — No legacy records migrated. Live inbox receipt unverified.
+- **Next** — Verify production.
 
 ## Repository activity
 

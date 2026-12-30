@@ -9,6 +9,7 @@ export const FORM_KINDS = [
   "volunteer_interest",
   "guest_inquiry",
   "press_inquiry",
+  "tournament_request",
   "panel_submission",
   "cosplay_contest_entry",
 ] as const;

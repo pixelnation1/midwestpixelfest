@@ -25,10 +25,8 @@ export const SPONSOR_LOGO_VARIANTS: readonly {
   { id: "monochrome", label: "Monochrome logo", required: false },
 ];
 
-/** True when a Supabase project URL is present. Uploads still require the server service role. */
-export function isSponsorLogoStorageConfigured(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim());
-}
+/** Approved logos are published as reviewed website files. */
+export function isSponsorLogoStorageConfigured(): boolean {return false}
 
 export function isAllowedLogoMimeType(mimeType: string): boolean {
   return (SPONSOR_LOGO_ALLOWED_MIME_TYPES as readonly string[]).includes(mimeType);

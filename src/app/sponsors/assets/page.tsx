@@ -46,9 +46,7 @@ export default function SponsorAssetsPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-muted">
             After payment, Midwest Pixel Fest will request a logo, website,
-            public description, social links, and marketing contact. Secure file
-            storage is not connected yet, so this site does not accept logo
-            uploads here.
+            public description, social links, and marketing contact. Please send artwork using the instructions from the festival team.
           </p>
           <p className="mt-4 max-w-2xl text-muted">
             Paid sponsors should wait for instructions. Public recognition

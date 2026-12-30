@@ -66,12 +66,3 @@ export function isResendConfigured(): boolean {
 export function isOperationalResendConfigured(): boolean {
   return isResendConfigured() && Boolean(getNotificationToAddress());
 }
-
-/**
- * When Resend is configured, the webhook is not used unless this is set.
- * Accepts true / 1 / yes.
- */
-export function shouldSendFormWebhookWithResend(): boolean {
-  const raw = process.env.FORM_WEBHOOK_WITH_RESEND?.trim().toLowerCase();
-  return raw === "true" || raw === "1" || raw === "yes";
-}

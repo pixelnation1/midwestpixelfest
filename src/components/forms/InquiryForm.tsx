@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  useActionState,
-  useEffect,
-  useState,
-  useRef,
-  startTransition,
-} from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { keepEntry } from "./keepEntry";
 import { submitForm } from "@/app/actions/forms";
 import { FormErrorProvider } from "@/components/forms/FormContext";
 import { FormSuccess } from "@/components/forms/FormSuccess";
@@ -23,6 +18,7 @@ import { idleFormState } from "@/lib/forms/validate";
 
 const EVENT_BY_KIND: Record<FormKind, AnalyticsEventName> = {
   newsletter: ANALYTICS_EVENTS.newsletter_signup,
+  tournament_request: ANALYTICS_EVENTS.contact_submit,
   contact: ANALYTICS_EVENTS.contact_submit,
   vendor_interest: ANALYTICS_EVENTS.vendor_interest_submit,
   vendor_application: ANALYTICS_EVENTS.vendor_application_submit,
@@ -63,9 +59,8 @@ export function InquiryForm({
   const [state, action, pending] = useActionState(submitForm, idleFormState);
   const form = useRef<HTMLFormElement>(null);
   const result = useRef<HTMLDivElement>(null);
-  const preserve = kind === "newsletter" || kind === "vendor_application" || kind === "sponsor_inquiry" || kind === "guest_inquiry";
   useEffect(() => {
-    if (!preserve || state.status === "idle") return;
+    if (state.status === "idle") return;
     const target =
       state.status === "success"
         ? result.current
@@ -81,8 +76,7 @@ export function InquiryForm({
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "center" });
     }
-  }, [state, preserve]);
-  const [submissionId] = useState(() => crypto.randomUUID());
+  }, [state]);
 
   useEffect(() => {
     if (state.status === "success") {
@@ -95,7 +89,7 @@ export function InquiryForm({
 
   if (state.status === "success") {
     return (
-      <div ref={result} className={preserve ? undefined : "contents"}>
+      <div ref={result}>
         <FormSuccess
           title={successTitle}
           message={state.message}
@@ -120,23 +114,21 @@ export function InquiryForm({
               }
             : undefined
         }
-        onSubmit={
-          preserve
-            ? (e) => {
-                // Avoid React resetting uncontrolled fields when a server action returns validation errors.
-                e.preventDefault();
-                if (pending) return;
-                const data = new FormData(e.currentTarget);
-                startTransition(() => action(data));
-              }
-            : undefined
-        }
+        onSubmit={keepEntry(action, pending)}
         className="relative space-y-6"
       >
         <input type="hidden" name="kind" value={kind} />
-        <input type="hidden" name="submissionId" value={submissionId} />
+
         <HoneypotField />
         <FormStatus status={state.status} message={state.message} />
+        {state.status === "error" && !Object.keys(state.fieldErrors).length && (
+          <a
+            href="mailto:hello@midwestpixelfest.com"
+            className="inline-block break-all text-cyan underline"
+          >
+            Email hello@midwestpixelfest.com
+          </a>
+        )}
         {children}
         <Button
           type="submit"

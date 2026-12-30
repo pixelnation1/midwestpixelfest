@@ -1,23 +1,17 @@
 "use server";
 
-import {channel} from "@/lib/promotion";
+import { channel } from "@/lib/promotion";
 import { inquiryTier } from "@/lib/sponsor-path";
 import { vendorChannel } from "@/lib/marketplace";
 import { OFFICIAL_APPLICATION_TYPES } from "@/lib/vendor-application";
 import { createApplicationReference } from "@/lib/forms/vendor-application";
 import { createSponsorReference } from "@/lib/sponsor-ops/reference";
-import { deliverSubmission, isFormDeliveryConfigured } from "@/lib/forms/deliver";
 import {
-  isPersistedFormKind,
-  persistOperationalSubmission,
-  persistenceRequired,
-} from "@/lib/persistence/forms";
+  deliverSubmission,
+  isFormDeliveryConfigured,
+} from "@/lib/forms/deliver";
 import { DEFAULT_NOTIFICATION_EMAIL } from "@/lib/forms/mail-addresses";
-import {
-  errorState,
-  parseAndValidate,
-  successState,
-} from "@/lib/forms/parse";
+import { errorState, parseAndValidate, successState } from "@/lib/forms/parse";
 import { checkFormRateLimit } from "@/lib/forms/rate-limit";
 import type { FormState } from "@/lib/forms/validate";
 import { readString } from "@/lib/forms/validate";
@@ -43,17 +37,9 @@ const SUCCESS_COPY: Record<string, string> = {
     "Your press inquiry has been received. Official media credentials are not open yet.",
 };
 
-const NOT_CONFIGURED_MESSAGE =
-  "This form is not connected to a delivery provider yet, so we did not record your submission. Try again after the inquiry inbox is live, or check News for updates.";
+const NOT_CONFIGURED_MESSAGE = `Online delivery is temporarily unavailable. Please email ${DEFAULT_NOTIFICATION_EMAIL}.`;
 
-const PERSIST_FAILED_MESSAGE =
-  `We couldn't save your submission. Please try again or contact ${DEFAULT_NOTIFICATION_EMAIL}.`;
-
-const PERSIST_NOT_CONFIGURED_MESSAGE =
-  "This form is not connected to secure storage yet, so we did not record your submission.";
-
-const DELIVERY_FAILED_MESSAGE =
-  `We couldn't send your submission right now. Please try again or contact ${DEFAULT_NOTIFICATION_EMAIL}.`;
+const DELIVERY_FAILED_MESSAGE = `We couldn't send your submission right now. Please try again or contact ${DEFAULT_NOTIFICATION_EMAIL}.`;
 
 const RATE_LIMITED_MESSAGE =
   "Too many submissions. Please wait a few minutes and try again.";
@@ -79,7 +65,6 @@ export async function submitForm(
   }
 
   const kind = parsed.data.kind;
-  parsed.data.fields.submissionId = readString(formData, "submissionId");
 
   if (kind === "vendor_application") {
     const reference = createApplicationReference();
@@ -99,89 +84,66 @@ export async function submitForm(
     fields: parsed.data.fields,
   };
 
-  if (isPersistedFormKind(kind)) {
-    if (persistenceRequired()) {
-      const persisted = await persistOperationalSubmission(payload);
-      if (!persisted.ok) {
-        return errorState(
-          persisted.code === "not_configured"
-            ? PERSIST_NOT_CONFIGURED_MESSAGE
-            : PERSIST_FAILED_MESSAGE,
-        );
-      }
-      if (persisted.reference) {
-        if (kind === "vendor_application") {
-          parsed.data.fields.applicationReference = persisted.reference;
-          payload.fields.applicationReference = persisted.reference;
-        }
-        if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
-          parsed.data.fields.sponsorReference = persisted.reference;
-          payload.fields.sponsorReference = persisted.reference;
-        }
-      }
-    }
-  }
-
-  if (!isFormDeliveryConfigured(kind)) {
-    if (isPersistedFormKind(kind) && persistenceRequired()) {
-      return successAfterPersist(kind, parsed.data.fields);
-    }
-    return errorState(kind === "newsletter"
-      ? "Newsletter signup is temporarily unavailable. Please try again later."
-      : NOT_CONFIGURED_MESSAGE);
-  }
-
+  if (!isFormDeliveryConfigured(kind))
+    return errorState(NOT_CONFIGURED_MESSAGE);
   const result = await deliverSubmission(payload);
-
-  if (!result.ok) {
-    if (isPersistedFormKind(kind) && persistenceRequired()) {
-      console.error("form_notification_failed_after_persist", {
-        kind,
-        code: result.code,
-      });
-      return successAfterPersist(kind, parsed.data.fields);
-    }
-    if (result.code === "not_configured") {
-      return errorState(kind === "newsletter"
-      ? "Newsletter signup is temporarily unavailable. Please try again later."
-      : NOT_CONFIGURED_MESSAGE);
-    }
-    return errorState(kind === "newsletter"
-      ? "We couldn't save your newsletter signup. Please try again."
-      : DELIVERY_FAILED_MESSAGE);
-  }
+  if (!result.ok) return errorState(DELIVERY_FAILED_MESSAGE);
 
   if (kind === "vendor_application") {
-    return successAfterPersist(kind, parsed.data.fields);
+    return deliveryReceipt(kind, parsed.data.fields);
   }
 
   if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
-    return successAfterPersist(kind, parsed.data.fields);
+    return deliveryReceipt(kind, parsed.data.fields);
   }
 
-  if(kind==="newsletter")console.info("mpf_promotion",{stage:"signup_accepted",source:channel(readString(formData,"campaignSource"))});
+  if (kind === "newsletter")
+    console.info("mpf_promotion", {
+      stage: "signup_accepted",
+      source: channel(readString(formData, "campaignSource")),
+    });
   if (kind === "guest_inquiry") {
-    console.info("mpf_guest_funnel", { stage: "inquiry_submitted", channel: parsed.data.fields.representation === "agency" ? "agency" : "self" });
+    console.info("mpf_guest_funnel", {
+      stage: "inquiry_submitted",
+      channel:
+        parsed.data.fields.representation === "agency" ? "agency" : "self",
+    });
   }
   return successState(SUCCESS_COPY[kind] ?? SUCCESS_COPY.contact);
 }
 
-function successAfterPersist(kind: string, fields: Record<string, string | string[]>): FormState {
+function deliveryReceipt(
+  kind: string,
+  fields: Record<string, string | string[]>,
+): FormState {
   if (kind === "vendor_application") {
-    const type = OFFICIAL_APPLICATION_TYPES.find((t) => t === fields.applicationType);
-    if (type) console.info("mpf_vendor_funnel", { stage: "submitted", channel: vendorChannel(type) });
+    const type = OFFICIAL_APPLICATION_TYPES.find(
+      (t) => t === fields.applicationType,
+    );
+    if (type)
+      console.info("mpf_vendor_funnel", {
+        stage: "submitted",
+        channel: vendorChannel(type),
+      });
     const reference = fields.applicationReference;
     const referenceText =
-      typeof reference === "string" && reference ? ` Application reference: ${reference}.` : "";
+      typeof reference === "string" && reference
+        ? ` Application reference: ${reference}.`
+        : "";
     return successState(`${SUCCESS_COPY.vendor_application}${referenceText}`);
   }
   if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
     if (kind === "sponsor_inquiry") {
-      console.info("mpf_sponsor_funnel", { stage: "submitted", tier: inquiryTier(fields.partnership) });
+      console.info("mpf_sponsor_funnel", {
+        stage: "submitted",
+        tier: inquiryTier(fields.partnership),
+      });
     }
     const reference = fields.sponsorReference;
     const referenceText =
-      typeof reference === "string" && reference ? ` Sponsor reference: ${reference}.` : "";
+      typeof reference === "string" && reference
+        ? ` Sponsor reference: ${reference}.`
+        : "";
     return successState(`${SUCCESS_COPY[kind]}${referenceText}`);
   }
   return successState(SUCCESS_COPY[kind] ?? SUCCESS_COPY.contact);

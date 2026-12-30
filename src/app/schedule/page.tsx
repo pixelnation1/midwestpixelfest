@@ -1,3 +1,4 @@
+import {sessions} from "@/content/festival";
 import { EmailSignup } from "@/components/home/EmailSignup";
 import { ProgramPage } from "@/components/program/ProgramPage";
 import { Planner } from "@/components/program/Planner";
@@ -24,6 +25,7 @@ export default async function SchedulePage() {
     listPublicTournaments(),
   ]);
   const events: Listing[] = [
+    ...sessions,
     ...games
       .filter((t) => t.status !== "cancelled")
       .map((t) => ({

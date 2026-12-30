@@ -1,6 +1,8 @@
 import type { FormKind } from "@/lib/forms/validate";
 
 export const OPERATIONAL_FORM_KINDS = [
+  "newsletter",
+  "tournament_request",
   "contact",
   "vendor_interest",
   "vendor_application",
@@ -23,7 +25,10 @@ export function isOperationalFormKind(
 }
 
 function headerSafe(value: string, max = 80): string {
-  return value.replace(/[\r\n]+/g, " ").trim().slice(0, max);
+  return value
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, max);
 }
 
 function namedSubjectSuffix(
@@ -41,6 +46,13 @@ export function operationalEmailSubject(
   fields: Record<string, string | string[]>,
 ): string {
   switch (kind) {
+    case "newsletter":
+      return "[Midwest Pixel Fest] Update list opt-in";
+    case "tournament_request":
+      return (
+        "[Midwest Pixel Fest] Tournament request" +
+        namedSubjectSuffix(fields, "tournament")
+      );
     case "contact":
       return "[Midwest Pixel Fest] New Contact Message";
     case "vendor_interest":
@@ -54,7 +66,9 @@ export function operationalEmailSubject(
     case "volunteer_interest":
       return "[Midwest Pixel Fest] New Volunteer Interest";
     case "guest_inquiry":
-      return fields.representation === "agency" ? "[Midwest Pixel Fest] Guest Agency Inquiry" : "[Midwest Pixel Fest] New Guest Inquiry";
+      return fields.representation === "agency"
+        ? "[Midwest Pixel Fest] Guest Agency Inquiry"
+        : "[Midwest Pixel Fest] New Guest Inquiry";
     case "press_inquiry":
       return "[Midwest Pixel Fest] New Press Inquiry";
     case "panel_submission":
@@ -82,13 +96,19 @@ export function operationalSourcePath(
   fields: Record<string, string | string[]> = {},
 ): string {
   switch (kind) {
+    case "newsletter":
+      return "/news";
+    case "tournament_request":
+      return "/tournaments";
     case "contact":
       return "/contact";
     case "vendor_interest":
       return "/vendors/interest";
     case "vendor_application":
-      if (fields.applicationType === "Artist Alley") return "/vendors/apply/artist";
-      if (fields.applicationType === "Cosplay Creator / Vendor") return "/vendors/apply/cosplay";
+      if (fields.applicationType === "Artist Alley")
+        return "/vendors/apply/artist";
+      if (fields.applicationType === "Cosplay Creator / Vendor")
+        return "/vendors/apply/cosplay";
       return "/vendors/apply/vendor";
     case "sponsor_inquiry":
       return "/sponsors/inquiry";

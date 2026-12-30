@@ -1,48 +1,82 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deliverNewsletterSignup, getNewsletterProvider } from "./newsletter";
+import { deliverSubmission } from "./deliver";
+import { FORM_KINDS } from "./validate";
 
-const payload = { kind: "newsletter" as const, submittedAt: "2026-10-08T20:00:00.000Z", fields: { email: " Visitor@Example.com ", firstName: "Alex", updatesConsent: "yes" } };
-
-test("newsletter provider saves consent, preserves duplicates, and reports failures", async (t) => {
-  const originalFetch = globalThis.fetch;
-  const originalEnv = { ...process.env };
-  t.after(() => { globalThis.fetch = originalFetch; process.env = originalEnv; });
-  delete process.env.NEWSLETTER_WEBHOOK_URL;
-  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
-  delete process.env.NEXT_PUBLIC_SUPABASE_URL;
-  assert.equal(getNewsletterProvider().id, "none");
-  assert.deepEqual(await deliverNewsletterSignup(payload), { ok: false, code: "not_configured" });
-  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://newsletter-test.supabase.co";
-  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-only-placeholder";
-  let calls = 0;
-  globalThis.fetch = async (input, init) => {
-    calls++;
-    assert.match(String(input), /newsletter_subscribers\?on_conflict=email/);
-    assert.match(new Headers(init?.headers).get("prefer") ?? "", /resolution=ignore-duplicates/);
-    const body = JSON.parse(String(init?.body));
-    assert.equal(body.email, "visitor@example.com");
-    assert.equal(body.consent, true);
-    assert.equal(body.consented_at, payload.submittedAt);
-    assert.equal(body.consent_text, "I want updates about Midwest Pixel Fest.");
-    assert.equal(body.status, "subscribed");
-    return new Response(null, { status: 201 });
+test("email-only intake requires consent, configuration and a provider acknowledgment", async (t) => {
+  const old = globalThis.fetch,
+    env = { ...process.env };
+  t.after(() => {
+    globalThis.fetch = old;
+    process.env = env;
+  });
+  delete process.env.RESEND_API_KEY;
+  delete process.env.CONTACT_NOTIFICATION_EMAIL;
+  delete process.env.FORM_FROM_EMAIL;
+  const payload = {
+    kind: "newsletter" as const,
+    submittedAt: "2026-12-29T20:00:00Z",
+    fields: { email: " Guest@example.com ", updatesConsent: "yes" },
   };
-  assert.equal(getNewsletterProvider().id, "supabase");
-  assert.deepEqual(await deliverNewsletterSignup(payload), { ok: true });
-  assert.equal(calls, 1);
-  assert.deepEqual(await deliverNewsletterSignup({ ...payload, fields: { ...payload.fields, updatesConsent: "no" } }), { ok: false, code: "delivery_failed" });
-  assert.deepEqual(await deliverNewsletterSignup({ ...payload, fields: { ...payload.fields, email: "invalid" } }), { ok: false, code: "delivery_failed" });
-  assert.equal(calls, 1);
-  globalThis.fetch = async () => new Response(JSON.stringify({ message: "unavailable" }), { status: 500 });
-  assert.deepEqual(await deliverNewsletterSignup(payload), { ok: false, code: "delivery_failed" });
-  globalThis.fetch = async () => { throw new Error("offline"); };
-  assert.deepEqual(await deliverNewsletterSignup(payload), { ok: false, code: "delivery_failed" });
-  process.env.NEWSLETTER_WEBHOOK_URL = "https://example.com/newsletter";
-  assert.equal(getNewsletterProvider().id, "webhook");
-  globalThis.fetch = async (input) => {
-    assert.equal(String(input), process.env.NEWSLETTER_WEBHOOK_URL);
-    return new Response(null, { status: 503 });
+  assert.deepEqual(await deliverSubmission(payload), {
+    ok: false,
+    code: "not_configured",
+  });
+  process.env.RESEND_API_KEY = "re_local_mock";
+  const calls: { subject: string; html: string; text: string; to: string[] }[] =
+    [];
+  globalThis.fetch = async (url, init) => {
+    assert.equal(String(url), "https://api.resend.com/emails");
+    calls.push(JSON.parse(String(init?.body)));
+    return Response.json({ id: "test-only" });
   };
-  assert.deepEqual(await deliverNewsletterSignup(payload), { ok: false, code: "delivery_failed" });
+  for (const fields of [
+    { email: "invalid", updatesConsent: "yes" },
+    { email: "guest@example.com", updatesConsent: "no" },
+  ])
+    assert.equal((await deliverSubmission({ ...payload, fields })).ok, false);
+  assert.equal(calls.length, 0);
+  for (const kind of FORM_KINDS) {
+    const result = await deliverSubmission({
+      ...payload,
+      kind,
+      fields: {
+        email: "guest@example.com",
+        updatesConsent: "yes",
+        applicationReference: "MPF-A1234567",
+        businessName: "A & B",
+        message: "<script>unsafe</script>",
+      },
+    });
+    assert.ok(result.ok, kind);
+  }
+  assert.equal(calls.length, FORM_KINDS.length);
+  assert.ok(
+    calls.every(
+      (c) =>
+        String(c.to) === "hello@midwestpixelfest.com" &&
+        !c.html.includes("<script>"),
+    ),
+  );
+  assert.match(calls[0].text, /I want updates about Midwest Pixel Fest/);
+  assert.ok(
+    calls.some(
+      (c) =>
+        c.subject.includes("Vendor Application") &&
+        c.text.includes("MPF-A1234567"),
+    ),
+  );
+  for (const response of [
+    () => Response.json({}),
+    () => Response.json({ message: "no" }, { status: 403 }),
+    () => {
+      throw Error("offline");
+    },
+  ]) {
+    globalThis.fetch = async () => response();
+    assert.deepEqual(await deliverSubmission(payload), {
+      ok: false,
+      code: "delivery_failed",
+    });
+  }
 });

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           Forms on this website collect information you enter voluntarily —
           typically a name, email address, and details about an inquiry,
           newsletter signup, or interest in vendors, sponsorship, volunteering,
-          press, or guest appearances.
+          press, or guest appearances. The festival team receives form submissions by email. Please leave out payment details and private documents.
         </p>
       </ContentSection>
 

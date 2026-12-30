@@ -8,7 +8,7 @@ import { FIELD_LIMITS } from "@/lib/forms/validate";
 import {
   SPONSOR_LOGO_ALLOWED_EXTENSIONS,
   SPONSOR_PUBLIC_DESCRIPTION_MAX,
-  isSponsorLogoStorageConfigured,
+
 } from "@/lib/sponsor-ops/assets";
 
 function FormSection({
@@ -32,7 +32,7 @@ function FormSection({
 }
 
 export function SponsorAssetForm() {
-  const storageReady = isSponsorLogoStorageConfigured();
+
 
   return (
     <InquiryForm
@@ -131,16 +131,7 @@ export function SponsorAssetForm() {
         title="Logo"
         description={`Preferred formats: ${SPONSOR_LOGO_ALLOWED_EXTENSIONS.join(", ").toUpperCase()}. Transparent high-resolution artwork when available. Primary logo is the important file. Light, dark, and monochrome variants are optional.`}
       >
-        {storageReady ? (
-          <p className="text-sm text-muted">Upload fields will appear here when storage is connected.</p>
-        ) : (
-          <p className="text-sm text-muted">
-            Secure logo storage is not connected yet, so this page does not
-            accept file uploads. Midwest Pixel Fest will tell you how to deliver
-            SVG, PNG, or PDF artwork. Do not email executable files or card
-            information.
-          </p>
-        )}
+        <p className="text-sm text-muted">Follow the organizer’s instructions to send your artwork separately. We review logos before publishing them.</p>
       </FormSection>
 
       <Checkbox
