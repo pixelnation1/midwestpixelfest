@@ -7,6 +7,24 @@ import { directions, union } from "@/lib/trip";
 import "./trip.css";
 
 const guides = {
+  about: [
+    "About",
+    "the fest",
+    "Meet the Emporia team bringing players, artists, cosplayers and collectors together for the first Midwest Pixel Fest.",
+    "#team",
+    "Meet the team",
+    "/tickets",
+    "Get tickets",
+  ],
+  press: [
+    "Press &",
+    "media",
+    "Cover the first Midwest Pixel Fest in Emporia. Get official artwork, event facts and a printable flyer, or request an interview.",
+    "#resources",
+    "Get the press kit",
+    "/press/inquiry",
+    "Press inquiry",
+  ],
   news: [
     "Festival",
     "news",

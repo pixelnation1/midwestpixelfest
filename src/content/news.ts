@@ -19,6 +19,20 @@ export type NewsArticle = {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug:"share-the-fest",
+    title:"Share the fest with your local game shop",
+    excerpt:"Download the official flyer, social artwork and calendar listing for October 16–17 in Emporia.",
+    publishedAt:"2026-12-29",
+    category:"Community",
+    seoTitle:"Midwest Pixel Fest 2027 flyer and press kit",
+    seoDescription:"Download the Midwest Pixel Fest flyer, social artwork, logo and event information for local coverage in Emporia, Kansas.",
+    related:[{href:"/press#resources",label:"Get the press kit"},{href:"/about",label:"Meet the team"},{href:"/press/inquiry",label:"Request an interview"},{href:"/tickets",label:"Get tickets"}],
+    body:[
+    {heading:"Pin it to the board",paragraphs:["Have a favorite game shop, library or campus club? Ask if you can post our new letter-size flyer. The QR code takes readers straight to the festival website for tickets and updates."]},
+    {heading:"Invite your group",paragraphs:["The press kit includes a graphic for group chats and social posts, plus a short listing you can paste into a community calendar. We’ll meet October 16–17, 2027, in Webb Hall at Emporia State University’s Memorial Union."]},
+    {heading:"Cover the first year",paragraphs:["Reporters and creators can download our fact sheet and logo now. For interviews, send your topic and deadline through the press inquiry form. Credential applications are separate and have yet to open."]}]
+  },
+  {
     slug: "webb-hall-confirmed",
     title: "Webb Hall confirmed for Midwest Pixel Fest 2027",
     excerpt: "Meet us at Emporia State University on October 16–17. Tickets and vendor applications are open.",

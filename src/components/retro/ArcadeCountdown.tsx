@@ -1,35 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { event, site } from "@/lib/site";
-
-type Remaining = {
-  days: number;
-  hours: number;
-  minutes: number;
-  started: boolean;
-  ended?: boolean;
-};
-
-function remainingFrom(now: number): Remaining {
-  const target = Date.parse(event.startDate);
-  const diff = target - now;
-  if (!Number.isFinite(target) || diff <= 0) {
-    return {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      started: true,
-      ended: now > Date.parse(event.endDate),
-    };
-  }
-  return {
-    days: Math.floor(diff / 86_400_000),
-    hours: Math.floor((diff % 86_400_000) / 3_600_000),
-    minutes: Math.floor((diff % 3_600_000) / 60_000),
-    started: false,
-  };
-}
+import { remainingFrom } from "@/lib/weekend";
+type Remaining = ReturnType<typeof remainingFrom>;
 
 function pad(value: number, size: number) {
   return String(value).padStart(size, "0");
@@ -39,10 +13,16 @@ export function ArcadeCountdown() {
   const [remaining, setRemaining] = useState<Remaining | null>(null);
 
   useEffect(() => {
-    const tick = () => setRemaining(remainingFrom(Date.now()));
+    let id: number;
+    function tick() {
+      const now = Date.now();
+      const current = remainingFrom(now);
+      setRemaining(current);
+      if (!current.ended) id = window.setTimeout(tick, 60000 - (now % 60000));
+    }
     tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
+
+    return () => window.clearTimeout(id);
   }, []);
 
   const days = remaining ? pad(remaining.days, 3) : "---";
@@ -51,14 +31,12 @@ export function ArcadeCountdown() {
 
   return (
     <div className="rounded-lg border border-white/15 bg-[#0b0c22] px-4 py-8">
-      <p className="sr-only">
-        Midwest Pixel Fest is scheduled to open {event.doorsLabel} on October
-        16, 2027 in {site.location}.
-      </p>
-      <div aria-hidden="true" className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.15em] text-paper">
-          Countdown to opening day
-        </p>
+      <div className="text-center">
+        {!remaining?.started && (
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-paper">
+            Countdown to opening day
+          </p>
+        )}
         {remaining?.started ? (
           <p className="mt-4 font-display text-3xl uppercase tracking-wide text-gold">
             {remaining.ended ? "Thanks for joining us" : "The weekend is here"}
@@ -70,6 +48,27 @@ export function ArcadeCountdown() {
             <ScoreCell value={minutes} unit="Minutes" />
           </div>
         )}
+        <div className="mt-4 flex flex-wrap justify-center gap-x-5 text-sm font-bold text-cyan">
+          {!remaining?.started && (
+            <a
+              href="/festival.ics"
+              download
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Save the weekend
+            </a>
+          )}
+          <Link
+            className="inline-flex min-h-11 items-center underline underline-offset-4"
+            href={
+              remaining?.started && !remaining.ended ? "/schedule" : "/news"
+            }
+          >
+            {remaining?.started && !remaining.ended
+              ? "View schedule"
+              : "Festival updates"}
+          </Link>
+        </div>
       </div>
     </div>
   );

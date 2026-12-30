@@ -217,6 +217,7 @@ export default function HomePage() {
               <Link href="/first-timers-guide">First time here? →</Link>
               <Link href="/travel">Directions →</Link>
               <Link href="/hotels">Hotels →</Link>
+              <Link href="/about">Meet the team →</Link>
               <Link href="/tickets">Get tickets →</Link>
             </div>
           </div>

@@ -7,11 +7,12 @@ import {
   officialVendorApplyPath,
   officialCosplayApplyPath,
 } from "./vendors";
+import { getPublicSponsorCards } from "@/lib/sponsor-ops/directory";
 import { getAllNews } from "@/content/news";
 import { getAllGuests } from "@/content/guests";
 import { absoluteUrl } from "@/lib/site";
-import { getPublishedSponsors } from "@/lib/sponsorships";
-import { listPublishedVendors } from "@/lib/persistence/directory";
+
+import { listPublishedVendors, listPublishedSponsors } from "@/lib/persistence/directory";
 import { listPublicGuestExperiences } from "@/lib/persistence/guest-experiences";
 import { listPublicTournaments } from "@/lib/persistence/tournaments";
 
@@ -162,10 +163,11 @@ export type SitemapEntry = {
 };
 
 export async function getDynamicSitemapEntries(): Promise<SitemapEntry[]> {
-  const [guests, vendors, tournaments] = await Promise.all([
+  const [guests, vendors, tournaments, sponsors] = await Promise.all([
     listPublicGuestExperiences(),
     listPublishedVendors(),
     listPublicTournaments(),
+    listPublishedSponsors(),
   ]);
   const apply = [
     ...new Set<string | false>([
@@ -197,7 +199,7 @@ export async function getDynamicSitemapEntries(): Promise<SitemapEntry[]> {
     }));
 
   const partnerDirectory =
-    getPublishedSponsors().length > 0
+    sponsors.length > 0 || getPublicSponsorCards().length > 0
       ? [
           {
             url: absoluteUrl("/sponsors/partners"),

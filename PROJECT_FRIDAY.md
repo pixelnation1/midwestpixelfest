@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1I, search visibility, social sharing and conversion tracking, 2026-12-29.
-- **Completed** — Homepage event graph, per-section social metadata, 13 static JPEG previews, accurate sitemap dates and open vendor routes, public guest and exhibitor promotion, sharing, email-only consent signup, ticket and referral events. Reduced font preloads and footer prefetching.
-- **Checks** — Build, lint and 106 tests passed. Chromium 320, 390, 768, 900, 1024 and 1440 px. Mock signups and published guest and vendor listings. Checked all local sitemap canonicals, preview URLs, article and event markup. Ticketleap checkout URL opened without purchase.
-- **Deployment** — Vercel 8660c59 and 36f5080 READY. Live checks passed for 50 unique sitemap pages, titles, canonicals, OG and Twitter images, event and article placement, 13 JPEG previews, all six browser widths and missing-event rejection. Intercepted live test signals and checkout navigation. No live form submitted.
-- **Decisions** — Vercel runtime logs mpf_promotion record stages and coarse utm_source labels (facebook, instagram, threads, tiktok, youtube, email, partner, qr, share, direct fallback). Only server records accepted signups. Counts can include repeat events. Ticketleap sets fee-inclusive prices, so no estimated totals or conditional free pass in search markup.
-- **Open items** — Purchases and revenue require Ticketleap reporting. No production signup or post. No search ranking, indexing or external platform cache verification.
-- **Next** — Phase 1I live. Wait for authorization before continuing.
+- **Current phase** — Phase 1J, convention identity, media resources and recognition, 2026-12-29.
+- **Completed** — About page and public organizer profile, team responsibilities, community and sponsor recognition, press center, five individual downloads and ZIP, printable QR flyer, news announcement, calendar export and accessible countdown.
+- **Checks** — Build, lint and 109 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px including mock published sponsor. Verified individual downloads, ZIP contents, PDF text, QR decode and calendar parsing at 390 and 1440 px.
+- **Deployment** — Production verification pending.
+- **Decisions** — Only Nate Jobe named as organizer. No inferred roles for other people or partner endorsements. Sponsor directory reads the same published records as /sponsors. Press inquiries remain open and credential applications closed. Calendar reserves both festival days. Flyer uses the existing qr referral category.
+- **Open items** — Add named staff bios or portraits only when confirmed for publication. No live form submissions or external outreach. Ticketleap purchase attribution remains external.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 
