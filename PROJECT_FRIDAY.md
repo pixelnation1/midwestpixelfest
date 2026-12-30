@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1O, ticket sales and conversion improvements, 2026-12-30.
 - **Completed** — Group comparisons with service fees, family totals, estimate sharing and campaign labels. Sticky header checkout shortcut, homepage family link, news and guest admission links, dated session links and expanded ticket FAQ.
 - **Checks** — Build, lint and 121 tests passed. Ticketleap displayed all four pass options and separate 3% fee in Chromium mobile and desktop layouts. No purchase attempted.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel d7665c5 and 26f0fef READY. Live Chromium at 320, 390, 768, 900, 1024 and 1440 px passed group totals, individual controls, swaps and shared plan restoration. Intercepted campaign signals in production tests. Verified guest, homepage, news and sticky checkout links and live Ticketleap handoff at 390 and 1440 px. All four Add controls available. Metadata checked across 51 pages and 13 preview images. No deployment errors logged during testing.
 - **Decisions** — No database. Session campaign labels are allowlisted. Ticketleap controls inventory, fees and actual orders. See docs/ticketleap-2027.md. Picks are estimates and do not transfer into checkout.
 - **Open items** — Ticketleap Event Info did not display the description or Webb Hall location during the check. Review in the organizer account. Publish approved floor plan and confirmed guest times when available.
-- **Next** — Verify production.
+- **Next** — Phase 1P guest announcements and promotional tools. Keep unconfirmed bookings private.
 
 ## Repository activity
 
