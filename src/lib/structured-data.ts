@@ -30,11 +30,7 @@ export function buildOrganizationJsonLd(): JsonLd {
         name: site.region,
       },
     },
-    parentOrganization: {
-      "@type": "Organization",
-      name: organizer.name,
-      url: organizer.url,
-    },
+    logo: absoluteUrl("/logo.jpg"),
   };
 }
 
@@ -114,6 +110,7 @@ export function buildEventJsonLd(): JsonLd | null {
     eventStatus: "https://schema.org/EventScheduled",
     image: [absoluteUrl(site.ogImagePath)],
     organizer: {
+      "@id": organizationId,
       "@type": "Organization",
       name: organizer.name,
       url: organizer.url,
@@ -124,18 +121,17 @@ export function buildEventJsonLd(): JsonLd | null {
 }
 
 function buildTicketOffers(ticketOfferUrl: string): JsonLd[] {
-  return ticketProducts.map((item) => ({
-    "@type": "Offer",
-    name:
-      item.id === "kids"
-        ? "Kids 12 & Under — Free with Paid Adult"
-        : item.name,
-    description:
-      item.id === "kids" ? "Free with a paid adult." : item.description,
-    price: String(item.price),
-    priceCurrency: "USD",
-    url: ticketOfferUrl,
-  }));
+  return ticketProducts
+    .filter((item) => item.price > 0)
+    .map((item) => ({
+      "@type": "Offer",
+      name: item.name,
+      description:
+        item.description + " · See Ticketleap for final pricing with fees.",
+      // Ticketleap calculates the final fee-inclusive price at checkout.
+      priceCurrency: "USD",
+      url: ticketOfferUrl,
+    }));
 }
 
 export function buildBreadcrumbJsonLd(
@@ -188,12 +184,8 @@ export function buildArticleJsonLd(article: {
     dateModified: article.updatedAt ?? article.publishedAt,
     mainEntityOfPage: url,
     url,
-    image: [absoluteUrl(site.ogImagePath)],
-    author: {
-      "@id": organizationId,
-    },
-    publisher: {
-      "@id": organizationId,
-    },
+    image: [absoluteUrl("/share/news")],
+    author: buildOrganizationJsonLd(),
+    publisher: buildOrganizationJsonLd(),
   };
 }

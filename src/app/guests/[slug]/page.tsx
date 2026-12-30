@@ -1,3 +1,4 @@
+import { ShareLink } from "@/components/promotion/ShareLink";
 import "../guests.css";
 import { GuestActions } from "@/components/guests/GuestActions";
 import { site } from "@/lib/site";
@@ -72,6 +73,10 @@ export default async function GuestProfilePage({ params }: Props) {
         does not guarantee an autograph or photo.
       </p>
       <GuestActions />
+      <ShareLink
+        title={guest.name + " at Midwest Pixel Fest"}
+        path={"/guests/" + slug}
+      />
       <RelatedLinks
         links={[
           { href: "/guests", label: "All guests" },

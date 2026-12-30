@@ -1,3 +1,5 @@
+import {JsonLd} from "@/components/seo/JsonLd";
+import {buildSiteGraphJsonLd} from "@/lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -146,6 +148,7 @@ export default function HomePage() {
   const rate = founding ? "founding" : "regular";
   return (
     <div className="festival">
+      <JsonLd data={buildSiteGraphJsonLd()}/>
       <Hero />
       <Container>
         <nav className="fest-shortcuts" aria-label="Participate">
@@ -287,7 +290,7 @@ export default function HomePage() {
           </section>
           <section>
             <p className="fest-label">Email updates</p>
-            <h2>Get lineup alerts</h2>
+            <h2 id="alerts" className="scroll-mt-28">Get lineup alerts</h2>
             <p className="mb-6 mt-3 text-muted">
               Hear about guest announcements, exhibitors and tournament signups.
             </p>

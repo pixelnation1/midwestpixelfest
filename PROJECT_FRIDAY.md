@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1H, attendee experience and travel, 2026-12-29.
-- **Completed** — Seven visitor pages, six city routes, campus and parking resources, three hotel contacts and routes, first-visit packing list, family and accommodation links, local saved stops, searchable pre-publication directory and map selection, zoom and reset improvements.
-- **Checks** — Build, lint and 102 tests passed after the final arrow glyph replacement. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Desktop stop persistence passed isolated retest after timeout. Simulated published map tested at 390 and 1440. ESU resources and hotel contacts checked. Direct hotel sites blocked scripted requests but opened via search. Local visitor listings available.
-- **Deployment** — Vercel ed2c424 and 408dfd7 READY. All seven guides passed live Chromium checks at all six widths including reloads. 52 public pages loaded. All 32 section targets resolved on post-deployment recheck.
-- **Decisions** — Save packing and stop selections only in the browser. Keep venue guide separate from organizer-approved map. No event-specific parking, hotel partnership or rate assumed.
-- **Open items** — Organizer approval needed for booth layout, check-in, accessible routes and event parking. No booking, call, external navigation session or accommodation request made.
-- **Next** — Phase 1H live. Wait for authorization before continuing.
+- **Current phase** — Phase 1I, search visibility, social sharing and conversion tracking, 2026-12-29.
+- **Completed** — Homepage event graph, per-section social metadata, 13 static JPEG previews, accurate sitemap dates and open vendor routes, public guest and exhibitor promotion, sharing, email-only consent signup, ticket and referral events. Reduced font preloads and footer prefetching.
+- **Checks** — Build, lint and 106 tests passed. Chromium 320, 390, 768, 900, 1024 and 1440 px. Mock signups and published guest and vendor listings. Checked all local sitemap canonicals, preview URLs, article and event markup. Ticketleap checkout URL opened without purchase.
+- **Deployment** — Production verification pending.
+- **Decisions** — Vercel runtime logs mpf_promotion record stages and coarse utm_source labels (facebook, instagram, threads, tiktok, youtube, email, partner, qr, share, direct fallback). Only server records accepted signups. Counts can include repeat events. Ticketleap sets fee-inclusive prices, so no estimated totals or conditional free pass in search markup.
+- **Open items** — Purchases and revenue require Ticketleap reporting. No production signup or post. No search ranking, indexing or external platform cache verification.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 

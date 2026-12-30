@@ -5,8 +5,7 @@ import { Analytics } from "@/components/seo/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { buildSiteGraphJsonLd } from "@/lib/structured-data";
+import { FestivalSignals } from "@/components/promotion/FestivalSignals";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,7 +23,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <JsonLd data={buildSiteGraphJsonLd()} />
+      <FestivalSignals />
       <Analytics />
     </>
   );

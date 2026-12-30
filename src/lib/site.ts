@@ -108,9 +108,9 @@ export const site = {
   description:
     "Join Midwest Pixel Fest at Webb Hall in Emporia State University’s Memorial Union, October 16–17, 2027, for gaming, cosplay and collectibles in Emporia, Kansas.",
   defaultTitle:
-    "Midwest Pixel Fest 2027 | Gaming, Cosplay & Pop Culture Convention in Kansas",
+    "Midwest Pixel Fest 2027 | Gaming & Cosplay in Emporia, KS",
   siteUrl,
-  ogImagePath: "/opengraph-image",
+  ogImagePath: "/share/festival",
   twitterImagePath: "/twitter-image",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@midwestpixelfest.com",
 } as const;

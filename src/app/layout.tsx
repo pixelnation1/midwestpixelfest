@@ -8,7 +8,7 @@ import "./globals.css";
 const oswald = Oswald({
   subsets: ["latin"],
   variable: "--font-oswald",
-  weight: ["500", "600", "700"],
+  weight: "variable",
   display: "swap",
 });
 
@@ -22,7 +22,8 @@ const barlow = Barlow({
 const pixelify = Pixelify_Sans({
   subsets: ["latin"],
   variable: "--font-pixel",
-  weight: ["500", "700"],
+  weight: "variable",
+  preload: false,
   display: "swap",
 });
 

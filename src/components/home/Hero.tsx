@@ -15,7 +15,7 @@ export function Hero() {
             alt=""
             fill
             priority
-            sizes="(max-width: 760px) 150vw, 100vw"
+            sizes="(max-width: 760px) 140vw, 100vw"
           />
         </div>
         <Container className="relative">
@@ -37,6 +37,12 @@ export function Hero() {
                 Explore the fest <span aria-hidden="true">↓</span>
               </Link>
             </div>
+            <Link
+              href="#alerts"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold text-cyan hover:underline"
+            >
+              Get guest &amp; vendor alerts →
+            </Link>
           </div>
         </Container>
       </section>

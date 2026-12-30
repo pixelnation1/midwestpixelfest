@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { signal } from "@/components/promotion/FestivalSignals";
+import { useState, useRef } from "react";
 import { TicketCta } from "@/components/cta/TicketCta";
 import { getTicketAction } from "@/lib/tickets";
 import { ticketProducts } from "@/lib/site";
@@ -17,7 +18,12 @@ export function PassPlanner() {
   const { admission, fees, total } = subtotal(counts);
   const selected = ticketProducts.filter((p) => counts[p.id]);
   const checkout = getTicketAction("purchase");
+  const started = useRef(false);
   function change(id: Pass, delta: number) {
+    if (delta > 0 && !started.current) {
+      started.current = true;
+      signal("pass_selected");
+    }
     setCounts((prev) => ({ ...prev, [id]: Math.max(0, prev[id] + delta) }));
   }
   return (
@@ -121,6 +127,7 @@ export function PassPlanner() {
           <>
             <TicketCta
               intent="purchase"
+              onClick={() => signal("ticketleap_click")}
               source="tickets_page"
               ticketType={selected.length === 1 ? selected[0].id : undefined}
               action={{ ...checkout, label: "Continue to Ticketleap" }}

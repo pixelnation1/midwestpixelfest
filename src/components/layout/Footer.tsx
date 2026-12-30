@@ -17,6 +17,7 @@ export function Footer() {
       <Container className="relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex items-center text-paper"
             aria-label={`${site.name} home`}
@@ -58,6 +59,7 @@ export function Footer() {
               {group.links.map((item) => (
                 <li key={item.href}>
                   <Link
+                    prefetch={false}
                     href={item.href}
                     className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-gold sm:min-h-0 sm:text-base"
                   >
@@ -73,12 +75,22 @@ export function Footer() {
       <div className="border-t border-line">
         <Container className="flex flex-col gap-4 py-6 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p>
-            © {copyrightYear} {site.name}. All rights reserved.{" "}<a href="https://hqxholdings.com/" className="inline-flex min-h-11 items-center underline underline-offset-4">An HQX Holdings company</a>
+            © {copyrightYear} {site.name}. All rights reserved.{" "}
+            <a
+              href="https://hqxholdings.com/"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              An HQX Holdings company
+            </a>
           </p>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
             {footerLegalLinks.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="transition-colors hover:text-cyan">
+                <Link
+                  prefetch={false}
+                  href={item.href}
+                  className="transition-colors hover:text-cyan"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -96,7 +108,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-
         </Container>
       </div>
     </footer>

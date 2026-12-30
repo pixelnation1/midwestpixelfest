@@ -63,7 +63,7 @@ export function InquiryForm({
   const [state, action, pending] = useActionState(submitForm, idleFormState);
   const form = useRef<HTMLFormElement>(null);
   const result = useRef<HTMLDivElement>(null);
-  const preserve = kind === "vendor_application" || kind === "sponsor_inquiry" || kind === "guest_inquiry";
+  const preserve = kind === "newsletter" || kind === "vendor_application" || kind === "sponsor_inquiry" || kind === "guest_inquiry";
   useEffect(() => {
     if (!preserve || state.status === "idle") return;
     const target =

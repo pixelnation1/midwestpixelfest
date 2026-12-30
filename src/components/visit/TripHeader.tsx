@@ -7,6 +7,15 @@ import { directions, union } from "@/lib/trip";
 import "./trip.css";
 
 const guides = {
+  news: [
+    "Festival",
+    "news",
+    "See who’s coming to Webb Hall and share the latest guest, exhibitor and programming announcements with your crew.",
+    "#updates",
+    "Get lineup alerts",
+    "/tickets",
+    "Compare tickets",
+  ],
   travel: [
     "Plan your",
     "trip",

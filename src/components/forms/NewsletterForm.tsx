@@ -1,18 +1,40 @@
 "use client";
 
+import { useRef } from "react";
+import { signal, referral } from "@/components/promotion/FestivalSignals";
 import { Checkbox } from "@/components/forms/Checkbox";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { TextInput } from "@/components/forms/TextInput";
 import { FIELD_LIMITS } from "@/lib/forms/validate";
 
 export function NewsletterForm() {
+  const started = useRef(false);
+  const source = useRef<HTMLInputElement>(null);
   return (
     <InquiryForm
       kind="newsletter"
+      successNote="Look for guest announcements, exhibitor news and schedule updates in your inbox."
+      successLinks={[
+        { href: "/tickets", label: "Compare passes" },
+        { href: "/schedule", label: "Plan your weekend" },
+      ]}
+      onFirstEdit={() => {
+        if (!started.current) {
+          started.current = true;
+          signal("signup_started");
+          if (source.current) source.current.value = referral();
+        }
+      }}
       submitLabel="Join the List"
       successTitle="Thanks for signing up"
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <input
+        ref={source}
+        type="hidden"
+        name="campaignSource"
+        defaultValue="direct"
+      />
+      <div>
         <TextInput
           id="newsletter-email"
           name="email"
@@ -22,13 +44,6 @@ export function NewsletterForm() {
           autoComplete="email"
           maxLength={FIELD_LIMITS.email}
         />
-        <TextInput
-          id="newsletter-first-name"
-          name="firstName"
-          label="First Name"
-          autoComplete="given-name"
-          maxLength={FIELD_LIMITS.short}
-        />
       </div>
       <Checkbox
         id="updatesConsent"
@@ -37,7 +52,11 @@ export function NewsletterForm() {
         label="I want updates about Midwest Pixel Fest."
       />
       <p className="text-sm text-muted">
-        Read our <a href="/privacy" className="underline">Privacy Policy</a> for how we use your information.
+        Read our{" "}
+        <a href="/privacy" className="underline">
+          Privacy Policy
+        </a>{" "}
+        for how we use your information.
       </p>
     </InquiryForm>
   );

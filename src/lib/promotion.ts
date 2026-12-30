@@ -1,0 +1,68 @@
+export const cards = {
+  festival: ["MIDWEST", "PIXEL FEST"],
+  tickets: ["TICKETS", "& PASSES"],
+  guests: ["GUESTS", "& CREATORS"],
+  exhibitors: ["MEET THE", "EXHIBITORS"],
+  vendors: ["VENDORS", "& ARTISTS"],
+  sponsors: ["SPONSOR", "THE FEST"],
+  news: ["FESTIVAL", "NEWS"],
+  schedule: ["PLAN YOUR", "WEEKEND"],
+  gaming: ["GAMING", "& FREE PLAY"],
+  cosplay: ["COSPLAY", "& CONTEST"],
+  tournaments: ["TOURNAMENT", "CENTRAL"],
+  panels: ["PANELS &", "WORKSHOPS"],
+  travel: ["PLAN YOUR", "TRIP"],
+} as const;
+export function section(path: string): keyof typeof cards {
+  const name = path.split("/")[1];
+  if (
+    [
+      "hotels",
+      "floor-map",
+      "visit-emporia",
+      "info",
+      "first-timers-guide",
+      "attendee-services",
+    ].includes(name)
+  )
+    return "travel";
+  return Object.hasOwn(cards, name) ? (name as keyof typeof cards) : "festival";
+}
+export const sources = [
+  "facebook",
+  "instagram",
+  "threads",
+  "tiktok",
+  "youtube",
+  "email",
+  "partner",
+  "qr",
+  "share",
+  "direct",
+] as const;
+export function channel(value: string | null) {
+  return sources.find((s) => s === value?.toLowerCase()) ?? "direct";
+}
+export const stages = [
+  "ticket_link",
+  "ticket_page",
+  "pass_selected",
+  "ticketleap_click",
+  "signup_started",
+  "link_copied",
+  "shared",
+] as const;
+export type Stage = (typeof stages)[number];
+export function readSignal(headers: Headers) {
+  const stage = stages.find((s) => s === headers.get("x-mpf-stage"));
+  const page = headers.get("x-mpf-page") ?? "";
+  const source = headers.get("x-mpf-source");
+  if (
+    !stage ||
+    !Object.hasOwn(cards, page) ||
+    !source ||
+    channel(source) !== source
+  )
+    return null;
+  return { stage, page, source };
+}

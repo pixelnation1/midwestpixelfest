@@ -1,3 +1,4 @@
+import { cards, section } from "./promotion";
 import type { Metadata } from "next";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -24,6 +25,18 @@ export function createPageMetadata({
   robots,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
+  const key = section(path);
+  const images = [
+    {
+      url: absoluteUrl("/share/" + key),
+      width: 1200,
+      type: "image/jpeg",
+      height: 630,
+      alt:
+        cards[key].join(" ") +
+        " · Midwest Pixel Fest · October 16–17, 2027 · Emporia, KS",
+    },
+  ];
   const index = robots?.index ?? true;
   const follow = robots?.follow ?? index;
 
@@ -35,6 +48,7 @@ export function createPageMetadata({
     },
     openGraph: {
       type: ogType,
+      images,
       locale: "en_US",
       siteName: site.name,
       title,
@@ -45,6 +59,7 @@ export function createPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      images,
       title,
       description,
     },

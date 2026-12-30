@@ -31,6 +31,19 @@ export default function PrivacyPage() {
         </p>
       </ContentSection>
 
+      <ContentSection title="Festival links and saved plans">
+        <p>
+          We count visits to the ticket page, pass selections, clicks to
+          Ticketleap, link shares and newsletter activity. A broad referral
+          label such as email or Facebook can stay in your browser tab for the
+          session. These event counts exclude your form answers. Ticketleap
+          handles checkout.
+        </p>
+        <p>
+          Your saved activities, local stops and packing list stay in your
+          browser. You can remove your picks or clear site data to reset them.
+        </p>
+      </ContentSection>
       <ContentSection title="How we may use it">
         <p>Depending on the form, we may use submitted information to:</p>
         <ul className="list-disc space-y-2 pl-5">

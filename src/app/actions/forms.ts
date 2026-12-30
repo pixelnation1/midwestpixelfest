@@ -1,5 +1,6 @@
 "use server";
 
+import {channel} from "@/lib/promotion";
 import { inquiryTier } from "@/lib/sponsor-path";
 import { vendorChannel } from "@/lib/marketplace";
 import { OFFICIAL_APPLICATION_TYPES } from "@/lib/vendor-application";
@@ -22,7 +23,7 @@ import type { FormState } from "@/lib/forms/validate";
 import { readString } from "@/lib/forms/validate";
 
 const SUCCESS_COPY: Record<string, string> = {
-  newsletter: "Thanks! Your newsletter signup request has been received.",
+  newsletter: "We received your request for festival updates.",
   contact: "Your message has been received. We'll reply as planning allows.",
   vendor_interest:
     "Your vendor interest has been received. We'll share official application details when they open — this is not an application or a booth offer.",
@@ -158,6 +159,7 @@ export async function submitForm(
     return successAfterPersist(kind, parsed.data.fields);
   }
 
+  if(kind==="newsletter")console.info("mpf_promotion",{stage:"signup_accepted",source:channel(readString(formData,"campaignSource"))});
   if (kind === "guest_inquiry") {
     console.info("mpf_guest_funnel", { stage: "inquiry_submitted", channel: parsed.data.fields.representation === "agency" ? "agency" : "self" });
   }

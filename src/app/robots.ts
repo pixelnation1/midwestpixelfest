@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { artistApplicationsOpen, vendorApplicationsOpen } from "@/lib/vendors";
+import {
+  cosplayVendorApplicationsOpen,
+  artistApplicationsOpen,
+  vendorApplicationsOpen,
+} from "@/lib/vendors";
 
 export default function robots(): MetadataRoute.Robots {
-  const applicationsClosed = !vendorApplicationsOpen && !artistApplicationsOpen;
+  const applicationsClosed =
+    !vendorApplicationsOpen &&
+    !artistApplicationsOpen &&
+    !cosplayVendorApplicationsOpen;
   const disallow = [
     ...(applicationsClosed ? ["/vendors/apply"] : []),
     "/sponsors/commitment",

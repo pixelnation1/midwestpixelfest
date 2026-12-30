@@ -1,3 +1,4 @@
+import { ShareLink } from "@/components/promotion/ShareLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EmailSignup } from "@/components/home/EmailSignup";
@@ -5,11 +6,7 @@ import { InnerPage } from "@/components/pages/InnerPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
-import {
-  formatNewsDate,
-  getAllNews,
-  getNewsBySlug,
-} from "@/content/news";
+import { formatNewsDate, getAllNews, getNewsBySlug } from "@/content/news";
 import { createPageMetadata } from "@/lib/seo";
 import { buildArticleJsonLd } from "@/lib/structured-data";
 
@@ -41,7 +38,9 @@ export async function generateMetadata({
   });
 }
 
-export default async function NewsArticlePage({ params }: NewsArticlePageProps) {
+export default async function NewsArticlePage({
+  params,
+}: NewsArticlePageProps) {
   const { slug } = await params;
   const article = getNewsBySlug(slug);
 
@@ -68,6 +67,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
         />
       }
     >
+      <ShareLink title={article.title} path={"/news/" + article.slug} />
       <JsonLd
         data={buildArticleJsonLd({
           title: article.title,
@@ -78,7 +78,9 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
         })}
       />
       <p className="mb-10 font-pixel text-[11px] uppercase tracking-[0.2em] text-gold">
-        <time dateTime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+        <time dateTime={article.publishedAt}>
+          {formatNewsDate(article.publishedAt)}
+        </time>
         <span aria-hidden="true"> · </span>
         {article.category}
       </p>
@@ -92,7 +94,10 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
             ) : null}
             <div className={section.heading ? "mt-4 space-y-4" : "space-y-4"}>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-lg leading-relaxed text-muted">
+                <p
+                  key={paragraph}
+                  className="text-lg leading-relaxed text-muted"
+                >
                   {paragraph}
                 </p>
               ))}

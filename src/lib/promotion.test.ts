@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { cards, channel, section, readSignal } from "./promotion";
+import { POST } from "../app/festival-activity/route";
+import { createPageMetadata } from "./seo";
+import { buildSiteGraphJsonLd, buildArticleJsonLd } from "./structured-data";
+test("sections use fixed cards and never include private data", () => {
+  assert.equal(section("/guests/test"), "guests");
+  assert.equal(section("/exhibitors/id"), "exhibitors");
+  assert.equal(section("/__proto__"), "festival");
+  for (const key of Object.keys(cards)) {
+    const meta = createPageMetadata({
+      title: key,
+      description: "Test",
+      path: "/" + key,
+    });
+    for (const v of [meta.openGraph, meta.twitter])
+      assert.match(
+        JSON.stringify(v?.images),
+        new RegExp("/share/" + key + '"'),
+      );
+  }
+});
+test("event graph includes the confirmed venue and checkout without implying free general admission", () => {
+  const graph = buildSiteGraphJsonLd()["@graph"] as Record<string, unknown>[];
+  const events = graph.filter((g) => g["@type"] === "Event");
+  assert.equal(events.length, 1);
+  assert.match(JSON.stringify(events), /1331 Market/);
+  assert.match(JSON.stringify(events), /ticketleap/);
+  assert.doesNotMatch(JSON.stringify(events), /"price":"0"/);
+});
+test("news has an article image and named publisher", () => {
+  const obj = buildArticleJsonLd({
+    slug: "sample",
+    title: "News",
+    excerpt: "test",
+    publishedAt: "2026-12-29",
+  });
+  assert.match(JSON.stringify(obj.image), /share\/news/);
+  assert.match(JSON.stringify(obj.publisher), /Midwest Pixel Fest/);
+});
+test("only predefined traffic labels are recorded", () => {
+  assert.equal(channel("FACEBOOK"), "facebook");
+  assert.equal(channel("qa@example.com"), "direct");
+  const h = new Headers({
+    "x-mpf-stage": "ticketleap_click",
+    "x-mpf-page": "tickets",
+    "x-mpf-source": "share",
+  });
+  assert.deepEqual(readSignal(h), {
+    stage: "ticketleap_click",
+    page: "tickets",
+    source: "share",
+  });
+  const post = () =>
+    POST(
+      new Request("https://example.com/festival-activity", {
+        method: "POST",
+        headers: h,
+      }),
+    ).status;
+  assert.equal(post(), 400);
+  h.set("sec-fetch-site", "same-origin");
+  assert.equal(post(), 204);
+  h.set("x-mpf-stage", "signup_accepted");
+  assert.equal(post(), 400);
+  h.set("x-mpf-stage", "purchase");
+  assert.equal(post(), 400);
+  h.set("x-mpf-stage", "ticket_link");
+  h.set("x-mpf-source", "qa@example.com");
+  assert.equal(post(), 400);
+});
