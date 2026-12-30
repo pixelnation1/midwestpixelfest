@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1E, sponsorship acquisition, 2026-12-29.
 - **Completed** — Five sponsorship levels, two-level comparison across 12 benefits, custom interest links, local and corporate ideas, condensed inquiry with optional details, error recovery and tracking. Preserved prices, fulfillment rules, publication controls and closed agreement and asset forms.
 - **Checks** — Production build, lint and 90 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px. Silver, custom gaming and undecided mock submissions at 390 and 1440 recovered from invalid URLs, retained data and returned references via an isolated test receiver.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel b6977c6 and 7de3266 READY. All six Chromium widths, 14 inquiry links and 52 public pages passed live checks. Browser start events intercepted during production checks.
 - **Decisions** — Vercel runtime log mpf_sponsor_funnel records tier and stage (started on first edit, submitted on successful handling). Counts are events, not unique sponsors. Tier can change between stages. GA4 events depend on configuration. Stored inquiries are authoritative.
 - **Open items** — No live submission, email, payment, commitment or sponsor publication tested. Phase 1C Ticketleap listing and policy remain external.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1E live. Wait for authorization before continuing.
 
 ## Repository activity
 
