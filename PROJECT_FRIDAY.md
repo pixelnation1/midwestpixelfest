@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1D, vendor acquisition and onboarding, 2026-12-29.
 - **Completed** — New vendor landing page, three application paths, five weekend rates with credentials, cosplay routing, editable space preferences, section navigation, preservation of answers on validation errors and application tracking.
 - **Checks** — Production build, lint and 87 tests passed. Chromium checks at 320, 390, 768, 900, 1024 and 1440 px. Tested all three paths and invalid submissions at 390 and 1440. All three synthetic submissions reached the isolated mock webhook, confirmation screen and submission log.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel a67199b and 6766f0d READY. All 52 public pages reached. Production Chromium verified all six widths on Vendor Hall plus Artist Alley, cosplay and application hub at 390 and 1440 px. Test start signals intercepted in browser to keep live counts clean.
 - **Decisions** — Existing prices, review process, agreements, payment and public directory permissions retained. Vercel runtime log mpf_vendor_funnel records channel (artist, vendor, cosplay) and stage (started on first edit, submitted after successful handling). Counts are events, not unique users. Use stored applications for authoritative totals. GA4 events are conditional on existing configuration.
 - **Open items** — No live application, email, invoice or payment generated. Phase 1C external Ticketleap listing draft and refund policy still pending organizer access.
-- **Next** — Check production. Phase 1E sponsorships awaits authorization.
+- **Next** — Phase 1D live. Phase 1E sponsorships awaits authorization.
 
 ## Repository activity
 
