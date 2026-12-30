@@ -62,7 +62,7 @@ const groups = [
       ["Hotels", "/hotels"],
       ["Visit Emporia", "/visit-emporia"],
       ["Accessibility", "/attendee-services"],
-      ["Floor map", "/floor-map"],
+      ["Floor map & day guide", "/floor-map"],
       ["FAQ", "/faq"],
       ["News", "/news"],
       ["About us", "/about"],

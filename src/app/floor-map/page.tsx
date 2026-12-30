@@ -1,3 +1,5 @@
+import { DayGuide } from "@/components/floor-map/DayGuide";
+import { weekendEvents } from "@/lib/weekend-events";
 import { TripHeader } from "@/components/visit/TripHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,34 +11,25 @@ import { createPageMetadata } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Convention Floor Map | Midwest Pixel Fest 2027",
+  title: "Floor Map & Convention Day Guide | Midwest Pixel Fest 2027",
   description:
-    "Plan your Midwest Pixel Fest 2027 visit with an interactive venue floor map, activity areas, attendee services, vendor booths and searchable locations once the approved layout is published.",
+    "Find Webb Hall, search festival activities and services, save stops and download your Midwest Pixel Fest 2027 day plan. Booth locations follow layout approval.",
   path: "/floor-map",
 });
 
 export default async function FloorMapPage() {
-  const maps = await listPublicFloorMaps();
+  const [maps, events] = await Promise.all([
+    listPublicFloorMaps(),
+    weekendEvents(),
+  ]);
   return (
     <div className="trip-guide !py-0">
       <TripHeader page="floor-map" />
 
       <section id="floor" className="bg-ink py-12 sm:py-16">
         <Container>
-          <div className="mb-8 border-l-4 border-gold bg-panel px-5 py-5 sm:px-7">
-            <p className="font-display text-xl uppercase tracking-wide text-gold">
-              {maps.length > 0
-                ? "Official published sections"
-                : "Webb Hall · Second floor"}
-            </p>
-            <p className="mt-2 max-w-4xl leading-relaxed text-muted">
-              The festival takes place inside ESU Memorial Union, 1331 Market
-              St., Emporia, KS 66801. Exact room assignments, booths,
-              accessibility routes and attendee entry instructions are not final
-              until confirmed.
-            </p>
-          </div>
-          <FloorMapExplorer maps={maps} />
+          {maps.length > 0 && <FloorMapExplorer maps={maps} />}
+          <DayGuide events={events} mapped={maps.length > 0} />
         </Container>
       </section>
 

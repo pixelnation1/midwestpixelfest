@@ -82,9 +82,9 @@ const guides = {
   "floor-map": [
     "Find your",
     "way",
-    "Webb Hall is on the second floor of the Memorial Union. Use the ESU building guide for campus landmarks and the festival map for published booths.",
+    "Head to Webb Hall on the second floor of the Memorial Union. Find activities, save your stops and take your plan with you.",
     "#floor",
-    "Show floor",
+    "Map & day guide",
     union,
     "Building guide",
   ],

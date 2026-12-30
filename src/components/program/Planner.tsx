@@ -1,44 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   days,
   interests,
-  readPlan,
   selectListings,
   type Listing,
 } from "@/lib/program";
-const key = "mpf-weekend-2027";
+import {useWeekend} from "./useWeekend";
 export function Planner({ events }: { events: Listing[] }) {
   const [day, setDay] = useState("");
   const [group, setGroup] = useState("");
-  const [saved, setSaved] = useState<string[]>([]);
   const [only, setOnly] = useState(false);
-  const [temporary, setTemporary] = useState(false);
+  const {saved, temporary, toggle} = useWeekend();
   const rows = [...events, ...interests];
-  useEffect(() => {
-    function load() {
-      try {
-        setSaved(readPlan(localStorage.getItem(key)));
-      } catch {
-        setTemporary(true);
-      }
-    }
-    load();
-    window.addEventListener("storage", load);
-    return () => window.removeEventListener("storage", load);
-  }, []);
-  function toggle(id: string) {
-    const next = saved.includes(id)
-      ? saved.filter((x) => x !== id)
-      : [...saved, id];
-    setSaved(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {
-      setTemporary(true);
-    }
-  }
   const results = selectListings(rows, day, group, only ? saved : null);
   const timed = results.filter((x) => x.date);
   const ideas = results.filter((x) => !x.date);

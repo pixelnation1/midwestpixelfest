@@ -25,7 +25,7 @@ function MapDot({
       title={pin.label}
       style={{ left: pin.x_pct + "%", top: pin.y_pct + "%" }}
       className={
-        "absolute z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-black shadow-[0_2px_8px_rgba(0,0,0,.8)] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan " +
+        "absolute z-10 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-black shadow-[0_2px_8px_rgba(0,0,0,.8)] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan " +
         (selected
           ? "bg-magenta text-white ring-4 ring-cyan"
           : "bg-[#102447] text-cyan hover:bg-magenta hover:text-white")
@@ -37,6 +37,7 @@ function MapDot({
 }
 
 export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
+  const [copy, setCopy] = useState("");
   const [activeMap, setActiveMap] = useState(maps[0]?.id ?? "");
   const [type, setType] = useState("all");
   const [term, setTerm] = useState("");
@@ -59,6 +60,7 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
     );
   }, [map, type, term]);
   const selected = pins.find((pin) => pin.id === selectedId);
+  const [loaded, setLoaded] = useState("");
   const view = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -76,85 +78,44 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
         left: pos.left - box.left + (pos.width - panel.clientWidth) / 2,
       });
     }
-  }, [selectedId, zoom]);
+  }, [selectedId, zoom, loaded]);
   function reset() {
     setTerm("");
     setType("all");
+    setCopy("");
     setSelectedId(null);
     setZoom(1);
     view.current?.scrollTo(0, 0);
     list.current?.scrollTo(0, 0);
   }
-  if (!map) {
-    const links = [
-      [
-        "Arrival & parking",
-        "Campus maps, directions and drop-off updates",
-        "/travel#parking",
-      ],
-      [
-        "Accessibility & families",
-        "Mobility, sensory needs and family facilities",
-        "/attendee-services",
-      ],
-      [
-        "Vendor hall & artists",
-        "Exhibitors, shops and Artist Alley",
-        "/exhibitors",
-      ],
-      ["Gaming & cards", "Arcade, free play, tabletop and TCGs", "/gaming"],
-      [
-        "Cosplay contest",
-        "Costumes, photo guidelines and applications",
-        "/cosplay",
-      ],
-      ["Panels & workshops", "Programming and speaker proposals", "/panels"],
-      [
-        "Guest signings",
-        "Photos, autographs and appearances",
-        "/guests/autographs",
-      ],
-      ["Weekend planner", "Save picks and check published times", "/schedule"],
-    ].filter(([title, note]) =>
-      (title + " " + note).toLowerCase().includes(term.trim().toLowerCase()),
-    );
-    return (
-      <section>
-        <h2>Festival directory</h2>
-        <p className="mt-3 text-muted">
-          The booth map is awaiting approval. Search the guides below while
-          locations are being finalized.
-        </p>
-        <label className="mt-6 block max-w-xl">
-          Find an activity or service
-          <input
-            className="mt-2 block min-h-12 w-full rounded border border-line bg-panel px-4"
-            type="search"
-            value={term}
-            onChange={(e) => setTerm(e.target.value)}
-            placeholder="Try parking, cards or cosplay"
-          />
-        </label>
-        <p role="status" className="my-4 text-muted">
-          {links.length} {links.length === 1 ? "guide" : "guides"}
-        </p>
-        {term && (
-          <button className="mb-4 min-h-11 text-cyan underline" onClick={reset}>
-            Clear search
-          </button>
-        )}
-        <div className="trip-grid">
-          {links.map(([title, note, url]) => (
-            <Link href={url} key={title}>
-              <h3>
-                {title} <span>→</span>
-              </h3>
-              <p className="mt-3 text-muted">{note}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-    );
+
+  useEffect(() => {
+    function locate() {
+      const params = new URLSearchParams(location.search);
+      const target = maps.find((m) => m.id === params.get("map"));
+      const pin = target?.pins.find((p) => p.id === params.get("pin"));
+      if (target && pin) {
+        reset();
+        setActiveMap(target.id);
+        setSelectedId(pin.id);
+        setZoom(1.5);
+      }
+    }
+    locate();
+  }, [maps]);
+  if (!map) return null;
+  async function share() {
+    if (!selected) return;
+    const url = new URL("/floor-map", location.origin);
+    url.searchParams.set("map", map.id);
+    url.searchParams.set("pin", selected.id);
+    url.hash = "location";
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopy("Link copied");
+    } catch {
+      setCopy(url.href);
+    }
   }
   return (
     <div>
@@ -196,6 +157,7 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
             value={term}
             onChange={(e) => {
               setTerm(e.target.value);
+              setCopy("");
               setSelectedId(null);
             }}
             placeholder="Search booth, vendor, entrance..."
@@ -239,6 +201,7 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
           aria-pressed={type === "all"}
           onClick={() => {
             setType("all");
+            setCopy("");
             setSelectedId(null);
           }}
           className={
@@ -259,6 +222,7 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
             aria-pressed={type === c.value}
             onClick={() => {
               setType(c.value);
+              setCopy("");
               setSelectedId(null);
             }}
             className={
@@ -272,25 +236,41 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
           </button>
         ))}
       </div>
-      <div role="status" className="mb-4">
+      <div className="flex flex-wrap gap-5 mb-4 text-cyan">
+        <a className="min-h-11 py-2" download href={map.image_url}>
+          Download floor plan ↓
+        </a>
+        <a className="min-h-11 py-2" href="#day-guide">
+          Go to day guide ↓
+        </a>
+      </div>
+      <div id="location" role="status" className="mb-4">
         {selected && (
           <p className="border-l-4 border-gold bg-panel p-4">
             <strong>{selected.label}</strong>
             {selected.booth_label && " · Booth " + selected.booth_label}
             {selected.description && " — " + selected.description}
+            <button
+              onClick={share}
+              className="block min-h-11 text-cyan underline"
+            >
+              Copy location link
+            </button>
+            {copy && <span className="block break-all">{copy}</span>}
           </p>
         )}
       </div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(270px,.6fr)]">
         <div
           ref={view}
-          className="min-w-0 self-start max-h-[65vh] overflow-auto border border-cyan/30 bg-[#e8eaf0]"
+          className="p-6 min-w-0 self-start max-h-[65vh] overflow-auto border border-cyan/30 bg-[#e8eaf0]"
         >
           <div className="relative" style={{ width: zoom * 100 + "%" }}>
             {/* The underlying image is an organizer-approved event plan, not a generated schematic. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={map.image_url}
+              onLoad={() => setLoaded(map.image_url)}
               alt={map.alt_text}
               className="block h-auto w-full select-none"
               draggable={false}
@@ -300,7 +280,10 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
                 key={pin.id}
                 pin={pin}
                 selected={selectedId === pin.id}
-                onClick={() => setSelectedId(pin.id)}
+                onClick={() => {
+                  setCopy("");
+                  setSelectedId(pin.id);
+                }}
               />
             ))}
           </div>
@@ -329,7 +312,10 @@ export function FloorMapExplorer({ maps }: { maps: PublicFloorMap[] }) {
                 aria-pressed={pin.id === selectedId}
                 data-map-pin={pin.id}
                 type="button"
-                onClick={() => setSelectedId(pin.id)}
+                onClick={() => {
+                  setCopy("");
+                  setSelectedId(pin.id);
+                }}
                 className={
                   "block w-full border p-3 text-left " +
                   (selectedId === pin.id

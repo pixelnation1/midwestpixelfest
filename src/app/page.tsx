@@ -215,6 +215,7 @@ export default function HomePage() {
             </p>
             <div className="fest-links">
               <Link href="/first-timers-guide">First time here? →</Link>
+              <Link href="/floor-map">Floor map & day guide →</Link>
               <Link href="/travel">Directions →</Link>
               <Link href="/hotels">Hotels →</Link>
               <Link href="/about">Meet the team →</Link>
