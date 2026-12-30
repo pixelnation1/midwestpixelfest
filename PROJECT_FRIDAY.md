@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1C, ticket sales and checkout, 2026-12-29.
-- **Completed** — Homepage links to each pass, illustrated admission page, mixed group cost calculator, kids admission guidance, fee breakdown, mobile checkout shortcut and ticket FAQ. Preserved venue updates and Phase 1B navigation.
-- **Checks** — Build, lint and 83 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px tested quantity changes, child guidance, FAQ and links.
-- **Deployment** — Vercel production d541d1c and 18a0761 READY. All six widths verified live, 52 public routes passed, Ticketleap prices and 3% fee verified through the live link at 390 and 1440 px.
-- **Decisions** — Prices match the public listing. Subtotals include service fees. Ticketleap applies the 3% fee and takes selections separately. No financial or policy changes.
-- **Open items** — Payment not tested. Organizer access needed to publish docs/ticketleap-2027.md. Confirm refund and transfer rules with organizer before publishing any promises.
-- **Next** — Phase 1C website live. Phase 1D vendor onboarding awaits authorization.
+- **Current phase** — Phase 1D, vendor acquisition and onboarding, 2026-12-29.
+- **Completed** — New vendor landing page, three application paths, five weekend rates with credentials, cosplay routing, editable space preferences, section navigation, preservation of answers on validation errors and application tracking.
+- **Checks** — Production build, lint and 87 tests passed. Chromium checks at 320, 390, 768, 900, 1024 and 1440 px. Tested all three paths and invalid submissions at 390 and 1440. All three synthetic submissions reached the isolated mock webhook, confirmation screen and submission log.
+- **Deployment** — Production verification pending.
+- **Decisions** — Existing prices, review process, agreements, payment and public directory permissions retained. Vercel runtime log mpf_vendor_funnel records channel (artist, vendor, cosplay) and stage (started on first edit, submitted after successful handling). Counts are events, not unique users. Use stored applications for authoritative totals. GA4 events are conditional on existing configuration.
+- **Open items** — No live application, email, invoice or payment generated. Phase 1C external Ticketleap listing draft and refund policy still pending organizer access.
+- **Next** — Check production. Phase 1E sponsorships awaits authorization.
 
 ## Repository activity
 

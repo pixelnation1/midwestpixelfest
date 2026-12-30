@@ -1,13 +1,23 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import {
+  useActionState,
+  useEffect,
+  useState,
+  useRef,
+  startTransition,
+} from "react";
 import { submitForm } from "@/app/actions/forms";
 import { FormErrorProvider } from "@/components/forms/FormContext";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { FormStatus } from "@/components/forms/FormStatus";
 import { HoneypotField } from "@/components/forms/HoneypotField";
 import { Button } from "@/components/ui/Button";
-import { ANALYTICS_EVENTS, trackEvent, type AnalyticsEventName } from "@/lib/analytics";
+import {
+  ANALYTICS_EVENTS,
+  trackEvent,
+  type AnalyticsEventName,
+} from "@/lib/analytics";
 import type { FormKind } from "@/lib/forms/validate";
 import { idleFormState } from "@/lib/forms/validate";
 
@@ -33,9 +43,9 @@ type InquiryFormProps = {
   successNote?: string | null;
   successLinks?: Array<{ href: string; label: string }>;
   children: React.ReactNode;
+  onFirstEdit?: () => void;
   getAnalyticsPayload?: () =>
-    | Record<string, string | number | boolean>
-    | undefined;
+    Record<string, string | number | boolean> | undefined;
   submitEventName?: AnalyticsEventName;
 };
 
@@ -46,38 +56,92 @@ export function InquiryForm({
   successNote,
   successLinks,
   children,
+  onFirstEdit,
   getAnalyticsPayload,
   submitEventName,
 }: InquiryFormProps) {
   const [state, action, pending] = useActionState(submitForm, idleFormState);
+  const form = useRef<HTMLFormElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const vendor = kind === "vendor_application";
+  useEffect(() => {
+    if (!vendor || state.status === "idle") return;
+    const target =
+      state.status === "success"
+        ? result.current
+        : (form.current?.querySelector<HTMLElement>(
+            '[aria-invalid="true"],[aria-describedby*="-error"]',
+          ) ??
+          form.current?.querySelector<HTMLElement>('[role="alert"]') ??
+          form.current);
+    if (target) {
+      if (target.tabIndex < 0) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    }
+  }, [state, vendor]);
   const [submissionId] = useState(() => crypto.randomUUID());
 
   useEffect(() => {
     if (state.status === "success") {
-      trackEvent(submitEventName ?? EVENT_BY_KIND[kind], getAnalyticsPayload?.());
+      trackEvent(
+        submitEventName ?? EVENT_BY_KIND[kind],
+        getAnalyticsPayload?.(),
+      );
     }
   }, [kind, state.status, getAnalyticsPayload, submitEventName]);
 
   if (state.status === "success") {
     return (
-      <FormSuccess
-        title={successTitle}
-        message={state.message}
-        note={successNote}
-        links={successLinks}
-      />
+      <div ref={result} className={vendor ? undefined : "contents"}>
+        <FormSuccess
+          title={successTitle}
+          message={state.message}
+          note={successNote}
+          links={successLinks}
+        />
+      </div>
     );
   }
 
   return (
     <FormErrorProvider errors={state.fieldErrors}>
-      <form action={action} className="relative space-y-6">
+      <form
+        ref={form}
+        action={action}
+        onInputCapture={
+          onFirstEdit
+            ? (e) => {
+                const el = e.target;
+                if (el instanceof HTMLElement && el.getAttribute("name"))
+                  onFirstEdit();
+              }
+            : undefined
+        }
+        onSubmit={
+          vendor
+            ? (e) => {
+                // Avoid React resetting uncontrolled fields when a server action returns validation errors.
+                e.preventDefault();
+                if (pending) return;
+                const data = new FormData(e.currentTarget);
+                startTransition(() => action(data));
+              }
+            : undefined
+        }
+        className="relative space-y-6"
+      >
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="submissionId" value={submissionId} />
         <HoneypotField />
         <FormStatus status={state.status} message={state.message} />
         {children}
-        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={pending}
+          className="w-full sm:w-auto"
+        >
           {pending ? "Sending…" : submitLabel}
         </Button>
       </form>

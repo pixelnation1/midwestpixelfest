@@ -1,5 +1,7 @@
 "use server";
 
+import { vendorChannel } from "@/lib/marketplace";
+import { OFFICIAL_APPLICATION_TYPES } from "@/lib/vendor-application";
 import { createApplicationReference } from "@/lib/forms/vendor-application";
 import { createSponsorReference } from "@/lib/sponsor-ops/reference";
 import { deliverSubmission, isFormDeliveryConfigured } from "@/lib/forms/deliver";
@@ -148,12 +150,7 @@ export async function submitForm(
   }
 
   if (kind === "vendor_application") {
-    const reference = parsed.data.fields.applicationReference;
-    const referenceText =
-      typeof reference === "string" && reference
-        ? ` Application reference: ${reference}.`
-        : "";
-    return successState(`${SUCCESS_COPY.vendor_application}${referenceText}`);
+    return successAfterPersist(kind, parsed.data.fields);
   }
 
   if (kind === "sponsor_inquiry" || kind === "sponsor_commitment") {
@@ -170,6 +167,8 @@ export async function submitForm(
 
 function successAfterPersist(kind: string, fields: Record<string, string | string[]>): FormState {
   if (kind === "vendor_application") {
+    const type = OFFICIAL_APPLICATION_TYPES.find((t) => t === fields.applicationType);
+    if (type) console.info("mpf_vendor_funnel", { stage: "submitted", channel: vendorChannel(type) });
     const reference = fields.applicationReference;
     const referenceText =
       typeof reference === "string" && reference ? ` Application reference: ${reference}.` : "";

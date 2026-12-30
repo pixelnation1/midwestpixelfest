@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Checkbox, CheckboxGroup } from "@/components/forms/Checkbox";
 import { ConsentCheckbox } from "@/components/forms/ConsentCheckbox";
@@ -10,7 +10,8 @@ import { Select } from "@/components/forms/Select";
 import { TextArea } from "@/components/forms/TextArea";
 import { TextInput } from "@/components/forms/TextInput";
 import { useFieldError } from "@/components/forms/FormContext";
-import { ANALYTICS_EVENTS } from "@/lib/analytics";
+import { spacePrice, vendorChannel } from "@/lib/marketplace";
+import { trackEvent, ANALYTICS_EVENTS } from "@/lib/analytics";
 import { FIELD_LIMITS } from "@/lib/forms/validate";
 import {
   APPLICATION_COUNTRIES,
@@ -38,6 +39,8 @@ import {
 } from "@/lib/vendors";
 
 type VendorApplicationFormProps = {
+  initialSpace?: string;
+  founding: boolean;
   applicationType: OfficialApplicationType;
 };
 
@@ -57,6 +60,7 @@ function ApplicationSection({
   return (
     <fieldset
       id={id}
+      tabIndex={-1}
       className="scroll-mt-24 space-y-6 border border-line bg-panel p-5 sm:p-6"
     >
       <legend className="px-2">
@@ -86,8 +90,14 @@ function Notice({ children }: { children: React.ReactNode }) {
 
 function SpaceRequestField({
   applicationType,
+  selected,
+  onSelect,
+  founding,
 }: {
   applicationType: OfficialApplicationType;
+  selected: string;
+  onSelect: (id: string) => void;
+  founding: boolean;
 }) {
   const spaces = spacesForApplicationType(applicationType);
   const fieldError = useFieldError("spaceRequest");
@@ -119,6 +129,8 @@ function SpaceRequestField({
               type="radio"
               name="spaceRequest"
               value={space.id}
+              checked={selected === space.id}
+              onChange={() => onSelect(space.id)}
               required
               className="mt-1 h-5 min-h-5 w-5 min-w-5 shrink-0 accent-magenta"
             />
@@ -128,7 +140,9 @@ function SpaceRequestField({
                 {space.dimensions ? ` — ${space.dimensions}` : ""}
               </span>
               <span className="mt-1 block text-sm text-gold">
-                {formatSpacePriceLine(space)}
+                {founding
+                  ? formatSpacePriceLine(space)
+                  : formatVendorPrice(space.regular) + " regular"}
               </span>
             </span>
           </label>
@@ -145,7 +159,33 @@ function SpaceRequestField({
 
 export function VendorApplicationForm({
   applicationType,
+  initialSpace,
+  founding,
 }: VendorApplicationFormProps) {
+  const [space, setSpace] = useState(initialSpace ?? "");
+  const selected = spacesForApplicationType(applicationType).find(
+    (s) => s.id === space,
+  );
+  const channel = vendorChannel(applicationType);
+  const started = useRef(false);
+  function firstEdit() {
+    if (started.current) return;
+    started.current = true;
+    trackEvent(
+      applicationType === "Artist Alley"
+        ? ANALYTICS_EVENTS.artist_application_start
+        : ANALYTICS_EVENTS.vendor_application_start,
+      { channel },
+    );
+    void fetch("/vendors/apply/activity", {
+      method: "POST",
+      headers: { "x-mpf-channel": channel },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+    }).catch(() => {});
+  }
+
   const [vendedBefore, setVendedBefore] = useState("");
   const [mysteryMerchandise, setMysteryMerchandise] = useState("");
   const [additionalSpace, setAdditionalSpace] = useState("");
@@ -164,13 +204,18 @@ export function VendorApplicationForm({
   const extraBadgePrice = formatVendorPrice(vendorPricing.extraBadge);
   const extraTablePrice = formatVendorPrice(vendorPricing.extraTable);
   const getAnalyticsPayload = useCallback(
-    () => (cosplay ? { applicant_type: "cosplay_creator_vendor" as const } : undefined),
-    [cosplay],
+    () => ({
+      channel,
+      space_id: space,
+      ...(cosplay ? { applicant_type: "cosplay_creator_vendor" } : {}),
+    }),
+    [cosplay, channel, space],
   );
 
   return (
     <InquiryForm
       kind="vendor_application"
+      onFirstEdit={firstEdit}
       submitLabel="Submit Application"
       successTitle="Application Received"
       successNote="This application is not the final vendor agreement. If approved, you'll receive an acceptance offer and payment instructions separately."
@@ -187,24 +232,32 @@ export function VendorApplicationForm({
     >
       <input type="hidden" name="applicationType" value={applicationType} />
 
-      <nav aria-label="Application sections" className="border border-line bg-ink p-4">
-        <p className="font-pixel text-[10px] uppercase tracking-[0.18em] text-cyan">
-          Sections
-        </p>
-        <ol className="mt-3 flex min-w-0 flex-wrap gap-2">
-          {APPLICATION_FORM_SECTIONS.map((section) => (
-            <li key={section.id}>
-              <a
-                href={`#apply-${section.id}`}
-                className="inline-flex min-h-11 items-center border border-line px-3 py-2 font-pixel text-[10px] uppercase tracking-[0.14em] text-muted hover:border-cyan hover:text-cyan"
-              >
-                {section.number} {section.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
+      <p className="text-paper">
+        {selected ? (
+          <>
+            <strong className="text-gold">
+              {selected.name} ·{" "}
+              {formatVendorPrice(spacePrice(selected, founding))}
+            </strong>{" "}
+            before add-ons.{" "}
+            <a href="#apply-space" className="text-cyan underline">
+              Review space
+            </a>
+          </>
+        ) : (
+          "Choose a space in section 4."
+        )}{" "}
+        ·{" "}
+        <Link
+          href="/vendors#vendor-pricing"
+          target="_blank"
+          rel="noopener"
+          className="text-cyan underline"
+        >
+          Compare prices (new tab)
+        </Link>
+      </p>
+      <ApplicationNav />
       <ApplicationSection
         id="apply-contact"
         number="01"
@@ -212,8 +265,7 @@ export function VendorApplicationForm({
         description="We'll use this information to follow up on your application."
       >
         <p className="text-sm text-paper">
-          Application type:{" "}
-          <span className="text-cyan">{applicationType}</span>
+          Application type: <span className="text-cyan">{applicationType}</span>
         </p>
         <TextInput
           id="apply-contact-name"
@@ -529,9 +581,14 @@ export function VendorApplicationForm({
         id="apply-space"
         number="04"
         title="Space"
-        description="Select your preferred space. Founding Vendor Rate is shown where it currently applies."
+        description="Your request can change during review. Extra badges and tables are priced separately."
       >
-        <SpaceRequestField applicationType={applicationType} />
+        <SpaceRequestField
+          applicationType={applicationType}
+          selected={space}
+          onSelect={setSpace}
+          founding={founding}
+        />
         <RadioGroup
           legend="Would you like to request an additional booth/space?"
           name="additionalSpace"
@@ -776,7 +833,10 @@ export function VendorApplicationForm({
           <p className="font-display text-sm uppercase tracking-[0.14em] text-paper">
             Applications, payment, and cancellation
           </p>
-          <p>Applications are free. Submitting an application does not reserve space.</p>
+          <p>
+            Applications are free. Submitting an application does not reserve
+            space.
+          </p>
           <p>
             Payment is due only after approval. Space is not secured until
             payment is received.
@@ -920,5 +980,51 @@ export function VendorApplicationForm({
         </p>
       </ApplicationSection>
     </InquiryForm>
+  );
+}
+
+function ApplicationNav() {
+  const [current, setCurrent] = useState<string>("contact");
+  useEffect(() => {
+    const fields = APPLICATION_FORM_SECTIONS.map((s) =>
+      document.getElementById("apply-" + s.id),
+    );
+    function update() {
+      let i = 0;
+      fields.forEach((el, index) => {
+        if (el && el.getBoundingClientRect().top < 210) i = index;
+      });
+      setCurrent(APPLICATION_FORM_SECTIONS[i].id);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <nav aria-label="Application sections" className="market-nav">
+      <b>
+        Section{" "}
+        {APPLICATION_FORM_SECTIONS.findIndex((s) => s.id === current) + 1} of{" "}
+        {APPLICATION_FORM_SECTIONS.length}
+      </b>
+      <select
+        aria-label="Jump to section"
+        value={current}
+        onChange={(e) => {
+          const el = document.getElementById("apply-" + e.target.value);
+          el?.focus({ preventScroll: true });
+          requestAnimationFrame(() =>
+            el?.scrollIntoView({ behavior: "instant", block: "start" }),
+          );
+          setCurrent(e.target.value);
+        }}
+      >
+        {APPLICATION_FORM_SECTIONS.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.number} {s.title}
+          </option>
+        ))}
+      </select>
+    </nav>
   );
 }

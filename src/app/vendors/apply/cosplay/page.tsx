@@ -1,3 +1,5 @@
+import { preferredSpace, foundingActive } from "@/lib/marketplace";
+import "../../market.css";
 import type { Metadata } from "next";
 import { VendorApplicationForm } from "@/components/forms/VendorApplicationForm";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -6,7 +8,10 @@ import { VendorApplicationIntro } from "@/components/vendors/VendorApplicationIn
 import { VendorApplyClosed } from "@/components/vendors/VendorApplyClosed";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { createPageMetadata } from "@/lib/seo";
-import { cosplayVendorApplicationsOpen, officialCosplayApplyPath } from "@/lib/vendors";
+import {
+  cosplayVendorApplicationsOpen,
+  officialCosplayApplyPath,
+} from "@/lib/vendors";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Cosplay Creator / Vendor Application | Midwest Pixel Fest 2027",
@@ -18,13 +23,22 @@ export const metadata: Metadata = createPageMetadata({
     : { index: false, follow: false },
 });
 
-export default function CosplayVendorApplyPage() {
+export default async function CosplayVendorApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ space?: string | string[] }>;
+}) {
   if (!cosplayVendorApplicationsOpen) {
     return <VendorApplyClosed variant="cosplay" />;
   }
 
+  const initial = preferredSpace(
+    "Cosplay Creator / Vendor",
+    (await searchParams).space,
+  );
   return (
     <InnerPage
+      className="market market-apply"
       path={officialCosplayApplyPath}
       breadcrumbLabel="Cosplay Creator / Vendor Application"
       crumbs={[
@@ -35,13 +49,20 @@ export default function CosplayVendorApplyPage() {
       ]}
       eyebrow="Vendor space"
       title="Cosplay Creator / Vendor Application"
-      intro="Submit an official vendor application if you sell prints, props, accessories, commissions, handmade goods, or creator merchandise. This is not a guest application and does not grant guest status, a free booth, travel, hotel, an appearance fee, or featured placement."
+      intro="October 16–17, 2027 · Webb Hall, Emporia, KS. Applying is free. Your request is subject to review. This form is for sales space only."
       mood="business"
     >
-      <TrackPageEvent name={ANALYTICS_EVENTS.vendor_application_start} />
+      <TrackPageEvent
+        name={ANALYTICS_EVENTS.vendor_application_view}
+        payload={{ channel: "cosplay" }}
+      />
       <VendorApplicationIntro />
-      <div className="mt-8 min-w-0 overflow-x-hidden">
-        <VendorApplicationForm applicationType="Cosplay Creator / Vendor" />
+      <div className="mt-8 min-w-0">
+        <VendorApplicationForm
+          initialSpace={initial?.id}
+          founding={foundingActive()}
+          applicationType="Cosplay Creator / Vendor"
+        />
       </div>
     </InnerPage>
   );

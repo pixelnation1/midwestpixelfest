@@ -1,156 +1,156 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
-import { ScenePhoto } from "@/components/media/ScenePhoto";
-import { InnerPage } from "@/components/pages/InnerPage";
+import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaStrip } from "@/components/ui/CtaStrip";
-import { RelatedLinks } from "@/components/ui/RelatedLinks";
-import { VendorAddOns } from "@/components/vendors/VendorAddOns";
-import { VendorCategories } from "@/components/vendors/VendorCategories";
-import { VendorDetailsComing } from "@/components/vendors/VendorDetailsComing";
+import { MarketOptions } from "@/components/vendors/MarketOptions";
+import { CompareSpaces } from "@/components/vendors/CompareSpaces";
 import { VendorDirectory } from "@/components/vendors/VendorDirectory";
 import { VendorFaq } from "@/components/vendors/VendorFaq";
-import { VendorHallVsAlley } from "@/components/vendors/VendorHallVsAlley";
-import { VendorPricing } from "@/components/vendors/VendorPricing";
-import { VendorProcess } from "@/components/vendors/VendorProcess";
-import { VendorPoliciesSummary } from "@/components/vendors/VendorPolicies";
-import { VendorStatusPanel } from "@/components/vendors/VendorStatusPanel";
-import { WhyVend } from "@/components/vendors/WhyVend";
 import { createPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { buildFaqPageJsonLd } from "@/lib/structured-data";
-import { getVendorPrimaryCta, getVendorRecruitmentCtas, vendorFaqs } from "@/lib/vendors";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+} from "@/lib/structured-data";
+import {
+  foundingVendorDeadlineLabel,
+  vendorAddOns,
+  vendorFaqs,
+  vendorPaymentWindowDays,
+  getVendorPrimaryCta,
+} from "@/lib/vendors";
+import { foundingActive } from "@/lib/marketplace";
+import "./market.css";
 
-export const metadata: Metadata = createPageMetadata({
+export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
   title: "Vendors & Artist Alley | Midwest Pixel Fest 2027",
   description:
-    "Explore Vendor Hall and Artist Alley pricing for Midwest Pixel Fest 2027, apply for vendor space, and browse our official exhibitor directory.",
+    "Compare booth prices and credentials for Midwest Pixel Fest, October 16–17 at Webb Hall in Emporia, Kansas. Apply for Vendor Hall, Artist Alley or cosplay creator space for free.",
   path: "/vendors",
 });
-
 export default function VendorsPage() {
-  const vendorCta = getVendorPrimaryCta();
-  const recruitmentCtas = getVendorRecruitmentCtas();
-
+  const founding = foundingActive(),
+    cta = getVendorPrimaryCta();
   return (
-    <InnerPage
-      path="/vendors"
-      breadcrumbLabel="Vendors"
-      eyebrow="Sell at the fest"
-      title="Vendors & Artist Alley"
-      intro="Bring your shop, artwork, collectibles, or cosplay creations to our inaugural marketplace. Explore space options and pricing below, then submit your application. Vendor applications are now open."
-      meta={`${site.dateLabel} · ${site.location}`}
-      actions={[
-        ...recruitmentCtas.map((cta) => ({
-          href: cta.href,
-          label: cta.label,
-        })),
-        {
-          href: "#vendor-pricing",
-          label: "View Pricing & Inclusions",
-          variant: "secondary" as const,
-        },
-      ]}
-    >
+    <div className="market">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Vendors", path: "/vendors" },
+        ])}
+      />
       <JsonLd data={buildFaqPageJsonLd(vendorFaqs)} />
-
-      <VendorStatusPanel />
-      <VendorPricing />
-      <VendorAddOns />
-
-      <CtaStrip
-        className="mt-6"
-        title={
-          vendorCta.mode === "apply"
-            ? "Ready to apply?"
-            : "Get notified when applications open"
-        }
-        actions={[
-          ...recruitmentCtas.map((cta) => ({
-            href: cta.href,
-            label: cta.label,
-          })),
-          { href: "/contact", label: "Contact", variant: "secondary" },
-        ]}
-      >
-        <p>
-          {vendorCta.mode === "apply"
-            ? "Submit the official vendor or Artist Alley application when you are ready."
-            : "Registering interest is not an application and does not reserve a booth."}
-        </p>
-      </CtaStrip>
-
-      <div className="mb-8 border-l-4 border-gold bg-panel p-6 sm:p-8">
-        <h2 className="font-display text-2xl uppercase tracking-wide text-paper">Authors: a separate guest opportunity</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          Authors who want to sell books as exhibitors can explore Artist Alley.
-          But authors invited to lead talks, writing workshops, readings or other
-          experiences may be considered through our separate Invited Author Guest Program.
-          Invited programming is not a standard paid booth application; table space,
-          book sales and other arrangements are agreed on individually.
-        </p>
-        <Link href="/guests/authors" className="mt-5 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
-          Learn about invited author guests →
-        </Link>
-      </div>
-
-      <VendorHallVsAlley />
-      <VendorProcess />
-      <VendorPoliciesSummary />
-      <VendorDetailsComing />
-      <ScenePhoto
-        src="/images/vendors/collectible-figurines.jpg"
-        alt="Collectible figurines and pins arranged on a crowded vendor table"
-        caption="Collectibles"
-        objectPosition="center 40%"
-        overlay="dark"
-        sizes="(min-width: 1024px) 960px, 100vw"
-        className="mb-3 aspect-[16/10] w-full min-w-0 sm:aspect-[21/9] pixel-frame"
-      />
-      <p className="mb-8 max-w-2xl text-sm text-muted">
-        A glimpse of convention marketplace culture. Our inaugural vendor
-        lineup will be announced as participants are confirmed.
-      </p>
-
-      <VendorCategories />
-      <WhyVend />
-      <VendorDirectory />
-      <VendorFaq />
-
-      <CtaStrip
-        className="mt-10"
-        title={
-          vendorCta.mode === "apply"
-            ? "Apply for Vendor Hall or Artist Alley"
-            : "Register vendor interest"
-        }
-        actions={[
-          ...recruitmentCtas.map((cta) => ({
-            href: cta.href,
-            label: cta.label,
-          })),
-          { href: "/contact", label: "Contact", variant: "secondary" },
-        ]}
-      >
-        <p>
-          {vendorCta.mode === "apply"
-            ? "Official applications are open. Acceptance is still subject to review and available space."
-            : "Be first in line when official applications launch. We'll use the contact details you share to send application updates."}
-        </p>
-      </CtaStrip>
-
-      <RelatedLinks
-        links={[
-          { href: "/exhibitors", label: "Exhibitor & Artist Directory" },
-          { href: "/guests/authors", label: "Invited Author Guest Program" },
-          { href: "/vendors/policies", label: "Vendor Policies" },
-          { href: "/sponsors", label: "Sponsors" },
-          { href: "/travel", label: "Travel" },
-          { href: "/faq", label: "FAQ" },
-          { href: "/news", label: "News" },
-          { href: "/about", label: "About" },
-        ]}
-      />
-    </InnerPage>
+      <section className="market-hero" id="vendor-status">
+        <Image
+          fill
+          priority
+          sizes="100vw"
+          src="/images/vendors/collectible-figurines.jpg"
+          alt=""
+        />
+        <Container className="relative">
+          <p className="market-label">{site.dateLabel} · Emporia, KS</p>
+          <h1>
+            Sell at <span>Pixel Fest</span>
+          </h1>
+          <p>
+            Meet players, collectors and cosplay fans face to face at our first
+            Midwest Pixel Fest in{" "}
+            <Link href="/travel">Webb Hall, Emporia State University</Link>.
+          </p>
+          <div className="market-actions">
+            <Link href="#vendor-pricing" className="fest-ticket">
+              Compare spaces
+            </Link>
+            <Link href="/exhibitors">Browse exhibitors →</Link>
+          </div>
+        </Container>
+      </section>
+      <Container>
+        <section className="market-section" id="vendor-info">
+          <h2>Find your spot</h2>
+          <p>
+            {cta.mode === "apply"
+              ? "Applications are open and free. We review each request before sending an offer."
+              : "Register your interest for application updates."}
+          </p>
+          <MarketOptions founding={founding} />
+        </section>
+        <section className="market-section" id="vendor-pricing">
+          <p className="market-label">Two days · One price</p>
+          <h2>Compare spaces</h2>
+          {founding && (
+            <p>
+              Founding rates are planned through{" "}
+              <strong>{foundingVendorDeadlineLabel()}</strong>, subject to
+              availability. Premium double corners are regular price. Corner and
+              end placements depend on the floor plan.
+            </p>
+          )}
+          <CompareSpaces founding={founding} />
+          <details id="vendor-addons">
+            <summary>Extra badges, tables and electricity</summary>
+            {vendorAddOns.map((a) => (
+              <p key={a.id}>
+                <b>
+                  {a.name} ·{" "}
+                  {a.price === null ? "Price pending" : "$" + a.price}
+                </b>{" "}
+                — {a.note}
+              </p>
+            ))}
+          </details>
+        </section>
+        <section className="market-section" id="how-applications-work">
+          <h2>From application to show floor</h2>
+          <div className="market-steps">
+            <div>
+              <h3>01 · Apply free</h3>
+              <p>
+                Tell us what you sell and how you’ll set up. We review the
+                product mix, booth needs and available space. Your preferred
+                location may change.
+              </p>
+            </div>
+            <div>
+              <h3>02 · Confirm your space</h3>
+              <p>
+                Approved applicants receive an offer and payment instructions.
+                Payment is due within {vendorPaymentWindowDays} calendar days of
+                the offer. Your space is confirmed when we receive payment.
+              </p>
+            </div>
+            <div>
+              <h3>03 · Get discovered</h3>
+              <p>
+                Once confirmed, you can approve a public profile for the{" "}
+                <Link href="/exhibitors">exhibitor directory</Link>. Help fans
+                find your work before they arrive and connect with them in
+                person all weekend.
+              </p>
+            </div>
+          </div>
+          <p id="vendor-policies">
+            <Link href="/vendors/policies">Vendor policies and refunds</Link> ·{" "}
+            <Link href="/travel">Directions and parking</Link> ·{" "}
+            <Link href="/guests/authors">Invited author program</Link> ·{" "}
+            <Link href="/sponsors">Sponsorships</Link>
+          </p>
+          <p id="vendor-details">
+            Load-in, furniture, badge pickup and setup details will follow in
+            the vendor packet.
+          </p>
+        </section>
+        <VendorDirectory />
+        <VendorFaq />
+        <div className="market-actions market-end">
+          <Link className="fest-ticket" href={cta.href}>
+            {cta.label}
+          </Link>
+          <Link href="/contact">Ask the vendor team →</Link>
+        </div>
+      </Container>
+    </div>
   );
 }

@@ -1,3 +1,5 @@
+import { preferredSpace, foundingActive } from "@/lib/marketplace";
+import "../../market.css";
 import type { Metadata } from "next";
 import { VendorApplicationForm } from "@/components/forms/VendorApplicationForm";
 import { InnerPage } from "@/components/pages/InnerPage";
@@ -18,13 +20,19 @@ export const metadata: Metadata = createPageMetadata({
     : { index: false, follow: false },
 });
 
-export default function ArtistAlleyApplyPage() {
+export default async function ArtistAlleyApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ space?: string | string[] }>;
+}) {
   if (!artistApplicationsOpen) {
     return <VendorApplyClosed variant="artist" />;
   }
 
+  const initial = preferredSpace("Artist Alley", (await searchParams).space);
   return (
     <InnerPage
+      className="market market-apply"
       path={officialArtistApplyPath}
       breadcrumbLabel="Artist Alley Application"
       crumbs={[
@@ -35,13 +43,20 @@ export default function ArtistAlleyApplyPage() {
       ]}
       eyebrow="Artist Alley"
       title="Artist Alley Application"
-      intro="Submit an official Artist Alley application for Midwest Pixel Fest 2027. There is no application fee. Submission does not guarantee acceptance, require payment, or reserve a booth."
+      intro="October 16–17, 2027 · Webb Hall, Emporia, KS. Applying is free. Your request is subject to review."
       mood="business"
     >
-      <TrackPageEvent name={ANALYTICS_EVENTS.artist_application_start} />
+      <TrackPageEvent
+        name={ANALYTICS_EVENTS.vendor_application_view}
+        payload={{ channel: "artist" }}
+      />
       <VendorApplicationIntro />
-      <div className="mt-8 min-w-0 overflow-x-hidden">
-        <VendorApplicationForm applicationType="Artist Alley" />
+      <div className="mt-8 min-w-0">
+        <VendorApplicationForm
+          initialSpace={initial?.id}
+          founding={foundingActive()}
+          applicationType="Artist Alley"
+        />
       </div>
     </InnerPage>
   );
