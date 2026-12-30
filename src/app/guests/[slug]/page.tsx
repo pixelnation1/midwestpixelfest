@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { days } from "@/lib/program";
 import { ShareLink } from "@/components/promotion/ShareLink";
 import "../guests.css";
 import { GuestActions } from "@/components/guests/GuestActions";
@@ -72,6 +74,22 @@ export default async function GuestProfilePage({ params }: Props) {
         Check confirmed session times before choosing your pass. Admission alone
         does not guarantee an autograph or photo.
       </p>
+      <div className="mt-4 flex flex-wrap gap-4">
+        {days.map(
+          (day, i) =>
+            experience?.sessions.some((x) => x.session_date === day) && (
+              <Link
+                className="inline-flex min-h-11 items-center font-semibold text-cyan underline"
+                key={day}
+                href={
+                  "/tickets?utm_campaign=guest#" + (i ? "sunday" : "saturday")
+                }
+              >
+                View {i ? "Sunday" : "Saturday"} admission →
+              </Link>
+            ),
+        )}
+      </div>
       <GuestActions />
       <ShareLink
         title={guest.name + " at Midwest Pixel Fest"}

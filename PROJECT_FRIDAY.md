@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1N, interactive floor map and convention-day tools, 2026-12-29.
-- **Completed** — Searchable activities and services, shared schedule picks, Central-time next start, venue directions and downloadable text plan. Approved map mode supports location links, floor plan download and visibility checks. Publication guidance in docs/forms-and-email.md.
-- **Checks** — Build, lint and 118 tests passed. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px for filtering, saves, reload and download. Isolated sample maps at 390 and 1440 px verified zoom, search, visibility, copied pin links and reset. No test data published.
-- **Deployment** — Vercel df8ded8 and be91330 READY. Production Chromium checks passed at all six widths, including search, planner saves, downloads, removal and reload. Verified 17 guide links, 51 sitemap pages and 13 social previews. No runtime errors logged on either deployment during verification. Local blocked-storage download and navigation passed at 320 and 1440 px.
-- **Decisions** — Retain Phase 1M email intake, Ticketleap and separate private operations. No database. Picks stay in the visitor's browser. Downloads are snapshots.
-- **Open items** — No approved booth plan or exact assignments available. The guide remains usable until approved maps are added. Daily hours and timed sessions require organizer confirmation.
-- **Next** — Publish approved maps and booth pins when available. Repeat pin and link tests on the final artwork.
+- **Current phase** — Phase 1O, ticket sales and conversion improvements, 2026-12-30.
+- **Completed** — Group comparisons with service fees, family totals, estimate sharing and campaign labels. Sticky header checkout shortcut, homepage family link, news and guest admission links, dated session links and expanded ticket FAQ.
+- **Checks** — Build, lint and 121 tests passed. Ticketleap displayed all four pass options and separate 3% fee in Chromium mobile and desktop layouts. No purchase attempted.
+- **Deployment** — Production verification pending.
+- **Decisions** — No database. Session campaign labels are allowlisted. Ticketleap controls inventory, fees and actual orders. See docs/ticketleap-2027.md. Picks are estimates and do not transfer into checkout.
+- **Open items** — Ticketleap Event Info did not display the description or Webb Hall location during the check. Review in the organizer account. Publish approved floor plan and confirmed guest times when available.
+- **Next** — Verify production.
 
 ## Repository activity
 

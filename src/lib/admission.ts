@@ -65,3 +65,25 @@ export function readPlan(hash: string): Counts | null {
     ? { weekend, saturday, sunday, kids }
     : null;
 }
+
+export function groupOptions(paid: number, kids: number) {
+  if (
+    !Number.isInteger(paid) ||
+    paid < 1 ||
+    paid > passLimit ||
+    !Number.isInteger(kids) ||
+    kids < 0 ||
+    kids > passLimit
+  )
+    return [];
+  return (["weekend", "saturday", "sunday"] as const).map((id) => {
+    const counts = { ...emptyCounts, [id]: paid, kids };
+    const cost = subtotal(counts);
+    return {
+      id,
+      counts,
+      ...cost,
+      savings: id === "weekend" ? paid * (bothDays - weekendCost) : 0,
+    };
+  });
+}

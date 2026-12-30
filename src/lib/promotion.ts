@@ -54,6 +54,7 @@ export const stages = [
   "ticket_link",
   "ticket_page",
   "pass_selected",
+  "group_plan",
   "plan_opened",
   "plan_review",
   "weekend_swap",
@@ -72,7 +73,15 @@ export const checkoutTypes = [
   "kids",
 ] as const;
 export type CheckoutType = (typeof checkoutTypes)[number];
-export function readSignal(headers: Headers) {
+export function readSignal(
+  headers: Headers,
+): {
+  stage: Stage;
+  page: string;
+  source: (typeof sources)[number];
+  selection?: CheckoutType;
+  campaign?: (typeof campaigns)[number];
+} | null {
   const stage = stages.find((s) => s === headers.get("x-mpf-stage"));
   const page = headers.get("x-mpf-page") ?? "";
   const source = headers.get("x-mpf-source");
@@ -83,12 +92,31 @@ export function readSignal(headers: Headers) {
     channel(source) !== source
   )
     return null;
+  const raw = headers.get("x-mpf-campaign");
+  const tag = campaign(raw);
+  if (raw !== null && (!tag || raw !== tag)) return null;
+  const context = tag ? { campaign: tag } : {};
   const kind = headers.get("x-mpf-selection");
   if (kind !== null) {
     const selection = checkoutTypes.find((t) => t === kind);
     if (!selection || stage !== "ticketleap_click" || page !== "tickets")
       return null;
-    return { stage, page, source, selection };
+    return { stage, page, source, selection, ...context };
   }
-  return { stage, page, source };
+  return { stage, page, source, ...context };
+}
+
+export const campaigns = [
+  "group",
+  "invite",
+  "family",
+  "guest",
+  "news",
+  "weekend",
+  "launch",
+  "vendor",
+  "sponsor",
+] as const;
+export function campaign(value: string | null) {
+  return campaigns.find((c) => c === value?.toLowerCase());
 }

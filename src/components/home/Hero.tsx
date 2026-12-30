@@ -38,6 +38,12 @@ export function Hero() {
               </Link>
             </div>
             <Link
+              href="/tickets?utm_campaign=family#compare"
+              className="mr-5 mt-2 inline-flex min-h-11 items-center font-semibold text-cyan hover:underline"
+            >
+              Kids 12 &amp; under free with a paid adult · Plan your visit →
+            </Link>
+            <Link
               href="#alerts"
               className="mt-2 inline-flex min-h-11 items-center font-semibold text-cyan hover:underline"
             >

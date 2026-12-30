@@ -1,4 +1,5 @@
 "use client";
+import { GroupCompare } from "./GroupCompare";
 import { signal } from "@/components/promotion/FestivalSignals";
 import { ShareLink } from "@/components/promotion/ShareLink";
 import { useState, useRef, useEffect } from "react";
@@ -8,8 +9,6 @@ import { ticketProducts, event } from "@/lib/site";
 import {
   emptyCounts,
   comparePasses,
-  bothDays,
-  weekendCost,
   passLimit,
   readPlan,
   planPath,
@@ -86,8 +85,11 @@ export function PassPlanner() {
       <div className="pass-choices">
         <h2>Choose your passes</h2>
         <p>
-          Use + to plan for your group. You’ll select tickets again on
-          Ticketleap.
+          Compare a group below or{" "}
+          <a className="text-cyan underline" href="#weekend">
+            choose individual passes
+          </a>
+          . You’ll select tickets again on Ticketleap.
         </p>
         {shared && (
           <p className="pass-alert" role="status">
@@ -113,14 +115,13 @@ export function PassPlanner() {
             ↓
           </a>
         </div>
-        <section className="pass-value" aria-label="Weekend comparison">
-          <strong>Coming both days?</strong>
-          <p>
-            Weekend {money(weekendCost)} vs. {money(bothDays)} for two day
-            passes. Save {money(bothDays - weekendCost)} per person including
-            service fees, before the online fee.
-          </p>
-        </section>
+        <GroupCompare
+          apply={(next) => {
+            update(next);
+            signal("group_plan");
+            document.getElementById("checkout")?.focus();
+          }}
+        />
         {ticketProducts.map(({ id, name, priceLabel, description, price }) => {
           const title = name.replace(" General Admission", "");
           return (
@@ -267,7 +268,11 @@ export function PassPlanner() {
             key={summary}
             title="Midwest Pixel Fest 2027"
             label={summary ? "Share this plan" : "Share tickets"}
-            path={summary ? planPath(counts) : "/tickets"}
+            path={
+              summary
+                ? planPath(counts).replace("#", "?utm_campaign=group#")
+                : "/tickets?utm_campaign=invite"
+            }
             text={"October 16–17 in Emporia, KS. " + summary}
           />
           {!!summary && (

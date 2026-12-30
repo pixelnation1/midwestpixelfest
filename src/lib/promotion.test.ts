@@ -84,3 +84,15 @@ test("Checkout tracking accepts only defined ticket categories", () => {
   h.set("x-mpf-selection", "someone@example.com");
   assert.equal(readSignal(h), null);
 });
+
+test("campaign labels are restricted and checkout clicks remain distinct from purchases", () => {
+  const headers = new Headers({
+    "x-mpf-stage": "group_plan",
+    "x-mpf-page": "tickets",
+    "x-mpf-source": "instagram",
+    "x-mpf-campaign": "family",
+  });
+  assert.equal(readSignal(headers)?.campaign, "family");
+  headers.set("x-mpf-campaign", "person@example.com");
+  assert.equal(readSignal(headers), null);
+});

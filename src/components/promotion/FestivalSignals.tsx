@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import {
   channel,
+  campaign,
   section,
   type CheckoutType,
   type Stage,
@@ -18,7 +19,20 @@ export function referral() {
     return channel(current);
   }
 }
+function currentCampaign() {
+  const params = new URLSearchParams(location.search);
+  const tag = campaign(params.get("utm_campaign"));
+  try {
+    if (tag) sessionStorage.setItem("mpf-campaign", tag);
+    else if (params.has("utm_source") || params.has("utm_campaign"))
+      sessionStorage.removeItem("mpf-campaign");
+    return campaign(sessionStorage.getItem("mpf-campaign"));
+  } catch {
+    return tag;
+  }
+}
 export function signal(stage: Stage, selection?: CheckoutType) {
+  const tag = currentCampaign();
   void fetch("/festival-activity", {
     method: "POST",
     keepalive: true,
@@ -26,6 +40,7 @@ export function signal(stage: Stage, selection?: CheckoutType) {
     referrerPolicy: "no-referrer",
     headers: {
       "x-mpf-stage": stage,
+      ...(tag ? { "x-mpf-campaign": tag } : {}),
       ...(selection ? { "x-mpf-selection": selection } : {}),
       "x-mpf-page": section(location.pathname),
       "x-mpf-source": referral(),
@@ -36,6 +51,7 @@ export function FestivalSignals() {
   const path = usePathname();
   useEffect(() => {
     referral();
+    currentCampaign();
     if (path === "/tickets") signal("ticket_page");
     function click(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;

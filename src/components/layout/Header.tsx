@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { SiteLogo } from "@/components/brand/SiteLogo";
 import { TicketCta } from "@/components/cta/TicketCta";
 import { Container } from "@/components/ui/Container";
+import { getTicketAction } from "@/lib/tickets";
 import { site } from "@/lib/site";
 
 const groups = [
@@ -129,7 +130,16 @@ export function Header() {
           <SiteLogo priority />
         </Link>
         <div className="ml-auto flex items-center gap-4 lg:order-last lg:ml-0">
-          <TicketCta source="header" onClick={close} className="fest-ticket" />
+          <TicketCta
+            action={
+              path === "/tickets"
+                ? { ...getTicketAction(), href: "#checkout" }
+                : undefined
+            }
+            source="header"
+            onClick={close}
+            className="fest-ticket"
+          />
           <button
             ref={toggle}
             type="button"

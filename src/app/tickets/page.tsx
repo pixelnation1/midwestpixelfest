@@ -50,6 +50,32 @@ export default function TicketsPage() {
         <section className="pass-faq">
           <h2>Before you buy</h2>
           <details open>
+            <summary>How do I buy the passes I picked?</summary>
+            <p>
+              Review your estimate, then choose “Buy on Ticketleap.” Select the
+              same ticket types and quantities there. Saving or sharing an
+              estimate doesn’t reserve admission. Ticketleap shows availability
+              and the final total before payment.
+            </p>
+          </details>
+          <details>
+            <summary>Which pass should I buy to meet a guest?</summary>
+            <p>
+              Check the <Link href="/guests">guest lineup</Link> and{" "}
+              <Link href="/schedule">published times</Link> before choosing a
+              day. A weekend pass covers both days. Signing and photo sessions
+              may have separate fees or limits.
+            </p>
+          </details>
+          <details>
+            <summary>What if my group attends on different days?</summary>
+            <p>
+              Use the individual pass controls to mix weekend and single-day
+              tickets. Only switch two day passes to a weekend pass when the
+              same person is coming both days.
+            </p>
+          </details>
+          <details>
             <summary>What does admission cover?</summary>
             <p>
               General admission gets you into Webb Hall on the day or days you

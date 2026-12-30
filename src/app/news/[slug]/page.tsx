@@ -105,6 +105,22 @@ export default async function NewsArticlePage({
           </section>
         ))}
       </div>
+      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Button
+          href={
+            "/tickets?utm_campaign=" +
+            (/guest/i.test(article.category + " " + article.title)
+              ? "guest"
+              : "news") +
+            "#compare"
+          }
+        >
+          Compare ticket prices
+        </Button>
+        <Button href="/guests" variant="secondary">
+          Check guest appearances
+        </Button>
+      </div>
       <div className="mt-12">
         <Button href="/news" variant="secondary">
           Back to News

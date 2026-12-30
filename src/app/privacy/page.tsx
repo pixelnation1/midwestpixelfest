@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         <p>
           We count visits to the ticket page, pass selections, clicks to
           Ticketleap, link shares and newsletter activity. A broad referral
-          label such as email or Facebook can stay in your browser tab for the
+          label such as email or Facebook and a campaign label such as guest or family can stay in your browser tab for the
           session. These event counts exclude your form answers. Ticketleap
           handles checkout.
         </p>

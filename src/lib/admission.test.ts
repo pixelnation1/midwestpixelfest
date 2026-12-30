@@ -62,3 +62,25 @@ test("Shared plans round trip counts and ignore malformed fragments", () => {
   ])
     assert.equal(readPlan(hash), null);
 });
+
+import { groupOptions } from "./admission";
+test("family comparison counts free kids and calculates the full group saving", () => {
+  const choices = groupOptions(2, 3);
+  assert.deepEqual(
+    choices.map((p) => p.total),
+    [6320, 4280, 3260],
+  );
+  assert.equal(choices[0].savings, 1220);
+  assert.deepEqual(choices[1].counts, { ...emptyCounts, saturday: 2, kids: 3 });
+  assert.equal(groupOptions(10, 10)[0].total, 31600);
+});
+test("comparison requires valid per-type quantities", () => {
+  for (const [p, k] of [
+    [0, 1],
+    [1, 11],
+    [11, 1],
+    [1, -1],
+    [1.5, 0],
+  ])
+    assert.deepEqual(groupOptions(p, k), []);
+});

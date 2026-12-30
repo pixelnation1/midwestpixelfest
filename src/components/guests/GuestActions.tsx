@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { getTicketAction } from "@/lib/tickets";
 import { TicketCta } from "@/components/cta/TicketCta";
 import type { GuestAction } from "@/lib/guest-path";
 export function guestSignal(stage: GuestAction) {
@@ -23,6 +24,10 @@ export function GuestActions({ onLineup = false }: { onLineup?: boolean }) {
       </Link>
       <TicketCta
         className="guest-ticket"
+        action={{
+          ...getTicketAction(),
+          href: "/tickets?utm_campaign=guest#compare",
+        }}
         source="guests"
         onClick={() => guestSignal("tickets")}
       />
