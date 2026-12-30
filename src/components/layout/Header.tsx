@@ -14,6 +14,7 @@ const groups = [
     [
       ["Explore the fest", "/#explore"],
       ["Gaming", "/gaming"],
+      ["Free play", "/gaming#free-play"],
       ["Trading cards", "/gaming#tcg"],
       ["Tabletop", "/gaming#tabletop"],
       ["Tournaments", "/tournaments"],

@@ -9,6 +9,9 @@ export type TicketClickSource =
   | "homepage"
   | "tickets_page"
   | "gaming"
+  | "schedule"
+  | "tournaments"
+  | "panels"
   | "guests"
   | "cosplay";
 

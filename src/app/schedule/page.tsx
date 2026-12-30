@@ -1,105 +1,89 @@
-import type { Metadata } from "next";
 import { EmailSignup } from "@/components/home/EmailSignup";
-import { InnerPage } from "@/components/pages/InnerPage";
-import { Badge } from "@/components/ui/Badge";
-import { ContentSection } from "@/components/ui/ContentSection";
-import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { ProgramPage } from "@/components/program/ProgramPage";
+import { Planner } from "@/components/program/Planner";
 import { createPageMetadata } from "@/lib/seo";
-import { event, site } from "@/lib/site";
-
-export const metadata: Metadata = createPageMetadata({
-  title: "Schedule | Midwest Pixel Fest 2027",
+import {
+  listPublicGuestExperiences,
+  guestSessionLabel,
+} from "@/lib/persistence/guest-experiences";
+import { listPublicTournaments } from "@/lib/persistence/tournaments";
+import { formatTournamentTime } from "@/lib/tournaments/model";
+import { event } from "@/lib/site";
+import { days, type Listing } from "@/lib/program";
+import Link from "next/link";
+export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Schedule & Weekend Planner | Midwest Pixel Fest 2027",
   description:
-    "Midwest Pixel Fest 2027 schedule for October 16–17 in Emporia, Kansas. Gaming, tournaments, cosplay, panels, guests, and vendor hall details will be posted as they are confirmed.",
+    "Build your Midwest Pixel Fest weekend in Emporia, Kansas. Save activities and browse scheduled tournaments and guest appearances for October 16–17.",
   path: "/schedule",
 });
-
-const categories = [
-  {
-    title: "Gaming",
-    note: "Video games, retro play, tabletop, trading cards, and free play.",
-  },
-  {
-    title: "Tournaments",
-    note: "Organized play and brackets as partners and formats lock in.",
-  },
-  {
-    title: "Cosplay",
-    note: "Contest, meetups, and photo-friendly space — times later.",
-  },
-  {
-    title: "Panels",
-    note: "Stages and conversations once the programming grid is built.",
-  },
-  {
-    title: "Guests",
-    note: "Appearance hours post with confirmed names. None are announced yet.",
-  },
-  {
-    title: "Community activities",
-    note: "Meetups and floor programming for the people who show up to play.",
-  },
-  {
-    title: "Vendor hall",
-    note: "Hours for shops, artists, and the tables worth walking twice.",
-  },
-];
-
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  const [guests, games] = await Promise.all([
+    listPublicGuestExperiences(),
+    listPublicTournaments(),
+  ]);
+  const events: Listing[] = [
+    ...games
+      .filter((t) => t.status !== "cancelled")
+      .map((t) => ({
+        id: "game-" + t.id,
+        title: t.title,
+        group: ["trading_cards", "tabletop"].includes(t.category)
+          ? "Cards & tabletop"
+          : "Gaming",
+        href: "/tournaments/" + t.slug,
+        date: t.event_date,
+        start: t.start_time,
+        time: formatTournamentTime(t.start_time),
+        note: [t.game_title, t.location_notes].filter(Boolean).join(" · "),
+      })),
+    ...guests.flatMap((g) =>
+      g.sessions.map((s) => ({
+        id: "session-" + s.id,
+        title: g.display_name + " · " + guestSessionLabel(s.session_type),
+        group: "Guests",
+        href: "/guests/" + g.slug,
+        date: s.session_date,
+        start: s.start_time,
+        time:
+          formatTournamentTime(s.start_time) +
+          " – " +
+          formatTournamentTime(s.end_time),
+        note: s.location_label || "Location pending",
+      })),
+    ),
+  ].filter((e) => days.includes(e.date));
   return (
-    <InnerPage
-      path="/schedule"
-      breadcrumbLabel="Schedule"
-      eyebrow="Programming"
-      title="Schedule"
-      intro={`${site.dateLongLabel} in ${site.location}. The official hour-by-hour grid will publish as programming is confirmed. Detailed times below are not announced yet.`}
+    <ProgramPage
+      section="schedule"
+      title="Plan your"
+      accent="weekend"
+      photo="hero/retro-arcade-cabinets"
+      intro="Save the activities you want to try. Check Saturday and Sunday for published times as the schedule takes shape."
+      action={["#planner", "Explore activities"]}
       after={
         <EmailSignup
-          eyebrow="Programming"
+          eyebrow="Festival updates"
           title="Get schedule announcements"
-          description="Hour-by-hour grids, tournament signups, and guest appearance times will hit this list when they are real."
+          description="Join the festival email list for programming, guest and tournament news."
         />
       }
     >
-      <div className="mb-8 flex flex-wrap gap-3">
-        <Badge tone="gold">Times to be announced</Badge>
-        <Badge tone="cyan">{site.venueLabel}</Badge>
-      </div>
-
-      <ContentSection title="Planned public hours">
+      <div className="plan-hours">
+        <strong>Planned hours</strong>
         <p>
-          We plan to open on {event.doorsLabel}, October 16, and close on {event.closeLabel}, October 17 (Central time). Check back for final daily hours.
+          Doors open {event.doorsLabel}. The festival wraps up{" "}
+          {event.closeLabel}. All times Central. Final daily hours are pending.
         </p>
-      </ContentSection>
-
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {categories.map((item) => (
-          <li key={item.title} className="border border-line bg-panel p-6">
-            <h2 className="font-display text-2xl uppercase tracking-wide">
-              {item.title}
-            </h2>
-            <p className="mt-3 font-pixel text-[11px] uppercase tracking-[0.18em] text-gold">
-              Programming announcements coming later
-            </p>
-            <p className="mt-3 text-muted">{item.note}</p>
-          </li>
-        ))}
-      </ul>
-
-      <RelatedLinks
-        links={[
-          { href: "/gaming", label: "Gaming" },
-          { href: "/tournaments", label: "Tournaments & Signup" },
-          { href: "/cosplay", label: "Cosplay" },
-          { href: "/cosplay/contest", label: "Cosplay Contest" },
-          { href: "/guests", label: "Guests" },
-          { href: "/guests/autographs", label: "Autographs & Photo Ops" },
-          { href: "/panels/submit", label: "Submit a Panel" },
-          { href: "/tickets", label: "Tickets" },
-          { href: "/travel", label: "Travel" },
-          { href: "/floor-map", label: "Convention Floor Map" },
-        ]}
-      />
-    </InnerPage>
+        <Link href="#updates">Get updates ↓</Link>
+      </div>
+      <Planner events={events} />
+      <div className="program-links">
+        <Link href="/floor-map">Floor map →</Link>
+        <Link href="/travel">Travel & parking →</Link>
+        <Link href="/panels/submit">Propose a session →</Link>
+      </div>
+    </ProgramPage>
   );
 }

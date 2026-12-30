@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1F, guest and talent acquisition, 2026-12-29.
-- **Completed** — Guest landing page, festival email signup, featured lineup, profile and autograph layouts, ticket links and guest or agency inquiries with category and availability.
-- **Checks** — Production build, lint and 94 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px. Local mock newsletter, fictional published profile, schedule, prices, validation and agency, author and voice submissions at 390 and 1440 px.
-- **Deployment** — Vercel 8c11c0e and 1621c91 READY. Six live widths, all six inquiry entry paths and 52 public pages passed. Unpublished test slug returned 404. Live test events intercepted.
-- **Decisions** — mpf_guest_funnel logs update and ticket clicks, first edits and successful inquiry handling. These are events, not sales. Keep publication checks and existing newsletter consent.
-- **Open items** — No live submission, email, guest announcement or agreement. Phase 1C Ticketleap listing and policy remain external.
-- **Next** — Phase 1F live. Wait for authorization before continuing.
+- **Current phase** — Phase 1G, convention experiences and entertainment, 2026-12-29.
+- **Completed** — Weekend planner on /schedule, day and interest filters, saved picks, public tournament and guest times, gaming and trading card guide, free play navigation, cosplay, tournament and workshop pages with admission links.
+- **Checks** — Production build, lint and 98 tests passed. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Mock published guest and tournament listings, cancelled tournament exclusion, saved picks after reload, interest filters, gaming anchors, contest form, workshop selection and ticket page checked.
+- **Deployment** — Production verification pending.
+- **Decisions** — Browser-local picks only. No seats reserved. Planned interests are separate from timed listings. Existing public data and admission rules retained.
+- **Open items** — Final hours, games, panel, workshop and contest times require organizer confirmation. No live application submission or checkout tested. Ticketleap listing and policy remain external.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 
