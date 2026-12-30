@@ -6,11 +6,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 - **Current phase** — Phase 1H, attendee experience and travel, 2026-12-29.
 - **Completed** — Seven visitor pages, six city routes, campus and parking resources, three hotel contacts and routes, first-visit packing list, family and accommodation links, local saved stops, searchable pre-publication directory and map selection, zoom and reset improvements.
-- **Checks** — Build, lint and 102 tests passed before a final arrow glyph replacement. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Desktop stop persistence passed isolated retest after timeout. Simulated published map tested at 390 and 1440. ESU resources and hotel contacts checked. Direct hotel sites blocked scripted requests but opened via search. Local visitor listings available.
-- **Deployment** — Production verification pending.
+- **Checks** — Build, lint and 102 tests passed after the final arrow glyph replacement. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Desktop stop persistence passed isolated retest after timeout. Simulated published map tested at 390 and 1440. ESU resources and hotel contacts checked. Direct hotel sites blocked scripted requests but opened via search. Local visitor listings available.
+- **Deployment** — Vercel ed2c424 and 408dfd7 READY. All seven guides passed live Chromium checks at all six widths including reloads. 52 public pages loaded. All 32 section targets resolved on post-deployment recheck.
 - **Decisions** — Save packing and stop selections only in the browser. Keep venue guide separate from organizer-approved map. No event-specific parking, hotel partnership or rate assumed.
 - **Open items** — Organizer approval needed for booth layout, check-in, accessible routes and event parking. No booking, call, external navigation session or accommodation request made.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1H live. Wait for authorization before continuing.
 
 ## Repository activity
 
