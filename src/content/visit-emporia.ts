@@ -81,7 +81,7 @@ export const visitPlaces: VisitPlace[] = [
     short: "Admire a beautifully restored 1929 theatre and check its calendar for any live performances during your visit.",
     category: ["arts"],
     label: "Historic theatre",
-    link: "https://visitemporia.com/downtown/",
+    link: "https://visitemporia.com/place/granada-theatre/",
   },
   {
     slug: "arts-center",
@@ -126,7 +126,7 @@ export const visitPlaces: VisitPlace[] = [
     short: "Start your morning downtown with locally roasted coffee, drinks and a light bite.",
     category: ["dining"],
     label: "Coffee & breakfast",
-    link: "https://visitemporia.com/downtown/",
+    link: "https://visitemporia.com/place/gravel-city-roasters/",
   },
   {
     slug: "commercial-diner",
@@ -135,7 +135,7 @@ export const visitPlaces: VisitPlace[] = [
     short: "Fuel up with classic diner-style breakfast before heading out to explore.",
     category: ["dining", "family"],
     label: "Breakfast diner",
-    link: "https://visitemporia.com/downtown/",
+    link: "https://visitemporia.com/place/commercial-street-diner/",
   },
   {
     slug: "sodens-grove",
@@ -162,7 +162,7 @@ export const visitPlaces: VisitPlace[] = [
     short: "Keep the friendly competition going with bowling and arcade-style entertainment.",
     category: ["gaming", "family"],
     label: "Bowling",
-    link: "https://visitemporia.com/team-pass-schools/",
+    link: "https://visitemporia.com/place/flint-hills-lanes/",
   },
   {
     slug: "do-bs",
@@ -171,11 +171,11 @@ export const visitPlaces: VisitPlace[] = [
     short: "Order a burger, cheesesteak or po' boy at this local counter-service favorite.",
     category: ["dining", "family"],
     label: "Burgers & sandwiches",
-    link: "https://visitemporia.com/dining/",
+    link: "https://visitemporia.com/place/do-bs-phillys-poboys/",
   },
 ];
 
 export function visitMapUrl(place: VisitPlace): string {
-  return "https://www.google.com/maps/search/?api=1&query=" +
+  return "https://www.google.com/maps/dir/?api=1&destination=" +
     encodeURIComponent(place.name + ", " + place.address);
 }

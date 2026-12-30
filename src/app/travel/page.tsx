@@ -1,147 +1,115 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Container } from "@/components/ui/Container";
+import { TripHeader } from "@/components/visit/TripHeader";
+import { RoutePicker } from "@/components/visit/RoutePicker";
 import { EmailSignup } from "@/components/home/EmailSignup";
-import { EventInfoPanel } from "@/components/retro/EventInfoPanel";
-import { ContentSection } from "@/components/ui/ContentSection";
-import { CtaStrip } from "@/components/ui/CtaStrip";
-import { InfoCard } from "@/components/ui/InfoCard";
-import { InnerPage } from "@/components/pages/InnerPage";
-import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { createPageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
-
-export const metadata: Metadata = createPageMetadata({
-  title: "Travel to Midwest Pixel Fest | Emporia, Kansas",
+import { address, campus, parking, union } from "@/lib/trip";
+export const metadata = createPageMetadata({
+  title: "Travel & Parking | Midwest Pixel Fest 2027",
   description:
-    "Plan your trip to Midwest Pixel Fest 2027, October 16–17, at our venue: Webb Hall, ESU Memorial Union, 1331 Market St., Emporia, KS.",
+    "Get directions to Webb Hall, ESU Memorial Union in Emporia, Kansas. Plan parking, lodging, access, dining and your first visit for October 16–17.",
   path: "/travel",
 });
-
-const fromCities = [
-  {
-    name: "Kansas City",
-    note: "A common I-35 approach from the northeast. Most attendees from the metro will drive.",
-  },
-  {
-    name: "Wichita",
-    note: "A common I-35 approach from the southwest. Details about ESU Memorial Union parking and hotels will be posted here.",
-  },
-  {
-    name: "Topeka",
-    note: "A regional trip to Emporia along the I-35 corridor. Webb Hall at ESU is our venue.",
-  },
-  {
-    name: "Lawrence",
-    note: "A regional drive for campus and collector crowds. We will not publish unofficial mile counts here.",
-  },
-  {
-    name: "Manhattan",
-    note: "Another regional community we expect on the road. Hotel blocks, if any, will be listed once they exist.",
-  },
-  {
-    name: "Surrounding Midwest",
-    note: "Emporia is a regional meeting point, not only a hometown show. Overnight and parking details will be posted here.",
-  },
-];
-
 export default function TravelPage() {
   return (
-    <InnerPage
-      path="/travel"
-      breadcrumbLabel="Travel"
-      eyebrow="Getting here"
-      title="Travel to Midwest Pixel Fest"
-      intro={`${site.dateLongLabel} in ${site.location}. Our venue is Webb Hall at Emporia State University. Confirmed.`}
-      after={<EmailSignup />}
-    >
-      <EventInfoPanel className="mb-10" compact />
-
-      <ContentSection title="Our venue: Webb Hall at ESU">
-        <p>
-          Webb Hall is located inside the Emporia State University Memorial Union,
-          1331 Market St., Emporia, KS 66801.
-        </p>
-        <p>
-          <a className="inline-flex min-h-11 items-center text-cyan underline underline-offset-4" href="https://www.google.com/maps/dir/?api=1&destination=1331+Market+St%2C+Emporia%2C+KS+66801">Get directions to Memorial Union →</a>
-        </p>
-        <p>
-          The venue offers meeting and event facilities with food service and
-          audiovisual capabilities. Room layouts, amenities, and attendee entry
-          instructions will be published as they are finalized.
-        </p>
-      </ContentSection>
-
-      <ContentSection id="getting-to-emporia" title="Getting to Emporia">
-        <p>
-          Most people will arrive by car. We are not listing unverified mileage
-          or drive times. Use the notes below as a planning sketch, and check
-          back for final arrival and parking instructions.
-        </p>
-      </ContentSection>
-
-      <ul className="grid gap-4 md:grid-cols-2">
-        {fromCities.map((city) => (
-          <li key={city.name}>
-            <InfoCard title={city.name}>
-              <p>{city.note}</p>
-            </InfoCard>
-          </li>
-        ))}
-      </ul>
-
-      <ContentSection id="hotels" title="Hotels">
-        <p>
-          Official hotel partners and room blocks have not been confirmed.
-          Visit our hotels page for local lodging options and future event-rate announcements.
-        </p>
-      </ContentSection>
-
-      <Link href="/hotels" className="inline-flex min-h-11 items-center text-cyan underline underline-offset-4">Explore hotels & lodging →</Link>
-
-      <ContentSection id="parking" title="Parking">
-        <p>
-          Event parking
-          lots, accessibility routes, and any shuttle details will be published
-          once the arrival plan is approved.
-        </p>
-      </ContentSection>
-
-      <ContentSection id="things-to-do" title="Food & things to do">
-        <p>
-          Make a full weekend of Midwest Pixel Fest. Our Visit Emporia guide brings together
-          local places to eat, museums, family-friendly attractions, gaming, shopping and outdoor adventures.
-          Each listing links to visitor information and directions. Business hours and offerings may change
-          before October 2027.
-        </p>
-        <p className="mt-4">
-          <Link href="/visit-emporia" className="inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
-            Discover things to do in Emporia →
-          </Link>
-        </p>
-      </ContentSection>
-
-      <CtaStrip
-        title="More from the fest"
-        actions={[
-          { href: "/tickets", label: "Tickets" },
-          { href: "/faq", label: "FAQ", variant: "secondary" },
-          { href: "/schedule", label: "Schedule", variant: "secondary" },
-        ]}
+    <>
+      <TripHeader page="travel" />
+      <Container className="trip-body">
+        <section id="getting-to-emporia" className="trip-arrive">
+          <div>
+            <p className="trip-label">Your destination</p>
+            <h2>Memorial Union</h2>
+            <p>{address}</p>
+            <p>
+              Look for Webb Hall on level two. ESU’s guide marks the hall as 2
+              and Webb Lobby as 19. Festival check-in doors will be posted here
+              once confirmed.
+            </p>
+            <a href={union}>ESU second-floor guide →</a>
+          </div>
+          <RoutePicker />
+        </section>
+        <section id="parking" className="trip-arrive">
+          <div>
+            <p className="trip-label">Before you park</p>
+            <h2>Campus parking</h2>
+            <p>
+              ESU offers free visitor parking in open spaces, shown in gray on
+              its parking map. Check posted signs for reserved, timed, loading
+              and 24-hour restrictions. Accessible spaces require the
+              appropriate permit.
+            </p>
+            <p>
+              Festival parking lots, drop-off points and accessible entry routes
+              are pending. No shuttle has been announced.
+            </p>
+          </div>
+          <div className="trip-tools">
+            <a href={campus}>Campus & parking maps →</a>
+            <a href={parking}>ESU visitor parking rules →</a>
+            <a href="tel:+16203416043">ESU parking · 620-341-6043</a>
+            <Link href="/attendee-services#request">Ask about access →</Link>
+          </div>
+        </section>
+        <p className="trip-label">Make a weekend of it</p>
+        <h2>Plan your stops</h2>
+        <div className="trip-grid">
+          {[
+            [
+              "hotels",
+              "Where to stay",
+              "Compare three Emporia hotels and call the front desk.",
+              "/hotels",
+            ],
+            [
+              "things-to-do",
+              "Food & attractions",
+              "Save coffee shops, restaurants and family outings.",
+              "/visit-emporia#explore",
+            ],
+            [
+              "first-visit",
+              "First convention",
+              "Get your tickets ready and work through a packing list.",
+              "/first-timers-guide",
+            ],
+            [
+              "family",
+              "Bringing kids",
+              "Check child tickets, breaks and family facilities.",
+              "/attendee-services#families",
+            ],
+            [
+              "map",
+              "Show floor",
+              "Find the building guide and check for published booths.",
+              "/floor-map",
+            ],
+            [
+              "weekend",
+              "Weekend planner",
+              "Save the games, panels and activities you want to try.",
+              "/schedule",
+            ],
+          ].map(([id, title, note, href]) => (
+            <Link id={id} key={id} href={href}>
+              <h3>
+                {title} <span>→</span>
+              </h3>
+              <p>{note}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="trip-actions">
+          <Link href="/tickets">Compare tickets</Link>
+          <Link href="/info">Attendee guide</Link>
+        </div>
+      </Container>
+      <EmailSignup
+        title="Get festival updates"
+        description="Join the festival list for weekend announcements and visitor information."
       />
-
-      <RelatedLinks
-        links={[
-          { href: "/attendee-services", label: "Accessibility & Attendee Services" },
-          { href: "/visit-emporia", label: "Visit Emporia" },
-          { href: "/first-timers-guide", label: "First-Timer's Guide" },
-          { href: "/floor-map", label: "Convention Floor Map" },
-          { href: "/tickets", label: "Tickets" },
-          { href: "/faq", label: "FAQ" },
-          { href: "/schedule", label: "Schedule" },
-          { href: "/news", label: "News" },
-          { href: "/about", label: "About" },
-        ]}
-      />
-    </InnerPage>
+    </>
   );
 }

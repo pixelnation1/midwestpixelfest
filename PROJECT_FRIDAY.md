@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1G, convention experiences and entertainment, 2026-12-29.
-- **Completed** — Weekend planner on /schedule, day and interest filters, saved picks, public tournament and guest times, gaming and trading card guide, free play navigation, cosplay, tournament and workshop pages with admission links.
-- **Checks** — Production build, lint and 98 tests passed. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Mock published guest and tournament listings, cancelled tournament exclusion, saved picks after reload, interest filters, gaming anchors, contest form, workshop selection and ticket page checked.
-- **Deployment** — Vercel 78f669a and 3dd9595 READY. Live Chromium planner and admission checks passed at all six widths, plus gaming, tournaments, cosplay and panel routes at 320, 390 and 1440. Free play menu and disabled storage fallback passed at 390 and 1440. 52 public pages loaded.
-- **Decisions** — Browser-local picks only. No seats reserved. Planned interests are separate from timed listings. Existing public data and admission rules retained.
-- **Open items** — Final hours, games, panel, workshop and contest times require organizer confirmation. No live application submission or checkout tested. Ticketleap listing and policy remain external.
-- **Next** — Phase 1G live. Wait for authorization before continuing.
+- **Current phase** — Phase 1H, attendee experience and travel, 2026-12-29.
+- **Completed** — Seven visitor pages, six city routes, campus and parking resources, three hotel contacts and routes, first-visit packing list, family and accommodation links, local saved stops, searchable pre-publication directory and map selection, zoom and reset improvements.
+- **Checks** — Build, lint and 102 tests passed before a final arrow glyph replacement. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Desktop stop persistence passed isolated retest after timeout. Simulated published map tested at 390 and 1440. ESU resources and hotel contacts checked. Direct hotel sites blocked scripted requests but opened via search. Local visitor listings available.
+- **Deployment** — Production verification pending.
+- **Decisions** — Save packing and stop selections only in the browser. Keep venue guide separate from organizer-approved map. No event-specific parking, hotel partnership or rate assumed.
+- **Open items** — Organizer approval needed for booth layout, check-in, accessible routes and event parking. No booking, call, external navigation session or accommodation request made.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 

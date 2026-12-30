@@ -1,4 +1,5 @@
 "use client";
+import { useTripList } from "./useTripList";
 
 import { useState } from "react";
 import {
@@ -32,24 +33,37 @@ export function VisitDirectory() {
   const [category, setCategory] = useState<Selection>("all");
   const [search, setSearch] = useState("");
 
+  const { items, toggle, temporary } = useTripList("mpf-stops-2027");
+  const [only, setOnly] = useState(false);
   const query = search.trim().toLocaleLowerCase();
-  const shown = visitPlaces.filter((place) =>
-    (category === "all" || place.category.includes(category)) &&
-    (!query || [place.name, place.short, place.label, place.address].some(
-      (value) => value.toLocaleLowerCase().includes(query),
-    )),
+  const shown = visitPlaces.filter(
+    (place) =>
+      (!only || items.includes(place.slug)) &&
+      (category === "all" || place.category.includes(category)) &&
+      (!query ||
+        [place.name, place.short, place.label, place.address].some((value) =>
+          value.toLocaleLowerCase().includes(query),
+        )),
   );
 
   return (
     <div>
       <div className="mb-7 flex flex-col gap-5 border-b border-white/15 pb-7">
-        <div role="group" aria-label="Explore Emporia by interest" className="flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label="Explore Emporia by interest"
+          className="flex flex-wrap gap-2"
+        >
           {visitCategories.map((option) => (
             <button
               key={option.id}
               type="button"
               aria-pressed={category === option.id}
-              onClick={() => setCategory(option.id)}
+              onClick={() => {
+                setCategory(option.id);
+                setOnly(false);
+                setSearch("");
+              }}
               className={
                 "min-h-11 border px-4 py-2 font-display text-sm uppercase tracking-[.09em] transition-colors " +
                 (category === option.id
@@ -60,10 +74,29 @@ export function VisitDirectory() {
               {option.label}
             </button>
           ))}
+          <button
+            className="min-h-11 border border-gold px-4 text-gold aria-pressed:bg-gold aria-pressed:text-ink"
+            type="button"
+            aria-pressed={only}
+            onClick={() => {
+              setOnly(!only);
+              setCategory("all");
+              setSearch("");
+            }}
+          >
+            My stops ({visitPlaces.filter((p) => items.includes(p.slug)).length}
+            )
+          </button>
         </div>
-
+        <p className="text-sm text-muted">
+          {temporary
+            ? "Storage unavailable. Stops last until you leave this page."
+            : "Save places in this browser with My stops. Check hours before you leave."}
+        </p>
         <label className="flex max-w-xl flex-col gap-2 text-sm text-paper">
-          <span className="font-pixel text-[11px] uppercase tracking-[.12em] text-cyan">Looking for something specific?</span>
+          <span className="font-pixel text-[11px] uppercase tracking-[.12em] text-cyan">
+            Looking for something specific?
+          </span>
           <input
             type="search"
             value={search}
@@ -74,7 +107,10 @@ export function VisitDirectory() {
         </label>
       </div>
 
-      <p className="mb-5 font-pixel text-[11px] uppercase tracking-[.1em] text-muted" role="status">
+      <p
+        className="mb-5 font-pixel text-[11px] uppercase tracking-[.1em] text-muted"
+        role="status"
+      >
         {shown.length} {shown.length === 1 ? "place" : "places"} to explore
       </p>
 
@@ -90,17 +126,30 @@ export function VisitDirectory() {
               }
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="font-pixel text-[10px] uppercase tracking-[.12em] text-gold">{place.label}</span>
-                <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-ink/60 text-xl text-cyan">{symbols[primary]}</span>
+                <span className="font-pixel text-[10px] uppercase tracking-[.12em] text-gold">
+                  {place.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-ink/60 text-xl text-cyan"
+                >
+                  {symbols[primary]}
+                </span>
               </div>
-              <h3 className="mt-5 font-display text-2xl uppercase leading-tight tracking-wide text-paper">{place.name}</h3>
+              <h3 className="mt-5 font-display text-2xl uppercase leading-tight tracking-wide text-paper">
+                {place.name}
+              </h3>
               {place.highlight ? (
                 <p className="mt-3 inline-flex self-start border border-gold/40 bg-gold/10 px-3 py-1 font-display text-sm uppercase tracking-[.08em] text-gold">
                   {place.highlight}
                 </p>
               ) : null}
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted sm:text-base">{place.short}</p>
-              <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-paper/70">{place.address}</p>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted sm:text-base">
+                {place.short}
+              </p>
+              <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-paper/70">
+                {place.address}
+              </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
                   href={place.link}
@@ -108,7 +157,8 @@ export function VisitDirectory() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center justify-center border border-cyan px-3 py-2 font-display text-xs uppercase tracking-widest text-cyan transition-colors hover:bg-cyan hover:text-ink"
                 >
-                  Visitor details <span className="sr-only">(opens in new tab)</span>
+                  Visitor details{" "}
+                  <span className="sr-only">(opens in new tab)</span>
                 </a>
                 <a
                   href={visitMapUrl(place)}
@@ -118,6 +168,15 @@ export function VisitDirectory() {
                 >
                   Directions <span className="sr-only">(opens in new tab)</span>
                 </a>
+                <button
+                  type="button"
+                  aria-pressed={items.includes(place.slug)}
+                  aria-label={"Save " + place.name}
+                  onClick={() => toggle(place.slug)}
+                  className="min-h-11 border border-gold px-3 font-semibold text-gold aria-pressed:bg-gold aria-pressed:text-ink"
+                >
+                  {items.includes(place.slug) ? "✓ Saved" : "+ Save"}
+                </button>
               </div>
             </article>
           );
@@ -126,11 +185,21 @@ export function VisitDirectory() {
 
       {shown.length === 0 ? (
         <div className="border border-line bg-panel p-8 text-center">
-          <h3 className="font-display text-xl uppercase tracking-wide text-paper">No matches yet</h3>
-          <p className="mt-2 text-muted">Try another category or clear your search.</p>
+          <h3 className="font-display text-xl uppercase tracking-wide text-paper">
+            No matches yet
+          </h3>
+          <p className="mt-2 text-muted">
+            {only
+              ? "Save a place in the directory to see it here."
+              : "Try another category or clear your search."}
+          </p>
           <button
             type="button"
-            onClick={() => { setSearch(""); setCategory("all"); }}
+            onClick={() => {
+              setSearch("");
+              setCategory("all");
+              setOnly(false);
+            }}
             className="mt-5 min-h-11 border border-cyan px-5 py-2 font-display text-sm uppercase tracking-wide text-cyan"
           >
             Show all places
@@ -139,8 +208,9 @@ export function VisitDirectory() {
       ) : null}
 
       <p className="mt-7 text-xs leading-relaxed text-muted">
-        Places are listed for visitor information, not as official Midwest Pixel Fest sponsors or partners.
-        Hours, admission, age limits and offerings can change. Check each venue before visiting in October 2027.
+        Places are listed for visitor information, not as official Midwest Pixel
+        Fest sponsors or partners. Hours, admission, age limits and offerings
+        can change. Check each venue before visiting in October 2027.
       </p>
     </div>
   );
