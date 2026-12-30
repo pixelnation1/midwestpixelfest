@@ -19,10 +19,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-29 · [df8ded8e96](https://github.com/pixelnation1/midwestpixelfest/commit/df8ded8e966958ee474149f34d3db96d9008fb2b) · <code>Phase 1N: connect the interactive floor map, weekend picks and offline day guide</code>
+- 2026-12-30 · [d7665c5731](https://github.com/pixelnation1/midwestpixelfest/commit/d7665c573181f65e701f6571ba9c5cd265963970) · <code>Phase 1O: compare group admission, connect guest announcements and measure ticket referrals</code>
 
 ### Recent changes, newest first
 
+- 2026-12-30 · [d7665c5731](https://github.com/pixelnation1/midwestpixelfest/commit/d7665c573181f65e701f6571ba9c5cd265963970) · <code>Phase 1O: compare group admission, connect guest announcements and measure ticket referrals</code>
+- 2026-12-29 · [ee79ed9098](https://github.com/pixelnation1/midwestpixelfest/commit/ee79ed90985ed3020142930679bff830d6797657) · <code>docs: record Phase 1N production checks [skip ci]</code>
 - 2026-12-29 · [df8ded8e96](https://github.com/pixelnation1/midwestpixelfest/commit/df8ded8e966958ee474149f34d3db96d9008fb2b) · <code>Phase 1N: connect the interactive floor map, weekend picks and offline day guide</code>
 - 2026-12-29 · [694a1a2685](https://github.com/pixelnation1/midwestpixelfest/commit/694a1a268562eabae6f1829899385f622444a2f9) · <code>docs: record Phase 1M live contact form inbox verification [skip ci]</code>
 - 2026-12-29 · [0dd01dfd28](https://github.com/pixelnation1/midwestpixelfest/commit/0dd01dfd284c5def0c9ffab392c5f4556950beed) · <code>docs: record Phase 1M production verification [skip ci]</code>
@@ -31,6 +33,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [973ce5c827](https://github.com/pixelnation1/midwestpixelfest/commit/973ce5c827b7dd1a3392409d91f3a3a914e55fd6) · <code>Phase 1L: add exhibitor budgets, sponsor benefit finder, prospectus and intake fallback</code>
 - 2026-12-29 · [ad572ccc0a](https://github.com/pixelnation1/midwestpixelfest/commit/ad572ccc0ab44bfeea7af155b85a4b46f6884166) · <code>docs: record Phase 1K production verification [skip ci]</code>
 - 2026-12-29 · [a667ee7bae](https://github.com/pixelnation1/midwestpixelfest/commit/a667ee7bae5e2f8c6c587a7a0f1068756309ff56) · <code>Phase 1K: compare admission costs, share group estimates and track Ticketleap handoffs</code>
-- 2026-12-29 · [d19c36351d](https://github.com/pixelnation1/midwestpixelfest/commit/d19c36351db5380032d4648696f9277f7fe036b9) · <code>docs: record Phase 1J production verification [skip ci]</code>
-- 2026-12-29 · [9a013e6ace](https://github.com/pixelnation1/midwestpixelfest/commit/9a013e6ace1267a6d86dab3fe4fd0e3aab6b6192) · <code>Phase 1J: publish festival press kit, organizer profile, sponsor recognition and calendar</code>
 <!-- friday:end -->
