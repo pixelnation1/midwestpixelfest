@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1K, ticket comparisons, family savings and shared plans, 2026-12-29.
 - **Completed** — Fee-aware comparison and optional switch for matching days, free child ticket guidance, mobile sticky subtotal and review action, shareable pass mix, clearer homepage and checkout actions, Ticketleap sales window and checkout segment reporting.
 - **Checks** — Build, lint and 113 tests passed. Chromium 320, 390, 768, 900, 1024 and 1440 px passed family subtotal, swap, share and checkout checks after analytics initialized. A pre-hydration click missed the initial link event. Native sharing simulated, limit and expiry states tested at 390 and 1440 px.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel a667ee7 and 7ee4be9 READY. Production Chromium passed all six widths, shared family plan recovery, service fee comparisons, checkout destination and tracking payloads. Test signals and outbound click intercepted. No purchase. Verified 51 sitemap pages and 13 social images.
 - **Decisions** — Ticketleap listing checked Dec 29 on desktop and mobile. Service fees included in planner subtotals, 3% online order fee calculated by Ticketleap. No live inventory claims. Shared URLs contain bounded counts in the fragment. Logging adds plan review, shared plan opened, weekend switch and a coarse selection category at outbound click.
 - **Open items** — No reservation or automatic quantity transfer. Ticketleap remains authoritative for limits, terms, pricing, sales and revenue. Recheck planner when the listing changes.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1K live. Wait for authorization before continuing.
 
 ## Repository activity
 
