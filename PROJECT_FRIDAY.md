@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1J, convention identity, media resources and recognition, 2026-12-29.
 - **Completed** — About page and public organizer profile, team responsibilities, community and sponsor recognition, press center, five individual downloads and ZIP, printable QR flyer, news announcement, calendar export and accessible countdown.
 - **Checks** — Build, lint and 109 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px including mock published sponsor. Verified individual downloads, ZIP contents, PDF text, QR decode and calendar parsing at 390 and 1440 px.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel 9a013e6 and 3c9f4a7 READY. Live Chromium checks passed at all six widths. Downloads verified at 390 and 1440 px including ZIP, both PDFs, QR destination, JPEG dimensions, text and calendar. Unknown download returned 404. Verified metadata on 51 sitemap pages and all 13 social images.
 - **Decisions** — Only Nate Jobe named as organizer. No inferred roles for other people or partner endorsements. Sponsor directory reads the same published records as /sponsors. Press inquiries remain open and credential applications closed. Calendar reserves both festival days. Flyer uses the existing qr referral category.
 - **Open items** — Add named staff bios or portraits only when confirmed for publication. No live form submissions or external outreach. Ticketleap purchase attribution remains external.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1J live. Wait for authorization before continuing.
 
 ## Repository activity
 
