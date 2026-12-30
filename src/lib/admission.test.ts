@@ -24,3 +24,41 @@ test("weekend saves five dollars before fees", () => {
     500,
   );
 });
+import { comparePasses, planPath, readPlan } from "./admission";
+test("Family of four saves service fees as well as admission", () => {
+  const group = { ...emptyCounts, weekend: 2, kids: 2 };
+  assert.equal(subtotal(group).total, 6320);
+  assert.equal(comparePasses(group).saved, 1220);
+  assert.equal(comparePasses(group).pairs, 0);
+});
+test("Only matching days are swapped, within the per-pass limit", () => {
+  const group = { saturday: 3, sunday: 2, weekend: 9, kids: 2 };
+  const result = comparePasses(group);
+  assert.deepEqual(result.switched, {
+    saturday: 2,
+    sunday: 1,
+    weekend: 10,
+    kids: 2,
+  });
+  assert.equal(
+    subtotal(group).total - subtotal(result.switched).total,
+    result.possible,
+  );
+  assert.equal(result.possible, 610);
+  assert.equal(comparePasses(result.switched).pairs, 0);
+});
+test("Shared plans round trip counts and ignore malformed fragments", () => {
+  const group = { saturday: 3, sunday: 2, weekend: 10, kids: 0 };
+  assert.deepEqual(
+    readPlan(new URL(planPath(group), "https://example.com").hash),
+    group,
+  );
+  for (const hash of [
+    "#weekend",
+    "#plan=0-0-0-0",
+    "#plan=11-2-0-0",
+    "#plan=1-0-0--1",
+    "#plan=0-0-0-1-extra",
+  ])
+    assert.equal(readPlan(hash), null);
+});

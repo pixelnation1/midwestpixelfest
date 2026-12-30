@@ -73,7 +73,7 @@ export function Hero() {
             {isTicketSalesOpen()
               ? "Ticketleap fees apply to paid passes."
               : "Online sales are on hold."}{" "}
-            <Link href="/tickets">Admission details →</Link>
+            <Link href="/tickets">Compare passes & plan your group →</Link>
           </p>
         </Container>
       </section>

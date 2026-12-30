@@ -25,3 +25,43 @@ export function subtotal(counts: Counts) {
   }
   return { admission, fees, total: admission + fees };
 }
+
+// Each public Ticketleap price level has a 10-ticket transaction limit.
+export const passLimit = 10;
+export const bothDays = subtotal({
+  ...emptyCounts,
+  saturday: 1,
+  sunday: 1,
+}).total;
+export const weekendCost = subtotal({ ...emptyCounts, weekend: 1 }).total;
+export function comparePasses(counts: Counts) {
+  const pairs = Math.min(
+    counts.saturday,
+    counts.sunday,
+    passLimit - counts.weekend,
+  );
+  return {
+    saved: counts.weekend * (bothDays - weekendCost),
+    pairs,
+    possible: pairs * (bothDays - weekendCost),
+    switched: {
+      ...counts,
+      saturday: counts.saturday - pairs,
+      sunday: counts.sunday - pairs,
+      weekend: counts.weekend + pairs,
+    },
+  };
+}
+export function planPath(counts: Counts) {
+  return "/tickets#plan=" + ticketProducts.map((p) => counts[p.id]).join("-");
+}
+export function readPlan(hash: string): Counts | null {
+  const parts = /^#plan=(10|[0-9])-(10|[0-9])-(10|[0-9])-(10|[0-9])$/.exec(
+    hash,
+  );
+  if (!parts) return null;
+  const [weekend, saturday, sunday, kids] = parts.slice(1).map(Number);
+  return weekend + saturday + sunday + kids
+    ? { weekend, saturday, sunday, kids }
+    : null;
+}

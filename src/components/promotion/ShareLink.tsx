@@ -1,7 +1,17 @@
 "use client";
 import { useState } from "react";
 import { signal } from "./FestivalSignals";
-export function ShareLink({ title, path }: { title: string; path: string }) {
+export function ShareLink({
+  title,
+  path,
+  label = "Share link",
+  text,
+}: {
+  title: string;
+  path: string;
+  label?: string;
+  text?: string;
+}) {
   const [message, setMessage] = useState("");
   async function share() {
     const link = new URL(path, location.origin);
@@ -9,7 +19,7 @@ export function ShareLink({ title, path }: { title: string; path: string }) {
     const url = link.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, url, text });
         signal("shared");
         setMessage("Shared");
         return;
@@ -32,7 +42,7 @@ export function ShareLink({ title, path }: { title: string; path: string }) {
         onClick={share}
         className="min-h-11 cursor-pointer rounded-md border border-cyan/60 px-4 font-semibold text-cyan hover:bg-cyan/10"
       >
-        Share link
+        {label}
       </button>
       <span className="break-all text-sm text-paper" role="status">
         {message}

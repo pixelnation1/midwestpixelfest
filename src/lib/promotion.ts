@@ -47,12 +47,24 @@ export const stages = [
   "ticket_link",
   "ticket_page",
   "pass_selected",
+  "plan_opened",
+  "plan_review",
+  "weekend_swap",
   "ticketleap_click",
   "signup_started",
   "link_copied",
   "shared",
 ] as const;
 export type Stage = (typeof stages)[number];
+export const checkoutTypes = [
+  "quick",
+  "single",
+  "weekend",
+  "family",
+  "mixed",
+  "kids",
+] as const;
+export type CheckoutType = (typeof checkoutTypes)[number];
 export function readSignal(headers: Headers) {
   const stage = stages.find((s) => s === headers.get("x-mpf-stage"));
   const page = headers.get("x-mpf-page") ?? "";
@@ -64,5 +76,12 @@ export function readSignal(headers: Headers) {
     channel(source) !== source
   )
     return null;
+  const kind = headers.get("x-mpf-selection");
+  if (kind !== null) {
+    const selection = checkoutTypes.find((t) => t === kind);
+    if (!selection || stage !== "ticketleap_click" || page !== "tickets")
+      return null;
+    return { stage, page, source, selection };
+  }
   return { stage, page, source };
 }

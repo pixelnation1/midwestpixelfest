@@ -4,13 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
-- **Current phase** — Phase 1J, convention identity, media resources and recognition, 2026-12-29.
-- **Completed** — About page and public organizer profile, team responsibilities, community and sponsor recognition, press center, five individual downloads and ZIP, printable QR flyer, news announcement, calendar export and accessible countdown.
-- **Checks** — Build, lint and 109 tests passed. Chromium at 320, 390, 768, 900, 1024 and 1440 px including mock published sponsor. Verified individual downloads, ZIP contents, PDF text, QR decode and calendar parsing at 390 and 1440 px.
-- **Deployment** — Vercel 9a013e6 and 3c9f4a7 READY. Live Chromium checks passed at all six widths. Downloads verified at 390 and 1440 px including ZIP, both PDFs, QR destination, JPEG dimensions, text and calendar. Unknown download returned 404. Verified metadata on 51 sitemap pages and all 13 social images.
-- **Decisions** — Only Nate Jobe named as organizer. No inferred roles for other people or partner endorsements. Sponsor directory reads the same published records as /sponsors. Press inquiries remain open and credential applications closed. Calendar reserves both festival days. Flyer uses the existing qr referral category.
-- **Open items** — Add named staff bios or portraits only when confirmed for publication. No live form submissions or external outreach. Ticketleap purchase attribution remains external.
-- **Next** — Phase 1J live. Wait for authorization before continuing.
+- **Current phase** — Phase 1K, ticket comparisons, family savings and shared plans, 2026-12-29.
+- **Completed** — Fee-aware comparison and optional switch for matching days, free child ticket guidance, mobile sticky subtotal and review action, shareable pass mix, clearer homepage and checkout actions, Ticketleap sales window and checkout segment reporting.
+- **Checks** — Build, lint and 113 tests passed. Chromium 320, 390, 768, 900, 1024 and 1440 px passed family subtotal, swap, share and checkout checks after analytics initialized. A pre-hydration click missed the initial link event. Native sharing simulated, limit and expiry states tested at 390 and 1440 px.
+- **Deployment** — Production verification pending.
+- **Decisions** — Ticketleap listing checked Dec 29 on desktop and mobile. Service fees included in planner subtotals, 3% online order fee calculated by Ticketleap. No live inventory claims. Shared URLs contain bounded counts in the fragment. Logging adds plan review, shared plan opened, weekend switch and a coarse selection category at outbound click.
+- **Open items** — No reservation or automatic quantity transfer. Ticketleap remains authoritative for limits, terms, pricing, sales and revenue. Recheck planner when the listing changes.
+- **Next** — Verify production. Wait for authorization before continuing.
 
 ## Repository activity
 

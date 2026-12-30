@@ -1,7 +1,12 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { channel, section, type Stage } from "@/lib/promotion";
+import {
+  channel,
+  section,
+  type CheckoutType,
+  type Stage,
+} from "@/lib/promotion";
 
 export function referral() {
   const key = "mpf-source";
@@ -13,7 +18,7 @@ export function referral() {
     return channel(current);
   }
 }
-export function signal(stage: Stage) {
+export function signal(stage: Stage, selection?: CheckoutType) {
   void fetch("/festival-activity", {
     method: "POST",
     keepalive: true,
@@ -21,6 +26,7 @@ export function signal(stage: Stage) {
     referrerPolicy: "no-referrer",
     headers: {
       "x-mpf-stage": stage,
+      ...(selection ? { "x-mpf-selection": selection } : {}),
       "x-mpf-page": section(location.pathname),
       "x-mpf-source": referral(),
     },

@@ -250,17 +250,100 @@
     background: #080821ad;
   }
 }
-.pass-jump {
+.pass-dock {
   display: none;
 }
+.pass-choices,
+.pass-plan aside {
+  min-width: 0;
+}
+.pass-value {
+  background: #171735;
+  border-left: 3px solid #72efff;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin-top: 18px;
+}
+.pass-value strong {
+  font-size: 19px;
+  color: #79e6ff;
+}
+.pass-value p {
+  margin-top: 3px;
+}
+.pass-value button,
+.pass-dock a {
+  background: #ffda51;
+  color: #0a0a21;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pass-value button {
+  margin-top: 12px;
+}
+.pass-share {
+  border-top: var(--line);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.pass-share h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.pass-share > button {
+  cursor: pointer;
+  text-decoration: underline;
+  min-height: 44px;
+}
+.pass-share > div {
+  margin: 12px 0 0;
+}
+.pass-plan aside {
+  scroll-margin-top: 100px;
+}
+.pass-step button {
+  scroll-margin-block: 155px 20px;
+}
 @media (max-width: 960px) {
-  .pass-jump {
-    display: inline-block;
-    color: #79e6ff;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .pass-dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    background: #14132d;
+    padding: 10px 12px;
+    margin: 16px 0 0;
+    border: 1px solid #514b73;
+    border-radius: 8px;
+    box-shadow: 0 5px 16px #06051b70;
   }
-  .pass-plan aside {
-    scroll-margin-top: 100px;
+  .pass-dock b {
+    color: #ffda51;
+  }
+  .pass-dock a {
+    white-space: nowrap;
+  }
+  .pass-row {
+    scroll-margin-top: 148px;
+  }
+}
+@media (max-width: 375px) {
+  .pass-dock {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .pass-dock a {
+    padding: 8px 10px;
+  }
+  .pass-row h3 span {
+    display: none;
   }
 }

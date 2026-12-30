@@ -1,4 +1,3 @@
-import {ShareLink} from "@/components/promotion/ShareLink";
 import type { Metadata } from "next";
 import { EmailSignup } from "@/components/home/EmailSignup";
 import { createPageMetadata } from "@/lib/seo";
@@ -47,7 +46,7 @@ export default function TicketsPage() {
         </Container>
       </div>
       <Container>
-        <PassPlanner /><ShareLink title="Midwest Pixel Fest 2027 tickets" path="/tickets"/>
+        <PassPlanner />
         <section className="pass-faq">
           <h2>Before you buy</h2>
           <details open>

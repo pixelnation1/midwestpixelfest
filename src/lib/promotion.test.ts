@@ -70,3 +70,17 @@ test("only predefined traffic labels are recorded", () => {
   h.set("x-mpf-source", "qa@example.com");
   assert.equal(post(), 400);
 });
+test("Checkout tracking accepts only defined ticket categories", () => {
+  const h = new Headers({
+    "x-mpf-stage": "ticketleap_click",
+    "x-mpf-page": "tickets",
+    "x-mpf-source": "share",
+    "x-mpf-selection": "family",
+  });
+  assert.equal(readSignal(h)?.selection, "family");
+  h.set("x-mpf-stage", "ticket_page");
+  assert.equal(readSignal(h), null);
+  h.set("x-mpf-stage", "ticketleap_click");
+  h.set("x-mpf-selection", "someone@example.com");
+  assert.equal(readSignal(h), null);
+});
