@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1G, convention experiences and entertainment, 2026-12-29.
 - **Completed** — Weekend planner on /schedule, day and interest filters, saved picks, public tournament and guest times, gaming and trading card guide, free play navigation, cosplay, tournament and workshop pages with admission links.
 - **Checks** — Production build, lint and 98 tests passed. Local Chromium at 320, 390, 768, 900, 1024 and 1440 px. Mock published guest and tournament listings, cancelled tournament exclusion, saved picks after reload, interest filters, gaming anchors, contest form, workshop selection and ticket page checked.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel 78f669a and 3dd9595 READY. Live Chromium planner and admission checks passed at all six widths, plus gaming, tournaments, cosplay and panel routes at 320, 390 and 1440. Free play menu and disabled storage fallback passed at 390 and 1440. 52 public pages loaded.
 - **Decisions** — Browser-local picks only. No seats reserved. Planned interests are separate from timed listings. Existing public data and admission rules retained.
 - **Open items** — Final hours, games, panel, workshop and contest times require organizer confirmation. No live application submission or checkout tested. Ticketleap listing and policy remain external.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1G live. Wait for authorization before continuing.
 
 ## Repository activity
 
