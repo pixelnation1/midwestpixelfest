@@ -7,10 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 - **Current phase** — Phase 1I, search visibility, social sharing and conversion tracking, 2026-12-29.
 - **Completed** — Homepage event graph, per-section social metadata, 13 static JPEG previews, accurate sitemap dates and open vendor routes, public guest and exhibitor promotion, sharing, email-only consent signup, ticket and referral events. Reduced font preloads and footer prefetching.
 - **Checks** — Build, lint and 106 tests passed. Chromium 320, 390, 768, 900, 1024 and 1440 px. Mock signups and published guest and vendor listings. Checked all local sitemap canonicals, preview URLs, article and event markup. Ticketleap checkout URL opened without purchase.
-- **Deployment** — Production verification pending.
+- **Deployment** — Vercel 8660c59 and 36f5080 READY. Live checks passed for 50 unique sitemap pages, titles, canonicals, OG and Twitter images, event and article placement, 13 JPEG previews, all six browser widths and missing-event rejection. Intercepted live test signals and checkout navigation. No live form submitted.
 - **Decisions** — Vercel runtime logs mpf_promotion record stages and coarse utm_source labels (facebook, instagram, threads, tiktok, youtube, email, partner, qr, share, direct fallback). Only server records accepted signups. Counts can include repeat events. Ticketleap sets fee-inclusive prices, so no estimated totals or conditional free pass in search markup.
 - **Open items** — Purchases and revenue require Ticketleap reporting. No production signup or post. No search ranking, indexing or external platform cache verification.
-- **Next** — Verify production. Wait for authorization before continuing.
+- **Next** — Phase 1I live. Wait for authorization before continuing.
 
 ## Repository activity
 
