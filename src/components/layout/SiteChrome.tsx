@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { FestivalSignals } from "@/components/promotion/FestivalSignals";
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+export function SiteChrome({ children, copyrightYear }: { children: React.ReactNode; copyrightYear: number }) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
 
@@ -22,7 +22,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer />
+      <Footer copyrightYear={copyrightYear} />
       <FestivalSignals />
       <Analytics />
     </>

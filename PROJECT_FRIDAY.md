@@ -6,7 +6,7 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### Program Phase 1B • 2026-12-31
 
-Competition previews, registration release settings, schedule link, gaming sponsor inquiry and a 30-second score feed. All listings closed. See docs/competition-series.md. Local webpack build and lint passed, 123 tests passed. Chromium preview tested 320/390/768/1440. Isolated 390/1440 synthetic results and registration with simulated email passed. Production pending. No live inbox test, agreements, spending or prize promises. Next verify deployment and operators before activation.
+Competition previews, registration release settings, schedule link, gaming sponsor inquiry and a 30-second score feed. All listings closed. See docs/competition-series.md. Local webpack build and lint passed, 123 tests passed. Chromium preview tested 320/390/768/1440. Isolated 390/1440 synthetic results and registration with simulated email passed. 536b551 deployed via dd8e72b. Production selections, refresh and closed state passed at all four widths. Found server UTC vs Kansas footer mismatch at year boundary. Passing one Chicago year from layout in this revision. Retest after deployment. No live inbox test, agreements, spending or prize promises. Next verify deployment and operators before activation.
 
 ### Earlier site work
 

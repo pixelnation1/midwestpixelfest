@@ -8,8 +8,7 @@ import {
   site,
 } from "@/lib/site";
 
-export function Footer() {
-  const copyrightYear = new Date().getFullYear();
+export function Footer({ copyrightYear }: { copyrightYear: number }) {
   const social = getPublishedSocialLinks();
 
   return (

@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${oswald.variable} ${barlow.variable} ${pixelify.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-ink font-sans text-paper">
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome copyrightYear={Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric" }).format(new Date()))}>{children}</SiteChrome>
       </body>
     </html>
   );
