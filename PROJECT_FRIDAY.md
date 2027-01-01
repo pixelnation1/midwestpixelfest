@@ -25,10 +25,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-31 · [536b551563](https://github.com/pixelnation1/midwestpixelfest/commit/536b551563cd47910bab448c010b13204052e4a1) · <code>Program Phase 1B: add six competition previews, controlled registration releases and results board</code>
+- 2026-12-31 · [b6a88c8b33](https://github.com/pixelnation1/midwestpixelfest/commit/b6a88c8b330d2437fcbc3e616072b0aca7c428df) · <code>Program Phase 1B: stabilize Kansas footer year during hydration and record live checks</code>
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [b6a88c8b33](https://github.com/pixelnation1/midwestpixelfest/commit/b6a88c8b330d2437fcbc3e616072b0aca7c428df) · <code>Program Phase 1B: stabilize Kansas footer year during hydration and record live checks</code>
 - 2026-12-31 · [536b551563](https://github.com/pixelnation1/midwestpixelfest/commit/536b551563cd47910bab448c010b13204052e4a1) · <code>Program Phase 1B: add six competition previews, controlled registration releases and results board</code>
 - 2026-12-30 · [7698d545f9](https://github.com/pixelnation1/midwestpixelfest/commit/7698d545f914a1ae06a77b9cd7158641e6159377) · <code>docs: record Phase 1O production verification [skip ci]</code>
 - 2026-12-30 · [d7665c5731](https://github.com/pixelnation1/midwestpixelfest/commit/d7665c573181f65e701f6571ba9c5cd265963970) · <code>Phase 1O: compare group admission, connect guest announcements and measure ticket referrals</code>
@@ -38,5 +39,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [0dd01dfd28](https://github.com/pixelnation1/midwestpixelfest/commit/0dd01dfd284c5def0c9ffab392c5f4556950beed) · <code>docs: record Phase 1M production verification [skip ci]</code>
 - 2026-12-29 · [89680e0ab1](https://github.com/pixelnation1/midwestpixelfest/commit/89680e0ab13e7fc2890b80f33c860f47606577c7) · <code>Phase 1M: run the festival website from reviewed files and email without database dependencies</code>
 - 2026-12-29 · [158b219e17](https://github.com/pixelnation1/midwestpixelfest/commit/158b219e17ba1cc3f01019ff163346e5829ce6db) · <code>docs: record Phase 1L verification and database blocker [skip ci]</code>
-- 2026-12-29 · [973ce5c827](https://github.com/pixelnation1/midwestpixelfest/commit/973ce5c827b7dd1a3392409d91f3a3a914e55fd6) · <code>Phase 1L: add exhibitor budgets, sponsor benefit finder, prospectus and intake fallback</code>
 <!-- friday:end -->
