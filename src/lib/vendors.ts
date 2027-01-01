@@ -247,17 +247,25 @@ export type VendorSpace = {
   inclusions: readonly string[];
 };
 
+/** Planned Artist Alley package; final footprint and furniture depend on venue and floor-plan approval. */
+export const artistAlleySetup = {
+  dimensions: "8×6",
+  summary: "Planned 8 ft wide × 6 ft deep space with one 8-foot table, two chairs and up to two exhibitor credentials for both days.",
+  placementNote: "Final footprint and furniture are subject to venue and floor-plan approval. Keep displays and storage within the assigned footprint and aisles clear; disclose oversized or tall displays and power needs when applying. Electricity is not guaranteed; pricing is pending.",
+} as const;
+
 export const vendorSpaces: readonly VendorSpace[] = [
   {
     id: "artistAlley",
     name: "Artist Alley Table",
-    dimensions: null,
+    dimensions: artistAlleySetup.dimensions,
     regular: vendorPricing.artistAlley.regular,
     founding: vendorPricing.artistAlley.founding,
     description:
       "For artists and creators primarily selling their own original work, such as artwork, prints, comics, zines, handmade goods, crafts, commissions, and creator merchandise. Resale-heavy retail is not an automatic fit for Artist Alley.",
     inclusions: [
-      "Weekend space for Midwest Pixel Fest 2027",
+      "Planned 8×6 ft footprint",
+      "One 8-foot table and two chairs (planned)",
       "Up to 2 vendor/artist credentials",
     ],
   },
@@ -722,7 +730,7 @@ export const vendorFaqs = [
   {
     question: "What booth sizes will be available?",
     answer:
-      "Artist Alley is a table space. Vendor Hall options include 10×10 standard, 10×10 corner, 10×20 double, and 10×20 premium double corner. Final floor-plan placement is determined during application review and published with the vendor packet.",
+      "Artist Alley is planned as an 8 ft wide × 6 ft deep space. Vendor Hall options include 10×10 standard, 10×10 corner, 10×20 double, and 10×20 premium double corner. Final floor-plan placement is determined during application review and published with the vendor packet.",
   },
   {
     question: "Can I purchase multiple booths?",
@@ -735,9 +743,12 @@ export const vendorFaqs = [
       "Corner spaces are planned as a separate pricing category and will be subject to availability.",
   },
   {
+    question: "What is included in an Artist Alley space?",
+    answer: `${artistAlleySetup.summary} ${artistAlleySetup.placementNote}`,
+  },
+  {
     question: "Will tables and chairs be included?",
-    answer:
-      "Final furniture and setup details will be published with the vendor packet.",
+    answer: "Artist Alley is planned to include one 8-foot table and two chairs. Final Artist Alley and Vendor Hall furniture and setup details will be published with the vendor packet.",
   },
   {
     question: "How much is electricity?",

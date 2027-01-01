@@ -6,11 +6,18 @@ import {
   spacePrice,
   vendorChannel,
 } from "./marketplace";
-import { vendorSpaces } from "./vendors";
+import { artistAlleySetup, vendorFaqs, vendorSpaces } from "./vendors";
 import { POST } from "../app/vendors/apply/activity/route";
 test("founding deadline follows Emporia local time", () => {
   assert.equal(foundingActive(new Date("2027-05-01T04:59:59Z")), true);
   assert.equal(foundingActive(new Date("2027-05-01T05:00:00Z")), false);
+});
+test("Artist Alley publishes the planned setup without changing Vendor Hall sizes", () => {
+  assert.equal(vendorSpaces[0].dimensions, artistAlleySetup.dimensions);
+  assert.match(artistAlleySetup.summary, /8-foot table/);
+  assert.match(artistAlleySetup.placementNote, /subject to venue and floor-plan approval/);
+  assert.deepEqual(vendorSpaces.slice(1).map((s) => s.dimensions), ["10×10", "10×10", "10×20", "10×20"]);
+  assert.ok(vendorFaqs.some((f) => f.question === "What is included in an Artist Alley space?" && f.answer.includes(artistAlleySetup.summary)));
 });
 test("five rates including premium without introductory discount", () => {
   assert.deepEqual(

@@ -10,7 +10,7 @@ import { VendorApplicationIntro } from "@/components/vendors/VendorApplicationIn
 import { VendorApplyClosed } from "@/components/vendors/VendorApplyClosed";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { createPageMetadata } from "@/lib/seo";
-import { artistApplicationsOpen, officialArtistApplyPath } from "@/lib/vendors";
+import { artistAlleySetup, artistApplicationsOpen, officialArtistApplyPath } from "@/lib/vendors";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Artist Alley Application | Midwest Pixel Fest 2027",
@@ -58,6 +58,11 @@ export default async function ArtistAlleyApplyPage({
         name={ANALYTICS_EVENTS.vendor_application_view}
         payload={{ channel: "artist" }}
       />
+      <section className="mb-6 border border-line bg-panel p-5 sm:p-6" aria-labelledby="artist-setup-title">
+        <h2 id="artist-setup-title" className="font-display text-xl uppercase">Artist Alley setup</h2>
+        <p className="mt-3 text-muted">{artistAlleySetup.summary}</p>
+        <p className="mt-3 text-muted">{artistAlleySetup.placementNote}</p>
+      </section>
       {online ? (
         <>
           <VendorApplicationIntro />

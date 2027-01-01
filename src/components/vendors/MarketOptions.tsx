@@ -1,5 +1,6 @@
 import { EventCta } from "@/components/cta/EventCta";
 import {
+  artistAlleySetup,
   getArtistAlleyApplyCta,
   getCosplayVendorApplyCta,
   getVendorHallApplyCta,
@@ -28,7 +29,7 @@ export function MarketOptions({
       title: "Artist Alley",
       label: "Independent artists",
       price: vendorPricing.artistAlley[rate],
-      copy: "Sell your original prints, comics, books and handmade goods or take commissions at your table.",
+      copy: "Sell your original prints, comics, books and handmade goods. " + artistAlleySetup.summary,
       cta: getArtistAlleyApplyCta(),
     },
     {

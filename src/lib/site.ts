@@ -1,4 +1,5 @@
 import { parseAllowedHttpUrl } from "@/lib/safe-url";
+import { artistAlleySetup } from "@/lib/vendors";
 
 const PRODUCTION_SITE_URL = "https://midwestpixelfest.com";
 
@@ -409,7 +410,7 @@ export function getFaqs() {
     {
       question: "Can I apply as an artist?",
       answer:
-        "Artist Alley applications are now open. Visit the Vendors page for pricing and the official application. Applications are subject to review and available space.",
+        `Artist Alley applications are now open. ${artistAlleySetup.summary} ${artistAlleySetup.placementNote} Visit the Vendors page for pricing and the official application. Applications are subject to review and available space.`,
     },
     {
       question: "Can my business sponsor?",

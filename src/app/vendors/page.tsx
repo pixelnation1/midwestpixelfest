@@ -14,6 +14,7 @@ import {
   buildFaqPageJsonLd,
 } from "@/lib/structured-data";
 import {
+  artistAlleySetup,
   foundingVendorDeadlineLabel,
   vendorAddOns,
   vendorFaqs,
@@ -93,6 +94,11 @@ export default async function VendorsPage() {
               end placements depend on the floor plan.
             </p>
           )}
+          <section className="mt-6 mb-6 border border-line bg-panel p-5 sm:p-6" id="artist-alley-setup" aria-labelledby="artist-alley-setup-title">
+            <h3 id="artist-alley-setup-title">Artist Alley setup</h3>
+            <p>{artistAlleySetup.summary}</p>
+            <p>{artistAlleySetup.placementNote}</p>
+          </section>
           <CompareSpaces founding={founding} online={online} />
           <details id="vendor-addons">
             <summary>Extra badges, tables and electricity</summary>
