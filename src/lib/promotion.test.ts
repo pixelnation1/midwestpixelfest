@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cards, channel, section, readSignal } from "./promotion";
+import { cards, channel, landingChannel, section, readSignal } from "./promotion";
 import { POST } from "../app/festival-activity/route";
 import { createPageMetadata } from "./seo";
 import { buildSiteGraphJsonLd, buildArticleJsonLd } from "./structured-data";
@@ -95,4 +95,25 @@ test("campaign labels are restricted and checkout clicks remain distinct from pu
   assert.equal(readSignal(headers)?.campaign, "family");
   headers.set("x-mpf-campaign", "person@example.com");
   assert.equal(readSignal(headers), null);
+});
+
+test("search referrals and ad labels do not expose query text or click identifiers", () => {
+  const google = "https://www.google.com/search?q=private";
+  assert.equal(landingChannel("", google), "google");
+  assert.equal(landingChannel("", "https://bing.com/"), "bing");
+  assert.equal(landingChannel("?utm_source=email", google), "email");
+  assert.equal(landingChannel("?gclid=private", google), "paid");
+  assert.equal(landingChannel("?utm_medium=cpc&utm_source=google", ""), "paid");
+  assert.equal(landingChannel("", "https://google.com.invalid"), null);
+  assert.equal(landingChannel("", ""), null);
+});
+test("form response signals are scoped and never purchases", () => {
+  const h = new Headers({"x-mpf-stage":"vendor_form_success","x-mpf-source":"google","x-mpf-page":"vendors"});
+  assert.equal(readSignal(h)?.stage, "vendor_form_success");
+  h.set("x-mpf-stage","sponsor_form_success");
+  assert.equal(readSignal(h), null);
+  h.set("x-mpf-page","sponsors");
+  assert.equal(readSignal(h)?.stage, "sponsor_form_success");
+  h.set("x-mpf-stage","purchase");
+  assert.equal(readSignal(h), null);
 });

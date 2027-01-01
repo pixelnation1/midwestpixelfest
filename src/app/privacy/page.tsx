@@ -34,10 +34,12 @@ export default function PrivacyPage() {
       <ContentSection title="Festival links and saved plans">
         <p>
           We count visits to the ticket page, pass selections, clicks to
-          Ticketleap, link shares and newsletter activity. A broad referral
-          label such as email or Facebook and a campaign label such as guest or family can stay in your browser tab for the
-          session. These event counts exclude your form answers. Ticketleap
-          handles checkout.
+          Ticketleap, link shares, newsletter activity and successful vendor
+          and sponsor form responses. We keep broad labels such as Google,
+          Bing, paid traffic or email and campaign labels such as family
+          in your browser tab for the session. These counts exclude form
+          answers, search terms and full referral URLs. Ticketleap handles
+          checkout. A checkout click does not confirm a sale.
         </p>
         <p>
           Your saved activities, local stops and packing list stay in your

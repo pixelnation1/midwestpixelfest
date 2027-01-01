@@ -3,20 +3,27 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import {
   channel,
+  landingChannel,
   campaign,
   section,
   type CheckoutType,
   type Stage,
 } from "@/lib/promotion";
 
+let firstReferral = true;
 export function referral() {
   const key = "mpf-source";
-  const current = new URLSearchParams(location.search).get("utm_source");
+  const current = landingChannel(location.search, document.referrer);
   try {
-    if (current) sessionStorage.setItem(key, channel(current));
+    const params = new URLSearchParams(location.search);
+    if (current && (firstReferral || params.has("utm_source") || current === "paid")) {
+      sessionStorage.setItem(key, current);
+      if (!params.has("utm_campaign")) sessionStorage.removeItem("mpf-campaign");
+    }
+    firstReferral = false;
     return channel(sessionStorage.getItem(key));
   } catch {
-    return channel(current);
+    return current ?? "direct";
   }
 }
 function currentCampaign() {
@@ -24,7 +31,7 @@ function currentCampaign() {
   const tag = campaign(params.get("utm_campaign"));
   try {
     if (tag) sessionStorage.setItem("mpf-campaign", tag);
-    else if (params.has("utm_source") || params.has("utm_campaign"))
+    else if (params.has("utm_source") || params.has("utm_campaign") || landingChannel(location.search, "") === "paid")
       sessionStorage.removeItem("mpf-campaign");
     return campaign(sessionStorage.getItem("mpf-campaign"));
   } catch {
@@ -32,6 +39,7 @@ function currentCampaign() {
   }
 }
 export function signal(stage: Stage, selection?: CheckoutType) {
+  const source = referral();
   const tag = currentCampaign();
   void fetch("/festival-activity", {
     method: "POST",
@@ -43,7 +51,7 @@ export function signal(stage: Stage, selection?: CheckoutType) {
       ...(tag ? { "x-mpf-campaign": tag } : {}),
       ...(selection ? { "x-mpf-selection": selection } : {}),
       "x-mpf-page": section(location.pathname),
-      "x-mpf-source": referral(),
+      "x-mpf-source": source,
     },
   }).catch(() => {});
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { signal } from "@/components/promotion/FestivalSignals";
 import { keepEntry } from "./keepEntry";
 import { submitForm } from "@/app/actions/forms";
 import { FormErrorProvider } from "@/components/forms/FormContext";
@@ -58,6 +59,7 @@ export function InquiryForm({
 }: InquiryFormProps) {
   const [state, action, pending] = useActionState(submitForm, idleFormState);
   const form = useRef<HTMLFormElement>(null);
+  const reported = useRef(false);
   const result = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (state.status === "idle") return;
@@ -79,7 +81,10 @@ export function InquiryForm({
   }, [state]);
 
   useEffect(() => {
-    if (state.status === "success") {
+    if (state.status === "success" && !reported.current) {
+      reported.current = true;
+      if (kind === "vendor_application") signal("vendor_form_success");
+      if (kind === "sponsor_inquiry") signal("sponsor_form_success");
       trackEvent(
         submitEventName ?? EVENT_BY_KIND[kind],
         getAnalyticsPayload?.(),

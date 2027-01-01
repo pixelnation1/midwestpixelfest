@@ -38,12 +38,34 @@ export const sources = [
   "partner",
   "qr",
   "share",
+  "google",
+  "bing",
+  "paid",
   "direct",
 ] as const;
 export function channel(value: string | null) {
   return sources.find((s) => s === value?.toLowerCase()) ?? "direct";
 }
+// Retain a broad channel only. Never send referrer URLs or click IDs.
+export function landingChannel(search: string, referrer: string) {
+  const params = new URLSearchParams(search);
+  if (params.has("gclid") || params.has("msclkid") ||
+      /^(cpc|ppc|paid|paid_search)$/i.test(params.get("utm_medium") ?? ""))
+    return "paid" as const;
+  if (params.has("utm_source")) return channel(params.get("utm_source"));
+  try {
+    const host = new URL(referrer).hostname;
+    if (host === "www.google.com" || host === "google.com") return "google" as const;
+    if (host === "www.bing.com" || host === "bing.com") return "bing" as const;
+  } catch {
+    // Missing or invalid referrer.
+  }
+  return null;
+}
+
 export const stages = [
+  "vendor_form_success",
+  "sponsor_form_success",
   "inquiry_email_click",
   "booth_estimate",
   "vendor_apply_click",
@@ -92,6 +114,9 @@ export function readSignal(
     channel(source) !== source
   )
     return null;
+  if ((stage === "vendor_form_success" && page !== "vendors") ||
+      (stage === "sponsor_form_success" && page !== "sponsors") ||
+      (stage === "ticketleap_click" && page !== "tickets")) return null;
   const raw = headers.get("x-mpf-campaign");
   const tag = campaign(raw);
   if (raw !== null && (!tag || raw !== tag)) return null;
