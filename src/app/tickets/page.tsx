@@ -12,9 +12,9 @@ import { PassPlanner } from "./PassPlanner";
 import "./admission.css";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Tickets | Midwest Pixel Fest 2027",
+  title: "Midwest Pixel Fest 2027 Tickets | Emporia, Kansas",
   description:
-    "Midwest Pixel Fest at Webb Hall in Emporia, October 16–17, 2027. Weekend $30, Saturday $20, Sunday $15 plus fees. Kids 12 and under free with a paid adult.",
+    "Plan October 16–17 in Emporia, Kansas. Weekend passes are $30, Saturday $20 and Sunday $15, plus fees. Kids 12 and under get in free with a paid adult.",
   path: "/tickets",
 });
 

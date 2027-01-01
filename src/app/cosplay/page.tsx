@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ProgramPage } from "@/components/program/ProgramPage";
 import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
-  title: "Cosplay at Midwest Pixel Fest | Contests, Meetups & Community",
+  title: "Cosplay Contest in Emporia, Kansas | Midwest Pixel Fest 2027",
   description:
-    "Cosplay at Midwest Pixel Fest 2027 in Emporia, Kansas: a planned contest, meetups, photo space, and community floor. Full rules will be posted after final review.",
+    "Explore individual, group and youth cosplay entries for October 16–17 in Emporia, Kansas. Review contest guidelines, prop policies and how to apply.",
   path: "/cosplay",
 });
 
@@ -97,6 +97,8 @@ export default function CosplayPage() {
 
       <div className="program-links">
         <Link href="/cosplay/contest/register">Apply to compete →</Link>
+        <Link href="/tickets">Compare admission passes →</Link>
+        <Link href="/vendors">Sell costumes or props →</Link>
         <Link href="/panels">Pitch a cosplay workshop →</Link>
       </div>
     </ProgramPage>

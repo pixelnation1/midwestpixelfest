@@ -3,9 +3,9 @@ import { ProgramPage } from "@/components/program/ProgramPage";
 import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 export const metadata = createPageMetadata({
-  title: "Gaming at Midwest Pixel Fest | Kansas Gaming Convention",
+  title: "Retro Gaming & Trading Cards | Midwest Pixel Fest 2027",
   description:
-    "Gaming at Midwest Pixel Fest, a Midwest gaming convention in Emporia, Kansas: retro play, console events, trading card games, tabletop, tournaments, and free play. October 16–17, 2027.",
+    "Bring a deck or grab a controller in Emporia, Kansas, October 16–17. Explore planned arcade games, console free play and tabletop sessions. Check tournament rules.",
   path: "/gaming",
 });
 
@@ -16,7 +16,7 @@ export default function GamingPage() {
       title="Gaming &"
       accent="free play"
       photo="community/friends-console-play"
-      intro="Share a controller, bring a deck or find a new tabletop group. Explore the play areas planned for Webb Hall while we finalize games and equipment."
+      intro="Bring a deck or share a controller at Webb Hall in Emporia, Kansas, October 16–17. Explore the play areas we’re planning for the weekend."
       action={["/tournaments", "Tournaments"]}
     >
       <nav aria-label="Gaming areas" className="program-links">
@@ -102,6 +102,11 @@ export default function GamingPage() {
           </article>
         ))}
       </div>
+      <nav className="program-links" aria-label="Plan your gaming weekend">
+        <Link href="/tickets">Compare admission passes →</Link>
+        <Link href="/exhibitors">Browse exhibitors →</Link>
+        <Link href="/vendors">Sell games or cards →</Link>
+      </nav>
     </ProgramPage>
   );
 }

@@ -102,6 +102,8 @@ export function buildEventJsonLd(): JsonLd | null {
     "@type": "Event",
     "@id": eventId,
     name: event.name,
+    mainEntityOfPage: site.siteUrl,
+    inLanguage: "en-US",
     description: site.description,
     url: site.siteUrl,
     startDate: event.startDate,

@@ -6,9 +6,9 @@ import { VisitDirectory } from "@/components/visit/VisitDirectory";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Visit Emporia | Things to Do During Midwest Pixel Fest 2027",
+  title: "Things to Do in Emporia, Kansas | Midwest Pixel Fest 2027",
   description:
-    "Make a weekend of Midwest Pixel Fest 2027. Explore Emporia, Kansas: downtown restaurants, shops, gaming, family-friendly attractions, local arts, free zoo admission and parks.",
+    "Plan your October 16–17 weekend around Midwest Pixel Fest. Find downtown restaurants, independent shops, parks and family activities in Emporia, Kansas.",
   path: "/visit-emporia",
 });
 

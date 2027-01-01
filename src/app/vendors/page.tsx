@@ -17,6 +17,7 @@ import {
   artistAlleySetup,
   foundingVendorDeadlineLabel,
   vendorAddOns,
+  vendorPricing,
   vendorFaqs,
   vendorPaymentWindowDays,
   getVendorPrimaryCta,
@@ -25,12 +26,14 @@ import { foundingActive } from "@/lib/marketplace";
 import "./market.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = createPageMetadata({
-  title: "Vendors & Artist Alley | Midwest Pixel Fest 2027",
-  description:
-    "Compare booth prices and credentials for Midwest Pixel Fest, October 16–17 at Webb Hall in Emporia, Kansas. Apply for Vendor Hall, Artist Alley or cosplay creator space for free.",
-  path: "/vendors",
-});
+export function generateMetadata() {
+  const rate = foundingActive() ? "founding" : "regular";
+  return createPageMetadata({
+    title: "Kansas Vendor Booths & Artist Alley | Midwest Pixel Fest 2027",
+    description: `Sell in Emporia, Kansas, October 16–17. Artist Alley from $${vendorPricing.artistAlley[rate]} and vendor booths from $${vendorPricing.standard10x10[rate]} for the weekend. Compare spaces and apply free.`,
+    path: "/vendors",
+  });
+}
 export default async function VendorsPage() {
   const online = await canReceive("vendor_application");
   const founding = foundingActive(),
@@ -55,10 +58,10 @@ export default async function VendorsPage() {
         <Container className="relative">
           <p className="market-label">{site.dateLabel} · Emporia, KS</p>
           <h1>
-            Sell at <span>Pixel Fest</span>
+            Vendor Hall <span>&amp; Artist Alley</span>
           </h1>
           <p>
-            Meet players, collectors and cosplay fans face to face at our first
+            Sell games, art and collectibles in Emporia, Kansas, October 16–17, 2027. Meet fans at
             Midwest Pixel Fest in{" "}
             <Link href="/travel">Webb Hall, Emporia State University</Link>.
           </p>

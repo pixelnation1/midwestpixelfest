@@ -33,8 +33,8 @@ export function createPageMetadata({
       type: "image/jpeg",
       height: 630,
       alt:
-        cards[key].join(" ") +
-        " · Midwest Pixel Fest · October 16–17, 2027 · Emporia, KS",
+        (key === "festival" ? site.name : `${cards[key].join(" ")} · ${site.name}`) +
+        ` · ${site.dateLabel} · ${site.location}`,
     },
   ];
   const index = robots?.index ?? true;

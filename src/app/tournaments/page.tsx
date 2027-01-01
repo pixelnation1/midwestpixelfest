@@ -6,9 +6,10 @@ import { TournamentDirectory } from "@/components/tournaments/TournamentDirector
 import { listPublicTournaments } from "@/lib/persistence/tournaments";
 export const dynamic = "force-dynamic";
 export const metadata = createPageMetadata({
-  title: "Tournaments & Registration | Midwest Pixel Fest 2027",
+  title: "Gaming Tournaments in Kansas | Midwest Pixel Fest 2027",
   description:
-    "Browse confirmed gaming tournaments at Midwest Pixel Fest October 16–17, 2027. View game formats, official rules, capacity, registration, check-in and brackets.",
+    "Find tournament listings for October 16–17 in Emporia, Kansas. Check formats, entry fees and signups. <Link className="text-cyan underline" href="/tickets">Convention admission</Link>{" "}
+        and tournament registration are separate.",
   path: "/tournaments",
 });
 export default async function TournamentDirectoryPage() {
