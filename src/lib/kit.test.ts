@@ -19,6 +19,6 @@ test("Weekend calendar spans two full days with an exclusive Monday end", () => 
 });
 test("Press resources have distinct portable filenames", () => {
   const files = [kit, ...assets.map(([name]) => name)];
-  assert.equal(new Set(files).size, 6);
+  assert.equal(new Set(files).size, 11);
   for (const name of files) assert.match(name, /^[a-z0-9-]+\.[a-z]+$/);
 });

@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 import sharp from "sharp";
 import { assets, blurb, credit, kit } from "@/lib/press";
 import { generateShareImage } from "@/lib/share-image";
+import { pressArt } from "@/lib/press-art";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -130,6 +131,27 @@ async function sheet(flyer: boolean) {
 }
 async function generate(file: string): Promise<Uint8Array> {
   switch (file) {
+    case "festival-listing.jpg":
+      return pressArt(1600, 900);
+    case "festival-display.jpg":
+      return pressArt(1920, 1080);
+    case "festival-square.jpg":
+      return pressArt(1080, 1080);
+    case "festival-story.jpg":
+      return pressArt(1080, 1920);
+    case "festival-logo.png":
+      // Trace inside the black keyline surrounding the original gold ring.
+      return sharp(await logo())
+        .composite([
+          {
+            input: Buffer.from(
+              '<svg width="1254" height="1254" xmlns="http://www.w3.org/2000/svg"><ellipse cx="625" cy="617" rx="610" ry="603"/></svg>',
+            ),
+            blend: "dest-in",
+          },
+        ])
+        .png()
+        .toBuffer();
     case "festival-logo.jpg":
       return logo();
     case "festival-social.jpg":

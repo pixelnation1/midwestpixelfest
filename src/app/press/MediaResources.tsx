@@ -11,8 +11,8 @@ export function MediaResources() {
           <h2>2027 press kit</h2>
           <p className="mt-4 text-lg">
             Writing a story, posting an event listing or putting up a flyer at
-            your local game shop? Get all five files together or choose one
-            below.
+            your local game shop? Get all {assets.length} files together or
+            choose one below.
           </p>
           <div className="trip-actions">
             <a href={"/press/download/" + kit} download>
@@ -26,7 +26,7 @@ export function MediaResources() {
           width={1200}
           height={630}
           unoptimized
-          alt="Midwest Pixel Fest social artwork with two adventurers overlooking the prairie at sunset"
+          alt="Midwest Pixel Fest social artwork with three adventurers overlooking the prairie at sunset"
           className="w-full rounded-lg border border-line"
         />
       </div>

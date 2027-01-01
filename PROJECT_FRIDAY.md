@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Press Phase 2A • 2027-01-01
+
+Added listing, display, square, story and transparent logo downloads to the existing static kit. Retained social JPG, original logo and documents. Three kit tests passed, all 11 routes rendered locally, dimensions and ZIP integrity checked. Production unverified pending deployment and desktop/mobile checks.
+
 ### SEO Phase 1D • 2027-01-01
 
 Public exhibitor kit at /exhibitor-kit, social PNG downloads, captions, profile metadata and per-profile referral events. Only the approved exhibitors array drives names. Nate requires individual clearance and dedicated festival Buffer channels. No public names or posts yet. Facebook queue reviewed with no matching spotlight. Ten targeted tests with isolated public data and eight image renders passed locally. b22b372 deployed via 55b1232 READY. All four generic PNG endpoints served attachments on production. Unknown profile art returned 404. Browser replay with deployed HTML/JS/CSS and locally rendered PNGs passed at 320, 390, 768 and 1440 px for directory, kit, spotlight and ticket handoff. Verified file bytes and clipboard. Test-only fixture covered both personalized perspectives and attribution through outbound checkout and source reset. No live purchases or named profiles.
