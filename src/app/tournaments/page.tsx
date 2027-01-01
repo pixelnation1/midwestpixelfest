@@ -8,8 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata = createPageMetadata({
   title: "Gaming Tournaments in Kansas | Midwest Pixel Fest 2027",
   description:
-    "Find tournament listings for October 16–17 in Emporia, Kansas. Check formats, entry fees and signups. <Link className="text-cyan underline" href="/tickets">Convention admission</Link>{" "}
-        and tournament registration are separate.",
+    "Find tournament listings for October 16–17 in Emporia, Kansas. Check formats, entry fees and signups. Admission and registration are separate.",
   path: "/tournaments",
 });
 export default async function TournamentDirectoryPage() {
@@ -28,7 +27,8 @@ export default async function TournamentDirectoryPage() {
         <TournamentDirectory tournaments={events} />
       </section>
       <p className="mt-6 text-muted">
-        Convention admission and tournament registration are separate. Check the
+        <Link className="text-cyan underline" href="/tickets">Convention admission</Link>{" "}
+        and tournament registration are separate. Check the
         listing for entry fees and payment instructions. This site does not
         collect tournament fees.
       </p>
