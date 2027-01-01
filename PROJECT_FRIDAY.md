@@ -41,10 +41,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2027-01-01 · [b22b3725d7](https://github.com/pixelnation1/midwestpixelfest/commit/b22b3725d7b6ecb853a0208f64bb1f644e76fdab) · <code>SEO Phase 1D: launch public exhibitor kits, profile art and referral attribution</code>
+- 2027-01-01 · [ed029c6a2e](https://github.com/pixelnation1/midwestpixelfest/commit/ed029c6a2ec98fba14aa5f00de6d31228b531235) · <code>Press Phase 2A: expand festival artwork and ZIP for media and social channels</code>
 
 ### Recent changes, newest first
 
+- 2027-01-01 · [ed029c6a2e](https://github.com/pixelnation1/midwestpixelfest/commit/ed029c6a2ec98fba14aa5f00de6d31228b531235) · <code>Press Phase 2A: expand festival artwork and ZIP for media and social channels</code>
+- 2027-01-01 · [2fac52f8e1](https://github.com/pixelnation1/midwestpixelfest/commit/2fac52f8e1cc70c9b816aa537821f96647941a2e) · <code>SEO Phase 1D–1F: record production checks, campaign work and publication holds [skip ci]</code>
 - 2027-01-01 · [b22b3725d7](https://github.com/pixelnation1/midwestpixelfest/commit/b22b3725d7b6ecb853a0208f64bb1f644e76fdab) · <code>SEO Phase 1D: launch public exhibitor kits, profile art and referral attribution</code>
 - 2027-01-01 · [986bca9d0e](https://github.com/pixelnation1/midwestpixelfest/commit/986bca9d0e267ba70bb963017e1596318699c7d8) · <code>SEO Phase 1B: record deployment and browser verification [skip ci]</code>
 - 2027-01-01 · [34da891d9c](https://github.com/pixelnation1/midwestpixelfest/commit/34da891d9c51049d2bc88fac15d49e9401794f03) · <code>SEO Phase 1B: attribute festival actions to search and track successful form responses</code>
@@ -53,6 +55,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2027-01-01 · [db3486eed2](https://github.com/pixelnation1/midwestpixelfest/commit/db3486eed2a3289a0d1c0a99f2157bf5bcaf2857) · <code>Publish planned Artist Alley footprint, furniture and display guidance</code>
 - 2026-12-31 · [edd7fd8774](https://github.com/pixelnation1/midwestpixelfest/commit/edd7fd8774936eb1b5ce182ff1abdd5b9596a2a4) · <code>docs: record Program Phase 1B production verification [skip ci]</code>
 - 2026-12-31 · [b6a88c8b33](https://github.com/pixelnation1/midwestpixelfest/commit/b6a88c8b330d2437fcbc3e616072b0aca7c428df) · <code>Program Phase 1B: stabilize Kansas footer year during hydration and record live checks</code>
-- 2026-12-31 · [536b551563](https://github.com/pixelnation1/midwestpixelfest/commit/536b551563cd47910bab448c010b13204052e4a1) · <code>Program Phase 1B: add six competition previews, controlled registration releases and results board</code>
-- 2026-12-30 · [7698d545f9](https://github.com/pixelnation1/midwestpixelfest/commit/7698d545f914a1ae06a77b9cd7158641e6159377) · <code>docs: record Phase 1O production verification [skip ci]</code>
 <!-- friday:end -->
