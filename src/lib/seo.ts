@@ -6,6 +6,7 @@ type PageMetadataInput = {
   title: string;
   description: string;
   path: string;
+  exhibitorImage?: string;
   ogType?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -19,6 +20,7 @@ export function createPageMetadata({
   title,
   description,
   path,
+  exhibitorImage,
   ogType = "website",
   publishedTime,
   modifiedTime,
@@ -28,11 +30,11 @@ export function createPageMetadata({
   const key = section(path);
   const images = [
     {
-      url: absoluteUrl("/share/" + key),
+      url: absoluteUrl(exhibitorImage || "/share/" + key),
       width: 1200,
-      type: "image/jpeg",
+      type: exhibitorImage ? "image/png" : "image/jpeg",
       height: 630,
-      alt:
+      alt: exhibitorImage ? title :
         (key === "festival" ? site.name : `${cards[key].join(" ")} · ${site.name}`) +
         ` · ${site.dateLabel} · ${site.location}`,
     },

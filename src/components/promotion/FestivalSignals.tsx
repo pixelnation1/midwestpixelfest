@@ -38,8 +38,25 @@ function currentCampaign() {
     return tag;
   }
 }
+// Record only public profile slugs. Resolve against the published directory on the server.
+function partnerId() {
+  const params = new URLSearchParams(location.search);
+  const slug = params.get("exhibitor");
+  const key = "mpf-exhibitor";
+  const valid = slug && /^[a-zA-Z0-9_-]{1,80}$/.test(slug) &&
+    location.pathname === "/exhibitors/" + slug && params.get("utm_campaign") === "vendor";
+  try {
+    if (valid) sessionStorage.setItem(key, slug);
+    else if (slug || params.has("utm_source") || params.has("utm_campaign") ||
+      landingChannel(location.search, "") === "paid") sessionStorage.removeItem(key);
+    return sessionStorage.getItem(key);
+  } catch {
+    return valid ? slug : null;
+  }
+}
 export function signal(stage: Stage, selection?: CheckoutType) {
   const source = referral();
+  const partner = partnerId();
   const tag = currentCampaign();
   void fetch("/festival-activity", {
     method: "POST",
@@ -48,6 +65,7 @@ export function signal(stage: Stage, selection?: CheckoutType) {
     referrerPolicy: "no-referrer",
     headers: {
       "x-mpf-stage": stage,
+      ...(partner && tag === "vendor" ? { "x-mpf-exhibitor": partner } : {}),
       ...(tag ? { "x-mpf-campaign": tag } : {}),
       ...(selection ? { "x-mpf-selection": selection } : {}),
       "x-mpf-page": section(location.pathname),
@@ -60,6 +78,9 @@ export function FestivalSignals() {
   useEffect(() => {
     referral();
     currentCampaign();
+    const ref = partnerId();
+    if (ref && path === "/exhibitors/" + ref && new URLSearchParams(location.search).get("exhibitor") === ref)
+      signal("exhibitor_visit");
     if (path === "/tickets") signal("ticket_page");
     function click(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;

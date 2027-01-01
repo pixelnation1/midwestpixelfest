@@ -21,6 +21,7 @@ import { listPublicTournaments } from "@/lib/persistence/tournaments";
  * Add a page here only after it has real content.
  */
 export const publicRoutes = [
+  { path: "/exhibitor-kit", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/hotels", changeFrequency: "weekly" as const, priority: 0.8 },
   {
     path: "/grading-services",

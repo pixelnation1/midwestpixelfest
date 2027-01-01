@@ -45,6 +45,9 @@ export default async function ExhibitorsPage() {
           <Link href="/vendors" className="inline-flex min-h-12 items-center border border-cyan px-6 py-3 font-display text-sm uppercase tracking-widest text-cyan hover:bg-cyan/10">
             Become an exhibitor
           </Link>
+          <Link href="/exhibitor-kit" className="inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">
+            Exhibitor graphics &amp; captions →
+          </Link>
         </div>
       </Container>
     </header>

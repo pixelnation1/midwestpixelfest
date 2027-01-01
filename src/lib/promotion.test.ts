@@ -117,3 +117,19 @@ test("form response signals are scoped and never purchases", () => {
   h.set("x-mpf-stage","purchase");
   assert.equal(readSignal(h), null);
 });
+
+import { kitLink, artPath } from "./exhibitor-kit";
+test("exhibitor links distinguish profiles and carry only public campaign data", () => {
+  const u = new URL(kitLink("sample-shop"), "https://midwestpixelfest.com");
+  assert.equal(u.pathname, "/exhibitors/sample-shop");
+  assert.equal(u.searchParams.get("exhibitor"), "sample-shop");
+  assert.equal(u.searchParams.get("utm_campaign"), "vendor");
+  assert.equal(u.searchParams.get("utm_source"), "partner");
+  assert.ok(!kitLink().includes("exhibitor="));
+  assert.equal(section("/exhibitor-kit"), "exhibitors");
+  assert.notEqual(artPath("sample-shop","wide","invite"),artPath("sample-shop","wide","spotlight"));
+});
+test("unpublished profile visits cannot generate referral counts", () => {
+  const headers = {"sec-fetch-site":"same-origin","x-mpf-page":"exhibitors","x-mpf-stage":"exhibitor_visit","x-mpf-source":"partner","x-mpf-campaign":"vendor","x-mpf-exhibitor":"unpublished@example.com"};
+  assert.equal(POST(new Request("https://example.com/festival-activity",{method:"POST",headers})).status,400);
+});

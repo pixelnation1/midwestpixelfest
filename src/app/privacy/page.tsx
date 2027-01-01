@@ -37,7 +37,8 @@ export default function PrivacyPage() {
           Ticketleap, link shares, newsletter activity and successful vendor
           and sponsor form responses. We keep broad labels such as Google,
           Bing, paid traffic or email and campaign labels such as family
-          in your browser tab for the session. These counts exclude form
+          in your browser tab for the session. A shared exhibitor link can also
+          associate the public exhibitor ID with visits and ticket clicks during that session. These counts exclude form
           answers, search terms and full referral URLs. Ticketleap handles
           checkout. A checkout click does not confirm a sale.
         </p>

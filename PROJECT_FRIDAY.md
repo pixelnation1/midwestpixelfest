@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### SEO Phase 1D • 2027-01-01
+
+Public exhibitor kit at /exhibitor-kit, social PNG downloads, captions, profile metadata and per-profile referral events. Only the approved exhibitors array drives names. Nate requires individual clearance and dedicated festival Buffer channels. No public names or posts yet. Facebook queue reviewed with no matching spotlight. Ten targeted tests with isolated public data and eight image renders passed locally. Deployment pending at commit time. Verify production layout, downloads and copy. Continue 1E regional discovery and 1F launch material without external sends. See docs/exhibitor-marketing.md.
+
 ### SEO Phase 1B • 2027-01-01
 
 Search and paid referral labels, vendor and sponsor success responses, privacy copy and validation tests. Eight targeted tests passed. Production HTML/CSS replay before deploy checked nine pages at 320/390/768/1440 without horizontal overflow. 34da891 deployed via 205f27d READY. Chromium replay of deployed scripts and markup at all four widths with 4x CPU slowdown captured Google referral on ticket page, pass selection, weekend Ticketleap click and Artist Alley link. Requests intercepted locally, no actual order or submission. No real-user performance data. No production GA4 ID found. First-party counts are log events, not orders. Next connect confirmed GA4 stream and validate Ticketleap, successful form receipts and real-world mobile metrics.

@@ -1,3 +1,4 @@
+import { kitLink, artPath } from "@/lib/exhibitor-kit";
 import { ShareLink } from "@/components/promotion/ShareLink";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       robots: { index: false, follow: true },
     });
   return createPageMetadata({
-    title: exhibitor.displayName + " | Midwest Pixel Fest Exhibitors",
+    title: exhibitor.displayName + " | Midwest Pixel Fest 2027 in Emporia, KS",
+    exhibitorImage: artPath(id, "wide", "spotlight"),
     description:
       exhibitor.shortDescription ||
       "Meet " +
@@ -108,7 +110,7 @@ export default async function ExhibitorProfilePage({ params }: Props) {
           </p>
           <ShareLink
             title={exhibitor.displayName + " at Midwest Pixel Fest"}
-            path={"/exhibitors/" + id}
+            path={kitLink(id)}
           />
           <Link
             className="inline-flex min-h-11 items-center font-bold text-gold"
@@ -170,6 +172,10 @@ export default async function ExhibitorProfilePage({ params }: Props) {
               )}
             </div>
           )}
+          <Link href={"/exhibitor-kit?profile=" + encodeURIComponent(id)}
+            className="mt-6 flex min-h-12 items-center font-bold text-gold underline">
+            Get graphics, captions and a shareable link →
+          </Link>
           <div className="mt-9 border-t border-line pt-6">
             <Link
               href="/exhibitors"

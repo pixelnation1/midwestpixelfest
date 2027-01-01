@@ -15,6 +15,7 @@ export const cards = {
 } as const;
 export function section(path: string): keyof typeof cards {
   const name = path.split("/")[1];
+  if (name === "exhibitor-kit") return "exhibitors";
   if (
     [
       "hotels",
@@ -64,6 +65,7 @@ export function landingChannel(search: string, referrer: string) {
 }
 
 export const stages = [
+  "exhibitor_visit",
   "vendor_form_success",
   "sponsor_form_success",
   "inquiry_email_click",
@@ -82,6 +84,7 @@ export const stages = [
   "weekend_swap",
   "ticketleap_click",
   "signup_started",
+  "caption_copied",
   "link_copied",
   "shared",
 ] as const;
@@ -114,7 +117,8 @@ export function readSignal(
     channel(source) !== source
   )
     return null;
-  if ((stage === "vendor_form_success" && page !== "vendors") ||
+  if ((stage === "exhibitor_visit" && page !== "exhibitors") ||
+      (stage === "vendor_form_success" && page !== "vendors") ||
       (stage === "sponsor_form_success" && page !== "sponsors") ||
       (stage === "ticketleap_click" && page !== "tickets")) return null;
   const raw = headers.get("x-mpf-campaign");
