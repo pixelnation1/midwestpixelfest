@@ -29,6 +29,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2027-01-01 · [db3486eed2](https://github.com/pixelnation1/midwestpixelfest/commit/db3486eed2a3289a0d1c0a99f2157bf5bcaf2857) · <code>Publish planned Artist Alley footprint, furniture and display guidance</code>
 - 2026-12-31 · [edd7fd8774](https://github.com/pixelnation1/midwestpixelfest/commit/edd7fd8774936eb1b5ce182ff1abdd5b9596a2a4) · <code>docs: record Program Phase 1B production verification [skip ci]</code>
 - 2026-12-31 · [b6a88c8b33](https://github.com/pixelnation1/midwestpixelfest/commit/b6a88c8b330d2437fcbc3e616072b0aca7c428df) · <code>Program Phase 1B: stabilize Kansas footer year during hydration and record live checks</code>
 - 2026-12-31 · [536b551563](https://github.com/pixelnation1/midwestpixelfest/commit/536b551563cd47910bab448c010b13204052e4a1) · <code>Program Phase 1B: add six competition previews, controlled registration releases and results board</code>
@@ -38,5 +39,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [df8ded8e96](https://github.com/pixelnation1/midwestpixelfest/commit/df8ded8e966958ee474149f34d3db96d9008fb2b) · <code>Phase 1N: connect the interactive floor map, weekend picks and offline day guide</code>
 - 2026-12-29 · [694a1a2685](https://github.com/pixelnation1/midwestpixelfest/commit/694a1a268562eabae6f1829899385f622444a2f9) · <code>docs: record Phase 1M live contact form inbox verification [skip ci]</code>
 - 2026-12-29 · [0dd01dfd28](https://github.com/pixelnation1/midwestpixelfest/commit/0dd01dfd284c5def0c9ffab392c5f4556950beed) · <code>docs: record Phase 1M production verification [skip ci]</code>
-- 2026-12-29 · [89680e0ab1](https://github.com/pixelnation1/midwestpixelfest/commit/89680e0ab13e7fc2890b80f33c860f47606577c7) · <code>Phase 1M: run the festival website from reviewed files and email without database dependencies</code>
 <!-- friday:end -->
