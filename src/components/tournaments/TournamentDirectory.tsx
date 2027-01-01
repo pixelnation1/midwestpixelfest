@@ -28,7 +28,7 @@ export function TournamentDirectory({tournaments}:{tournaments:TournamentPublic[
   <h2 className="mt-4 font-display text-3xl uppercase tracking-wide text-paper sm:text-4xl">Tournament announcements coming soon.</h2>
   <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted">
    We&apos;re preparing competitive gaming for Midwest Pixel Fest 2027.
-   Tournament games, formats, schedules, caps and registration links will appear here
+   Final rules, schedules, caps and registration links will appear here
    only after organizers confirm the details. No tournament is officially open yet.
   </p>
   <Link href="/gaming" className="mt-6 inline-flex min-h-11 items-center border border-cyan px-5 py-3 font-display text-sm uppercase text-cyan">

@@ -5,6 +5,9 @@ export const TOURNAMENT_CATEGORIES=[
  {value:"other",label:"Other Gaming"},
 ] as const;
 export const TOURNAMENT_FORMATS=[
+ {value:"multi_skill",label:"Three-challenge standings"},
+ {value:"score_attack",label:"High score"},
+ {value:"pods",label:"Multiplayer pods"},
  {value:"single_elimination",label:"Single Elimination"},
  {value:"double_elimination",label:"Double Elimination (organizer-managed bracket)"},
  {value:"round_robin",label:"Round Robin"},

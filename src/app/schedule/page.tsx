@@ -40,6 +40,7 @@ export default async function SchedulePage() {
       </div>
       <Planner events={events} />
       <div className="program-links">
+        <Link href="/tournaments#competition">Competition preview &amp; scores →</Link>
         <Link href="/floor-map">Floor map & day guide →</Link>
         <Link href="/travel">Travel & parking →</Link>
         <Link href="/panels/submit">Propose a session →</Link>

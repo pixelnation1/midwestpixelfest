@@ -1,3 +1,4 @@
+import {listings} from "@/lib/tournaments/series";
 // Public, approved material only. Never add inbox records or applications here.
 // Add reviewed website assets under public/festival and use site-relative URLs.
 import type { PublicGuestExperience } from "@/lib/guest-experiences/model";
@@ -24,6 +25,6 @@ export const exhibitors: PublicVendorCard[] = [];
 export const partners: PublicSponsorCard[] = [];
 export const appearances: PublicGuestExperience[] = [];
 export const authors: PublicInvitedAuthor[] = [];
-export const competitions: TournamentPublic[] = [];
+export const competitions: TournamentPublic[] = listings({});
 export const maps: PublicFloorMap[] = [];
 export const sessions: (Listing & { date: string; start: string })[] = [];

@@ -1,0 +1,7 @@
+# Festival program 1B
+
+/tournaments#competition is a preview. No registration is created by a preview selection. Confirm titles, permission, staffing, equipment, venue, participant access, exact rules and any costs before opening.
+
+Add only approved fields to the listings argument in src/content/festival.ts using the slug keys and Release type in src/lib/tournaments/series.ts. Set registration_open false until the inbox owner verifies receipt. Specify Central event_date and start_time and a deadline with UTC offset. Use instructions for stage two times, adjudication, equipment, age and return access. Additional approved sessions belong in sessions. The request action checks adult consent, event state and capacity. Email is a request queue. Search for repeats, assign anonymous seeds privately, reconcile counts after each approval and close requests manually. No transaction or automatic seat allocation occurs.
+
+The score desk produces public/tournament-results.json. Review only anonymous seed IDs, match outcomes and points. Never upload the desk backup. Replace the entire public snapshot after checking all events. Deploy via main. The results panel reads only listed slugs from the deployed snapshot every 30 seconds while visible. Publish an empty boards array to retract. Use the event desk for immediate adjudication because deployment adds latency. The legacy match view remains available for independent listings.

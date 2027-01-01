@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Program Phase 1B • 2026-12-31
+
+Competition previews, registration release settings, schedule link, gaming sponsor inquiry and a 30-second score feed. All listings closed. See docs/competition-series.md. Local webpack build and lint passed, 123 tests passed. Chromium preview tested 320/390/768/1440. Isolated 390/1440 synthetic results and registration with simulated email passed. Production pending. No live inbox test, agreements, spending or prize promises. Next verify deployment and operators before activation.
+
+### Earlier site work
+
 - **Current phase** — Phase 1O, ticket sales and conversion improvements, 2026-12-30.
 - **Completed** — Group comparisons with service fees, family totals, estimate sharing and campaign labels. Sticky header checkout shortcut, homepage family link, news and guest admission links, dated session links and expanded ticket FAQ.
 - **Checks** — Build, lint and 121 tests passed. Ticketleap displayed all four pass options and separate 3% fee in Chromium mobile and desktop layouts. No purchase attempted.

@@ -1,3 +1,4 @@
+import { Circuit } from "@/components/tournaments/Circuit";
 import Link from "next/link";
 import { ProgramPage } from "@/components/program/ProgramPage";
 import { createPageMetadata } from "@/lib/seo";
@@ -19,8 +20,9 @@ export default async function TournamentDirectoryPage() {
       accent="central"
       photo="gaming/arcade-cabinet-controls"
       intro="Find your game, check the rules and sign up when registration opens. Follow your bracket here once organizers publish results."
-      action={["#board", "Check listings"]}
+      action={["#competition", "Explore competitions"]}
     >
+      <Circuit published={events.map(event=>event.slug)} />
       <section id="board">
         <TournamentDirectory tournaments={events} />
       </section>

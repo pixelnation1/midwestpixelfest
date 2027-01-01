@@ -115,3 +115,23 @@ describe("tournament bracket regressions across supported sizes",()=>{
   assert.equal(tournamentRegistrationAvailable(event,new Date("2027-10-16T12:00:00-05:00")),false);
  });
 });
+
+import {listings,series} from "./series";
+describe("competition releases",()=>{
+ it("keeps proposals out of the directory",()=>assert.deepEqual(listings({}),[]));
+ it("routes each selected event to a unique signup and respects closure",()=>{
+ const rows=listings(Object.fromEntries(series.map(([slug])=>[slug,{
+ status:"confirmed",registration_open:true,registration_deadline:null,
+ event_date:"2027-10-16",capacity:16,registeredCount:0,start_time:"11:00",
+ game_title:slug, instructions:"Test",location_notes:"Arena",prize_notes:"",
+ entry_fee_cents:0,fee_notes:"",age_policy:"all_ages",waitlistCount:0
+ }])));
+ assert.equal(new Set(rows.map(t=>t.id)).size,6);
+ for(const row of rows){
+ assert.match(row.id,/^[0-9a-f-]{36}$/);
+ assert.ok(tournamentRegistrationAvailable(row,new Date()));
+ assert.ok(!tournamentRegistrationAvailable({...row,registration_open:false},new Date()));
+ assert.equal(row.bracket_published,false);
+ }
+ });
+});
