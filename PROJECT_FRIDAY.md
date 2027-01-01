@@ -6,7 +6,7 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### SEO Phase 1B • 2027-01-01
 
-Search and paid referral labels, vendor and sponsor success responses, privacy copy and validation tests. Eight targeted tests passed. Production HTML/CSS replay before deploy checked nine pages at 320/390/768/1440 without horizontal overflow. Deployment unverified at commit time. No production GA4 ID found. First-party counts are log events, not orders. Next verify deployment, browser events and Ticketleap integration.
+Search and paid referral labels, vendor and sponsor success responses, privacy copy and validation tests. Eight targeted tests passed. Production HTML/CSS replay before deploy checked nine pages at 320/390/768/1440 without horizontal overflow. 34da891 deployed via 205f27d READY. Chromium replay of deployed scripts and markup at all four widths with 4x CPU slowdown captured Google referral on ticket page, pass selection, weekend Ticketleap click and Artist Alley link. Requests intercepted locally, no actual order or submission. No real-user performance data. No production GA4 ID found. First-party counts are log events, not orders. Next connect confirmed GA4 stream and validate Ticketleap, successful form receipts and real-world mobile metrics.
 
 ### Program Phase 1B • 2026-12-31
 
