@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Press Phase 2A verification • 2027-01-01
+
+Revision ed029c6 deployed READY to production. Live Chromium at 1440px and touch emulation at 390px downloaded all ten files and ZIP successfully (one canceled mobile download on the initial run, full rerun passed). No horizontal overflow including 320px. ZIP passed CRC checks, all seven images and text matched individual downloads, both PDFs rendered identically. Verified image dimensions and transparent corners. No outstanding release steps.
+
 ### Press Phase 2A • 2027-01-01
 
 Added listing, display, square, story and transparent logo downloads to the existing static kit. Retained social JPG, original logo and documents. Three kit tests passed, all 11 routes rendered locally, dimensions and ZIP integrity checked. Production unverified pending deployment and desktop/mobile checks.
