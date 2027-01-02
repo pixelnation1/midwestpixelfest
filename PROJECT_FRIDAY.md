@@ -49,10 +49,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2027-01-01 · [88eb999173](https://github.com/pixelnation1/midwestpixelfest/commit/88eb999173100710e92b8ca47953865c26da9a69) · <code>Press Phase 2A: record production download and responsive checks [skip ci]</code>
+- 2027-01-02 · [ba73985c97](https://github.com/pixelnation1/midwestpixelfest/commit/ba73985c97544eff046528ecaeb283176c6881bc) · <code>SEO Phase 1E and 1F: complete eight-city trip planner with Omaha and Springfield</code>
 
 ### Recent changes, newest first
 
+- 2027-01-02 · [ba73985c97](https://github.com/pixelnation1/midwestpixelfest/commit/ba73985c97544eff046528ecaeb283176c6881bc) · <code>SEO Phase 1E and 1F: complete eight-city trip planner with Omaha and Springfield</code>
 - 2027-01-01 · [88eb999173](https://github.com/pixelnation1/midwestpixelfest/commit/88eb999173100710e92b8ca47953865c26da9a69) · <code>Press Phase 2A: record production download and responsive checks [skip ci]</code>
 - 2027-01-01 · [ed029c6a2e](https://github.com/pixelnation1/midwestpixelfest/commit/ed029c6a2ec98fba14aa5f00de6d31228b531235) · <code>Press Phase 2A: expand festival artwork and ZIP for media and social channels</code>
 - 2027-01-01 · [2fac52f8e1](https://github.com/pixelnation1/midwestpixelfest/commit/2fac52f8e1cc70c9b816aa537821f96647941a2e) · <code>SEO Phase 1D–1F: record production checks, campaign work and publication holds [skip ci]</code>
@@ -62,5 +63,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2027-01-01 · [aee3009e53](https://github.com/pixelnation1/midwestpixelfest/commit/aee3009e530c92aea2decc431f189805a281730a) · <code>Keep admission link in tournament copy and metadata plain text</code>
 - 2027-01-01 · [6ed9886085](https://github.com/pixelnation1/midwestpixelfest/commit/6ed9886085f2d595a295e85bc7607e23b4ca898c) · <code>Clarify festival search results, show current booth rates and link programs to admission</code>
 - 2027-01-01 · [db3486eed2](https://github.com/pixelnation1/midwestpixelfest/commit/db3486eed2a3289a0d1c0a99f2157bf5bcaf2857) · <code>Publish planned Artist Alley footprint, furniture and display guidance</code>
-- 2026-12-31 · [edd7fd8774](https://github.com/pixelnation1/midwestpixelfest/commit/edd7fd8774936eb1b5ce182ff1abdd5b9596a2a4) · <code>docs: record Program Phase 1B production verification [skip ci]</code>
 <!-- friday:end -->
