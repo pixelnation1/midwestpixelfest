@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### SEO Phase 1E and 1F • 2027-01-02
+
+Added Omaha, NE and Springfield, MO to the existing route picker to cover all eight markets. Four isolated trip tests passed using the venue constant from site.ts. Chromium replay with the candidate origins passed at 320, 390 and 1440 px. All 14 distinct campaign destinations on the festival domain returned HTTP 200. KC Fandom shows the updated location. FestKit copy is still stale. No repeat submissions or distribution. Verify production routes and close Part 2 after deployment.
+
 ### Press Phase 2A verification • 2027-01-01
 
 Revision ed029c6 deployed READY to production. Live Chromium at 1440px and touch emulation at 390px downloaded all ten files and ZIP successfully (one canceled mobile download on the initial run, full rerun passed). No horizontal overflow including 320px. ZIP passed CRC checks, all seven images and text matched individual downloads, both PDFs rendered identically. Verified image dimensions and transparent corners. No outstanding release steps.

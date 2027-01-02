@@ -19,6 +19,8 @@ export const origins = [
   "Topeka, KS",
   "Lawrence, KS",
   "Manhattan, KS",
+  "Omaha, NE",
+  "Springfield, MO",
 ];
 export function directions(destination = address, origin = "") {
   const params = new URLSearchParams({ api: "1", destination });
