@@ -4,9 +4,15 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Part 2 COMPLETE • SEO Phases 1D–1F • 2027-01-02
+
+Skip Part 2 on subsequent monitoring runs. Part 1 continues unchanged. [ba73985](https://github.com/pixelnation1/midwestpixelfest/commit/ba73985c97544eff046528ecaeb283176c6881bc) and handoff refresh e08284b reached production READY. Verified /travel on the production domain with eight origins. Chromium replay of production markup, CSS and JS at 320, 390 and 1440 px passed all eight directions to Memorial Union, both kit voices with square and wide links, and email/weekend and facebook/launch ticket visits through the Ticketleap link. Intercepted ticket_page and ticketleap_click headers retained both tags. No live orders or analytics events. Checkout destination resolved. No order attribution or GA4 verification.
+
+Private campaign reviewed for eight markets, travel guidance, subscriber email, eight dated posts and two approval-dependent announcements. KC Fandom venue correction verified. FestKit still shows old copy. City, state tourism and Visit Emporia publication unverified. Do not resubmit. Hold outreach, individual names and Buffer publication pending clearance and dedicated channels. Recheck venue, prices, availability and approvals before distribution.
+
 ### SEO Phase 1E and 1F • 2027-01-02
 
-Added Omaha, NE and Springfield, MO to the existing route picker to cover all eight markets. Four isolated trip tests passed using the venue constant from site.ts. Chromium replay with the candidate origins passed at 320, 390 and 1440 px. All 14 distinct campaign destinations on the festival domain returned HTTP 200. KC Fandom shows the updated location. FestKit copy is still stale. No repeat submissions or distribution. Verify production routes and close Part 2 after deployment.
+Added Omaha, NE and Springfield, MO to the existing route picker to cover all eight markets. Four isolated trip tests passed using the venue constant from site.ts. Chromium replay with the candidate origins passed at 320, 390 and 1440 px. All 14 distinct campaign destinations on the festival domain returned HTTP 200. KC Fandom shows the updated location. FestKit copy is still stale. No repeat submissions or distribution. Production verification recorded above.
 
 ### Press Phase 2A verification • 2027-01-01
 
